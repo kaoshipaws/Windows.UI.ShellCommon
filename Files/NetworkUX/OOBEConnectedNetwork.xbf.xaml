@@ -1,0 +1,28 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.OOBEConnectedNetwork">
+    <UserControl.Content>
+        <StackPanel HorizontalAlignment="Stretch" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="WiFiPropertiesButtonDescriptionLabel" Style="{StaticResource LabelTextBlockStyle}" />
+                        <HyperlinkButton x:Uid="LaunchOOBECaptivePortalLink" AutomationId="WiFiOOBECaptivePortalLaunchButton" Style="{StaticResource HyperlinkButtonStyle}" Margin="0,4,0,0">
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="IsCaptivePortalHijacked" />
+                            </HyperlinkButton.Visibility>
+                        </HyperlinkButton>
+                        <Button x:Uid="DisconnectButton" HorizontalAlignment="Right" Style="{StaticResource UnaccentedEntityButtonStyle}">
+                            <Button.Command>
+                                <Binding Path="Action" />
+                            </Button.Command>
+                        </Button>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

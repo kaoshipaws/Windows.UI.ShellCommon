@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="using:NetworkUX.View" xmlns:local="using:NetworkUX">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="FillAccentRestBrush" />
+            <SolidColorBrush x:Key="OOBENetworkGridWhiteBackgroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#00FFFFFF" />
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#99000000" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+            <SolidColorBrush x:Key="FillAccentRestBrush" Color="{ThemeResource SystemAccentColor}" />
+            <Color x:Key="DividerNeutralColor" Value="#17000000" />
+            <SolidColorBrush x:Key="DividerNeutralBrush" Color="{StaticResource DividerNeutralColor}" />
+            <SolidColorBrush x:Key="DialogBackgroundUnderlayBrush" Color="#FF000000" Opacity="0,3" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="FillAccentRestBrush" />
+            <SolidColorBrush x:Key="OOBENetworkGridWhiteBackgroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#00FFFFFF" />
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#C2FFFFFF" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+            <SolidColorBrush x:Key="FillAccentRestBrush" Color="{ThemeResource SystemAccentColor}" />
+            <Color x:Key="DividerNeutralColor" Value="#1AFFFFFF" />
+            <SolidColorBrush x:Key="DividerNeutralBrush" Color="{StaticResource DividerNeutralColor}" />
+            <SolidColorBrush x:Key="DialogBackgroundUnderlayBrush" Color="#FF000000" Opacity="0,3" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="FillAccentRestBrush" />
+            <SolidColorBrush x:Key="OOBENetworkGridWhiteBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <StaticResource x:Key="ForegroundSecondaryRestBrush" ResourceKey="SystemControlForegroundBaseHighBrush" />
+            <StaticResource x:Key="FillAccentRestBrush" ResourceKey="SystemControlHighlightBaseLowBrush" />
+            <StaticResource x:Key="DividerNeutralBrush" ResourceKey="SystemControlForegroundBaseMediumLowBrush" />
+            <SolidColorBrush x:Key="DialogBackgroundUnderlayBrush" Color="#FFFFFFFF" Opacity="0,3" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

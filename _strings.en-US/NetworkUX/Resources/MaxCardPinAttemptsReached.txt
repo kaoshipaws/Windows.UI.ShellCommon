@@ -1,0 +1,1 @@
+The card cannot be accessed because the maximum number of PIN entry attempts has been reached.

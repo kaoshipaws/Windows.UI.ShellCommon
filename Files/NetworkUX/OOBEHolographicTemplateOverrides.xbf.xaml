@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:NetworkUX">
+    <DataTemplate x:Key="ConnectivityProviderContentTemplate">
+        <DataTemplate.Template>
+            <StackPanel HorizontalAlignment="Stretch">
+                <StackPanel.Children>
+                    <TextBlock x:Uid="OOBEConnectivityProviderContentTemplate" HorizontalAlignment="Stretch" TextWrapping="Wrap" Margin="0,0,0,4" />
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ConnectedNetworkTemplate">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource WifiStackPanel}">
+                <StackPanel.Children>
+                    <ContentControl HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource ConnectivityProviderContentTemplate}" IsTabStop="False" Margin="0,0,0,-4">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                    </ContentControl>
+                    <Button x:Uid="DisconnectButton" Style="{StaticResource EntityButtonStyle}" HorizontalAlignment="Right">
+                        <Button.Command>
+                            <Binding Path="Action" />
+                        </Button.Command>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+</ResourceDictionary>

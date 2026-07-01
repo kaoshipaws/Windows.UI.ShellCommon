@@ -1,0 +1,1 @@
+Your PC will turn off in %1!d! seconds

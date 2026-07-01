@@ -1,0 +1,1 @@
+The other %1!s! is already connected. Remove %2!s! %3!s! from your PC and add them again.

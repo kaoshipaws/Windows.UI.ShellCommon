@@ -1,0 +1,283 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:qa="using:QuickActions"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    x:Class="ActionCenter.NotificationCenterPage">
+    <Page.Resources>
+        <KeyTime x:Key="TranslationAnimationDuration" Value="0,25" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <BooleanNegationConverter x:Key="BooleanNegationConverter" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid x:Name="RootGrid" ManipulationMode="TranslateX">
+            <Grid.RenderTransform>
+                <CompositeTransform />
+            </Grid.RenderTransform>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="AcrylicStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoAcrylic" />
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="NotificationCenterGrid.Background" Value="{ThemeResource ShellSurfaceBackgroundBrush}" />
+                                <Setter Target="CalendarCenterGrid.Background" Value="{ThemeResource ShellSurfaceBackgroundBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="NotificationCenterGrid.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                                <Setter Target="CalendarCenterGrid.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="NotificationCenterExpandCollapseStateGroup">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="NotificationCenterExpanding">
+                            <VisualTransition.Storyboard>
+                                <Storyboard x:Name="NotificationCenterExpandingStoryboard">
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="NotificationCenterGrid" TargetProperty="(Grid.Height)" EnableDependentAnimation="True">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame x:Name="ExpandAnimationInitialHeight" KeyTime="0" />
+                                                <SplineDoubleKeyFrame x:Name="ExpandAnimationFinalPosition" KeyTime="0,25" KeySpline="0,0,0,1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition To="NotificationCenterCollapsing">
+                            <VisualTransition.Storyboard>
+                                <Storyboard x:Name="NotificationCenterCollapsingStoryboard">
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="NotificationCenterGrid" TargetProperty="(Grid.Height)" EnableDependentAnimation="True">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame x:Name="CollapseAnimationInitialHeight" KeyTime="0" />
+                                                <LinearDoubleKeyFrame x:Name="CollapseAnimationInitialHeightPause" KeyTime="0,2" />
+                                                <SplineDoubleKeyFrame x:Name="CollapseAnimationFinalPosition" KeyTime="0,45" KeySpline="0,0,0,1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NotificationCenterExpanding" />
+                        <VisualState x:Name="NotificationCenterExpandingCompleted">
+                            <VisualState.Setters>
+                                <Setter Target="NotificationCenterGrid.VerticalAlignment" Value="Stretch" />
+                                <Setter Target="NotificationCenterView.VerticalAlignment" Value="Top" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="NotificationCenterCollapsing" />
+                        <VisualState x:Name="NotificationCenterCollapsingCompleted">
+                            <VisualState.Setters>
+                                <Setter Target="NotificationCenterGrid.VerticalAlignment" Value="Bottom" />
+                                <Setter Target="NotificationCenterView.VerticalAlignment" Value="Stretch" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="DoNotDisturbSubtextGroup">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="DoNotDisturbSubtextVisible">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="DoNotDisturbSubtext" TargetProperty="(UIElement.Visibility)">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="DoNotDisturbSubtext" TargetProperty="(UIElement.Opacity)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <EasingDoubleKeyFrame KeyTime="0,5" Value="1">
+                                                    <EasingDoubleKeyFrame.EasingFunction>
+                                                        <CubicEase EasingMode="EaseIn" />
+                                                    </EasingDoubleKeyFrame.EasingFunction>
+                                                </EasingDoubleKeyFrame>
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition To="DoNotDisturbSubtextHidden">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="DoNotDisturbSubtext" TargetProperty="(UIElement.Opacity)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame KeyTime="0" Value="1" />
+                                                <EasingDoubleKeyFrame KeyTime="0,2" Value="0">
+                                                    <EasingDoubleKeyFrame.EasingFunction>
+                                                        <CubicEase EasingMode="EaseOut" />
+                                                    </EasingDoubleKeyFrame.EasingFunction>
+                                                </EasingDoubleKeyFrame>
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="DoNotDisturbSubtextVisible">
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="DoNotDisturbSubtext.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="DoNotDisturbSubtextHidden">
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="DoNotDisturbSubtext.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="RootContent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition x:Name="NotificationCenterRow" Height="*" />
+                        <RowDefinition x:Name="CalendarCenterRow" Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid x:Name="NotificationCenterGrid" x:Uid="NC_Notifications_Title"
+                            Row="0"
+                            MinHeight="232"
+                            Translation="0,0,36"
+                            Shadow="{StaticResource NotificationCenterPageShadow}"
+                            VerticalAlignment="Bottom"
+                            CornerRadius="{StaticResource OverlayCornerRadius}"
+                            BorderThickness="{ThemeResource NotificationCenterPagePanelBorderThickness}"
+                            BorderBrush="{ThemeResource NotificationCenterPagePanelBorderBrush}"
+                            BackgroundSizing="InnerBorderEdge">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid x:Name="NotificationCenterTopBanner"
+                                    Row="0"
+                                    Padding="16,0"
+                                    MinHeight="48"
+                                    BorderThickness="{StaticResource NotificationCenterGridRowsBorderThickness}"
+                                    BorderBrush="{ThemeResource NotificationCenterTopBannerBorderBrush}"
+                                    Background="#00FFFFFF">
+                                    <Grid.AttachedFlyout>
+                                        <MenuFlyout x:Name="NotificationMenuFlyout">
+                                            <MenuFlyout.Items>
+                                                <MenuFlyoutItem x:Name="GoToNotificationSettingsMenuItem" x:Uid="GoToNotificationSettings">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="" FontFamily="{ThemeResource SymbolThemeFontFamily}" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                            </MenuFlyout.Items>
+                                        </MenuFlyout>
+                                    </Grid.AttachedFlyout>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="NotificationsTextBlock" x:Uid="AC_NotificationCenter_TopBannerNotificationsText" Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource LocBodyTextBlockStyle}" />
+                                        <ToggleButton x:Name="DoNotDisturbButton" x:Uid="NC_DoNotDisturbButton" Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource DoNotDisturbButtonStyle}">
+                                            <ToggleButton.Content>
+                                                <AnimatedIcon x:Name="DoNotDisturbButtonIcon"
+                                                    AccessibilityView="Raw"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    MaxHeight="40"
+                                                    MaxWidth="40">
+                                                    <AnimatedIcon.Source>
+                                                        <NC_DoNotDisturb />
+                                                    </AnimatedIcon.Source>
+                                                </AnimatedIcon>
+                                            </ToggleButton.Content>
+                                        </ToggleButton>
+                                        <ClearAllButton x:Name="ClearAllButtonControl" x:Uid="AC_NotificationCenter_ClearAll_Short" Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonStyle="{StaticResource ClearAllButtonStyle}" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="DoNotDisturbSubtext" Visibility="Collapsed" Row="1" Padding="16,10" Background="#00FFFFFF">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock
+                                            Row="0"
+                                            Column="0"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,0,8,0"
+                                            IsTextScaleFactorEnabled="False"
+                                            AccessibilityView="Raw"
+                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                            Text="" />
+                                        <TextBlock
+                                            Row="0"
+                                            Column="1"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Left"
+                                            Style="{StaticResource LocBaseTextBlockStyle}" />
+                                        <TextBlock Row="1" ColumnSpan="2" Foreground="{ThemeResource NotificationSecondaryTextBrush}" Style="{StaticResource LocBodyTextBlockStyle}" />
+                                        <Button Row="2" ColumnSpan="2" Style="{StaticResource NotificationSettingsButtonStyle}">
+                                            <Button.Content>
+                                                <TextBlock x:Name="NotificationSettingsButtonText" x:Uid="NotificationSettingsButton" TextDecorations="Underline" />
+                                            </Button.Content>
+                                        </Button>
+                                    </Grid.Children>
+                                </Grid>
+                                <Border x:Name="DoNotDisturbSubtextHighContrastBorder" RowSpan="2" BorderThickness="{StaticResource NotificationCenterGridRowsBorderThickness}" BorderBrush="{ThemeResource NotificationCenterTopBannerBorderBrush}" />
+                                <NotificationCenterView x:Name="NotificationCenterView"
+                                    Row="2"
+                                    IsCompactList="True"
+                                    UseFlexibleToastView="True"
+                                    UseLegacyAnimations="False"
+                                    AllowContextMenuIcons="True"
+                                    UseMoreInfoGroupView="False"
+                                    AlwaysShowItemTitleBar="True"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="16,0" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="CalendarCenterGrid" x:Uid="NC_Calendar_Title"
+                            Row="1"
+                            Margin="0,12"
+                            Translation="0,0,36"
+                            Shadow="{StaticResource NotificationCenterPageShadow}"
+                            BorderThickness="{ThemeResource NotificationCenterPagePanelBorderThickness}"
+                            BorderBrush="{ThemeResource NotificationCenterPagePanelBorderBrush}"
+                            BackgroundSizing="InnerBorderEdge"
+                            Background="{ThemeResource ShellSurfaceBackgroundBrush}"
+                            CornerRadius="{StaticResource OverlayCornerRadius}">
+                            <Grid.Children>
+                                <ClockCalendarView x:Name="ClockCalendarView" />
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

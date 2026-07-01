@@ -1,0 +1,2 @@
+The PIN is a 4- or 8- digit number.
+You can find the PIN displayed on the device.

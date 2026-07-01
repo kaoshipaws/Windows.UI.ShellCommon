@@ -1,0 +1,55 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:SharePickerUI" x:Class="SharePickerUI.OverflowMenu">
+    <UserControl.Content>
+        <Button x:Name="OverflowButton" x:Uid="SharePicker_OverflowMenuButton" CornerRadius="3" Style="{StaticResource OverflowButtonStyle}">
+            <Button.Content>
+                <FontIcon x:Name="OverflowIcon" Glyph="" FontFamily="Segoe Fluent Icons" FontSize="16" />
+            </Button.Content>
+            <Button.Flyout>
+                <Flyout x:Name="OverflowFlyout" Placement="BottomEdgeAlignedRight">
+                    <Flyout.FlyoutPresenterStyle>
+                        <Style TargetType="FlyoutPresenter">
+                            <Setter Property="CornerRadius" Value="8" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="MinWidth" Value="160" />
+                        </Style>
+                    </Flyout.FlyoutPresenterStyle>
+                    <Flyout.Content>
+                        <ListView x:Name="OverflowList" IsItemClickEnabled="True" BorderThickness="0" SelectionMode="None">
+                            <ListView.Items>
+                                <ListViewItem x:Name="ShareSettingsItem" x:Uid="ShareSettingsItem" HorizontalContentAlignment="Stretch">
+                                    <ListViewItem.Name>
+                                        <Binding Path="Text" ElementName="ShareSettingsText" />
+                                    </ListViewItem.Name>
+                                    <ListViewItem.Content>
+                                        <Grid x:Name="ShareSettingsItemContent" Tag="ms-settings:crossdevice">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <FontIcon
+                                                    Column="0"
+                                                    Glyph=""
+                                                    FontFamily="Segoe Fluent Icons"
+                                                    FontSize="16"
+                                                    Margin="0,0,8,0"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Left" />
+                                                <TextBlock x:Name="ShareSettingsText" x:Uid="ShareSettingsItem_Text"
+                                                    Column="1"
+                                                    FontSize="14"
+                                                    Padding="0"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    VerticalAlignment="Center" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ListViewItem.Content>
+                                </ListViewItem>
+                            </ListView.Items>
+                        </ListView>
+                    </Flyout.Content>
+                </Flyout>
+            </Button.Flyout>
+        </Button>
+    </UserControl.Content>
+</UserControl>

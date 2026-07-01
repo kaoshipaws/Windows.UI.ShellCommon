@@ -1,0 +1,1 @@
+Connect to nearby Bluetooth devices by turning on your Bluetooth using the toggle above.

@@ -1,0 +1,846 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SharePickerUI"
+    xmlns:viewModels="using:SharePickerUI.ViewModels"
+    xmlns:contacts="using:Windows.ApplicationModel.Contacts"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    x:Class="SharePickerUI.InlineCompose"
+    Background="#00FFFFFF">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Style x:Key="InlineComposeButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Width" Value="{StaticResource ShareInfoPanelButtonMaxRefactoredWidth}" />
+                <Setter Property="MinHeight" Value="{StaticResource ShareInfoPanelButtonHeight}" />
+                <Setter Property="MaxHeight" Value="{StaticResource ShareInfoPanelButtonMaxHeight}" />
+                <Setter Property="Margin" Value="0,0,12,0" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="RootGrid"
+            CornerRadius="8"
+            BorderThickness="1"
+            Padding="0,9,0,0"
+            BorderBrush="{ThemeResource RectangleLineSeparatorColor}"
+            Background="{ThemeResource AcrylicInAppFillColorBaseBrush}">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="InlineComposeStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="EmptyState" />
+                        <VisualState x:Name="SearchResultsLoading">
+                            <VisualState.Setters>
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeUserFields.Visibility" Value="Visible" />
+                                <Setter Target="SearchPanel.Visibility" Value="Visible" />
+                                <Setter Target="SearchStatusTextBlock.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="SearchResultsLoaded">
+                            <VisualState.Setters>
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeUserFields.Visibility" Value="Visible" />
+                                <Setter Target="SearchPanel.Visibility" Value="Visible" />
+                                <Setter Target="SearchContactsGridView.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ComposeMessageState">
+                            <VisualState.Setters>
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeUserFields.Visibility" Value="Visible" />
+                                <Setter Target="SearchAutoSuggestBox.Visibility" Value="Collapsed" />
+                                <Setter Target="MessageComposeBox.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeSendMailButton.Visibility" Value="Visible" />
+                                <Setter Target="AddressBoxLabelPersistent.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="NoResultsState">
+                            <VisualState.Setters>
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeUserFields.Visibility" Value="Visible" />
+                                <Setter Target="SearchPanel.Visibility" Value="Visible" />
+                                <Setter Target="SearchStatusTextBlock.Visibility" Value="Visible" />
+                                <Setter Target="SearchPageHeaderTextBlock.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="VerifyState">
+                            <VisualState.Setters>
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="VerifyGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="SizeLimitState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="SizeLimitGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CloseButton.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CancelButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ExtendedSizeLimitState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="ShareStatusGrid.Visibility" Value="Visible" />
+                                <Setter Target="ExtendedSizeLimitGrid.Visibility" Value="Visible" />
+                                <Setter Target="ExtendedSizeLimitMessageGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CloseButton.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CancelButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="SyncRequiredState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="ShareStatusGrid.Visibility" Value="Visible" />
+                                <Setter Target="SyncRequiredGrid.Visibility" Value="Visible" />
+                                <Setter Target="SyncRequiredMessageGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CloseButton.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CancelButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="LoadingAccountState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="ShareStatusGrid.Visibility" Value="Visible" />
+                                <Setter Target="LoadingAccountGrid.Visibility" Value="Visible" />
+                                <Setter Target="LoadingAccountMessageGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CloseButton.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CancelButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="CountLimitState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="ShareStatusGrid.Visibility" Value="Visible" />
+                                <Setter Target="CountLimitGrid.Visibility" Value="Visible" />
+                                <Setter Target="CountLimitMessageGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CloseButton.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CancelButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ShareInProgressState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeBackButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineCompose_AppIcon.Margin" Value="17,0,0,0" />
+                                <Setter Target="ShareStatusGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareInProgressGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareInProgressMessageGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareSucceededGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareSucceededMessageGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareFailedGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareFailedMessageGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ShareSucceededState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeBackButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineCompose_AppIcon.Margin" Value="17,0,0,0" />
+                                <Setter Target="ShareStatusGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareInProgressGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareInProgressMessageGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareSucceededGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareSucceededMessageGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareFailedGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareFailedMessageGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CloseButton.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CancelButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ShareFailedState">
+                            <VisualState.Setters>
+                                <Setter Target="Header.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeBackButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineCompose_AppIcon.Margin" Value="17,0,0,0" />
+                                <Setter Target="ShareStatusGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareInProgressGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareInProgressMessageGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareSucceededGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareSucceededMessageGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareFailedGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareFailedMessageGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineComposeActions.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CloseButton.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose_CancelButton.Visibility" Value="Collapsed" />
+                                <Setter Target="InlineComposeInfoBar.Visibility" Value="Collapsed" />
+                                <Setter Target="ProgressRing.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid x:Name="Header" Visibility="Collapsed" Padding="0,2,0,6" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource RectangleLineSeparatorColor}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Button x:Name="InlineComposeBackButton" x:Uid="InlineCompose_BackButton" Margin="20,0" Style="{StaticResource BackButtonStyleSmaller}" />
+                        <Grid x:Name="InlineComposeHeaderTitle" Column="1" HeadingLevel="Level1" AccessibilityView="Control">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Image x:Name="InlineCompose_AppIcon" Width="18" Height="18" AccessibilityView="Raw" />
+                                <TextBlock x:Name="ShareTargetApp"
+                                    Column="1"
+                                    Margin="16,0,0,0"
+                                    FontSize="14"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left"
+                                    TextAlignment="Left"
+                                    TextTrimming="CharacterEllipsis"
+                                    AccessibilityView="Raw" />
+                            </Grid.Children>
+                        </Grid>
+                        <Button x:Name="InlineComposeCloseButtonPersistenceTabStop" x:Uid="InlineComposePersistence_CloseButtonTabStop" Column="2" Margin="-35,-5,5,0" IsTabStop="True" Style="{StaticResource CloseButtonStyle}" />
+                    </Grid.Children>
+                </Grid>
+                <InfoBar x:Name="InlineComposeInfoBar" x:Uid="InlineComposeInfoBar"
+                    Row="1"
+                    Severity="Warning"
+                    Visibility="Collapsed"
+                    Margin="24,16,24,0"
+                    IsClosable="True" />
+                <StackPanel x:Name="InlineComposeUserFields" Visibility="Collapsed" Row="2" Padding="0,-10,0,16">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="AddressBoxLabelPersistent" x:Uid="InlineCompose_AddressBoxLabel" Column="0" Visibility="Collapsed" Style="{StaticResource AddressBoxLabelStylePersistent}" Margin="23,18,27,0" />
+                                <StackPanel x:Name="SearchBoxStackPanel"
+                                    Column="1"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="24,24,24,0"
+                                    MinHeight="36"
+                                    MaxWidth="{StaticResource InlineComposeControlsRefactoredWidth}"
+                                    MinWidth="{StaticResource InlineComposeSubjectBoxWidth}"
+                                    Orientation="Horizontal"
+                                    CornerRadius="3"
+                                    BackgroundSizing="InnerBorderEdge"
+                                    BorderThickness="0"
+                                    BorderBrush="{ThemeResource ControlStrokeDefaultBrush}">
+                                    <StackPanel.Children>
+                                        <GridView x:Name="SearchBoxGridView"
+                                            ItemContainerStyle="{StaticResource SearchBoxGridItemStyle}"
+                                            IsItemClickEnabled="False"
+                                            MaxWidth="{StaticResource InlineComposeTextBoxWidth}"
+                                            FlowDirection="LeftToRight"
+                                            VerticalContentAlignment="Center"
+                                            VerticalScrollMode="Disabled"
+                                            HorizontalScrollMode="Disabled">
+                                            <GridView.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <ItemsPanelTemplate.Template>
+                                                        <ItemsWrapGrid Orientation="Horizontal" />
+                                                    </ItemsPanelTemplate.Template>
+                                                </ItemsPanelTemplate>
+                                            </GridView.ItemsPanel>
+                                            <GridView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <DataTemplate.Template>
+                                                        <Grid CornerRadius="13" MinHeight="26" Background="{ThemeResource ControlOnImageFillColorSecondaryBrush}">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition MinWidth="24" Width="Auto" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <Rectangle
+                                                                    ColumnSpan="3"
+                                                                    Fill="{ThemeResource ControlOnImageFillColorSecondaryBrush}"
+                                                                    Height="26"
+                                                                    Stroke="{ThemeResource ControlStrokeDefaultBrush}"
+                                                                    StrokeThickness="1"
+                                                                    RadiusX="13"
+                                                                    RadiusY="13" />
+                                                                <PersonPicture
+                                                                    Column="0"
+                                                                    Height="24"
+                                                                    Width="24"
+                                                                    Margin="1,0,0,0"
+                                                                    HorizontalAlignment="Left" />
+                                                                <TextBlock
+                                                                    Column="1"
+                                                                    Style="{StaticResource SearchResultsTextBlockStyle}"
+                                                                    VerticalAlignment="Center"
+                                                                    Margin="5,0"
+                                                                    Width="не число">
+                                                                    <TextBlock.ToolTip>
+                                                                        <Binding Path="Text">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="Self" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.ToolTip>
+                                                                </TextBlock>
+                                                                <Button x:Uid="InlineCompose_RemoveButton" Column="2" Style="{StaticResource RemoveContactButtonStyle}">
+                                                                    <Button.Content>
+                                                                        <FontIcon Glyph="" FontSize="12" FontFamily="{ThemeResource SymbolThemeFontFamily}" />
+                                                                    </Button.Content>
+                                                                </Button>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </DataTemplate.Template>
+                                                </DataTemplate>
+                                            </GridView.ItemTemplate>
+                                        </GridView>
+                                        <AutoSuggestBox x:Name="SearchAutoSuggestBox" x:Uid="InlineCompose_SearchBox"
+                                            QueryIcon="Find"
+                                            Visibility="Visible"
+                                            TextBoxStyle="{StaticResource SearchAutoSuggestTextBoxStyle}"
+                                            HorizontalAlignment="Stretch"
+                                            Width="{StaticResource InlineComposeControlsRefactoredWidth}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="SubjectGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="SubjectLabelPersistent" x:Uid="InlineCompose_SubjectBoxLabel" Style="{StaticResource SubjectBoxLabelStylePersistent}" />
+                                <TextBox x:Name="Subject" x:Uid="InlineCompose_SubjectBox" Column="1" Style="{StaticResource InlineComposeTextBoxStyleRefactored}" />
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+                <DeferredElement>
+                    <ProgressRing x:Name="ProgressRing"
+                        Row="3"
+                        Width="20"
+                        Height="20"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        IsActive="True" />
+                </DeferredElement>
+                <ScrollViewer x:Name="MessageComposeBox"
+                    Row="3"
+                    VerticalScrollBarVisibility="Auto"
+                    Visibility="Collapsed"
+                    BorderThickness="0,1"
+                    BorderBrush="{ThemeResource RectangleLineSeparatorColor}"
+                    Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}">
+                    <ScrollViewer.Content>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <DeferredElement>
+                                    <PreviewComponent x:Name="PreviewComponent" Margin="23,16,23,0" />
+                                </DeferredElement>
+                                <ListView x:Name="AttachmentPreviews"
+                                    SelectionMode="None"
+                                    IsItemClickEnabled="False"
+                                    Padding="0"
+                                    Margin="23,16,23,0"
+                                    Row="1"
+                                    AccessibilityView="Raw">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <Grid
+                                                    HorizontalAlignment="Left"
+                                                    MinHeight="56"
+                                                    Width="{StaticResource InlineComposeControlsRefactoredWidth}"
+                                                    BorderThickness="1"
+                                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                                    BorderBrush="{ThemeResource ControlStrokeColorSecondaryBrush}"
+                                                    CornerRadius="{ThemeResource ControlCornerRadius}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <Image x:Name="FilePreview" Margin="12,0" Width="44" Height="44" AccessibilityView="Raw" />
+                                                        <TextBlock x:Name="FileName"
+                                                            Column="1"
+                                                            VerticalAlignment="Center"
+                                                            Margin="0,0,12,0"
+                                                            TextTrimming="CharacterEllipsis"
+                                                            FontSize="12"
+                                                            AccessibilityView="Raw" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="Margin" Value="0" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListViewItem">
+                                                        <ControlTemplate.Template>
+                                                            <ListViewItemPresenter ContentMargin="0" Padding="0" />
+                                                        </ControlTemplate.Template>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                </ListView>
+                                <RichEditBox x:Name="MessageBox" x:Uid="InlineCompose_Message" Row="2" TextWrapping="Wrap" MinHeight="67" Style="{StaticResource InlineComposeMessageBoxStyleRefactored}" />
+                            </Grid.Children>
+                        </Grid>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+                <Grid x:Name="SearchPanel"
+                    Row="3"
+                    Width="{StaticResource SharePickerRefactoredWidth}"
+                    Padding="0,18,0,0"
+                    Height="505"
+                    BorderThickness="0,1"
+                    BorderBrush="{ThemeResource RectangleLineSeparatorColor}"
+                    Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="SearchPageHeaderTextBlock" x:Uid="InlineCompose_SearchPageHeader" Style="{StaticResource SearchPageHeaderTextBlockStylePersistent}" />
+                        <TextBlock x:Name="SearchStatusTextBlock" Style="{StaticResource StatusTextBlockStyle}" Visibility="Collapsed" />
+                        <GridView x:Name="SearchContactsGridView" x:Uid="InlineCompose_SearchPage"
+                            Row="1"
+                            ItemContainerStyle="{StaticResource SearchGridItemRefactoredStyle}"
+                            IsItemClickEnabled="True"
+                            VerticalScrollMode="Enabled"
+                            VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollMode="Disabled"
+                            Height="455"
+                            Width="{StaticResource InlineComposeSearchContactsRefactoredWidth}"
+                            Visibility="Collapsed">
+                            <GridView.ItemTemplate>
+                                <DataTemplate x:Name="SearchResultsDataTemplate">
+                                    <DataTemplate.Template>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <Grid Row="0" CornerRadius="4">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="72" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <PersonPicture Column="0" Height="48" Width="48" Margin="12,6" />
+                                                        <StackPanel Column="1" Orientation="Vertical">
+                                                            <StackPanel.Children>
+                                                                <TextBlock Column="1" Style="{StaticResource SearchResultsTextBlockStyle}" Margin="0,12,29,0" />
+                                                                <TextBlock
+                                                                    Style="{StaticResource SearchResultsTextBlockStyle}"
+                                                                    Row="1"
+                                                                    Column="1"
+                                                                    MinHeight="16"
+                                                                    FontSize="12"
+                                                                    Margin="0,0,29,12" />
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </GridView.ItemTemplate>
+                        </GridView>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="VerifyGrid"
+                    Row="3"
+                    Width="{StaticResource SharePickerRefactoredWidth}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Height="542"
+                    BorderThickness="0,0,0,1"
+                    BorderBrush="{ThemeResource RectangleLineSeparatorColor}"
+                    Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
+                    Visibility="Collapsed">
+                    <Grid.Children>
+                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                            <StackPanel.Children>
+                                <Grid Margin="0,0,0,18">
+                                    <Grid.Children>
+                                        <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                        <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyle}" Foreground="{ThemeResource FontIconForegroundBrush}" />
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock x:Name="VerifyTitle" x:Uid="InlineCompose_VerifyTitle" Margin="35,0,35,4" FontWeight="Bold" Style="{StaticResource StatusTextBlockStyle}" />
+                                <TextBlock x:Name="VerifyMessage" x:Uid="InlineCompose_VerifyMessage" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyle}" />
+                                <Button x:Name="VerifyButton" HorizontalAlignment="Center" MinWidth="120" MaxWidth="{StaticResource ShareInfoPanelButtonMaxWidth}" Style="{StaticResource SendButtonStyle}">
+                                    <Button.Content>
+                                        <TextBlock x:Name="VerifyButtonText" x:Uid="InlineCompose_VerifyButton" Style="{ThemeResource ShareInfoPanelButtonTextStyle}" />
+                                    </Button.Content>
+                                </Button>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="SizeLimitGrid"
+                    Row="3"
+                    Width="{StaticResource SharePickerRefactoredWidth}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Stretch"
+                    BorderThickness="0,0,0,1"
+                    BorderBrush="{ThemeResource RectangleLineSeparatorColor}"
+                    Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
+                    Visibility="Collapsed">
+                    <Grid.Children>
+                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                            <StackPanel.Children>
+                                <Grid Margin="0,0,0,18">
+                                    <Grid.Children>
+                                        <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyle}" />
+                                        <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyle}" Foreground="{ThemeResource FontIconForegroundBrush}" />
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock x:Name="SizeLimit" x:Uid="InlineCompose_SizeLimit" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyle}" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="ShareStatusGrid"
+                    Row="3"
+                    Width="{StaticResource SharePickerRefactoredWidth}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Stretch"
+                    BorderThickness="0,0,0,1"
+                    BorderBrush="{ThemeResource RectangleLineSeparatorColor}"
+                    Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
+                    Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid x:Name="ExtendedSizeLimitGrid"
+                            Row="0"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="4,0,0,13"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" />
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" Foreground="{ThemeResource FontIconForegroundBrush}" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ExtendedSizeLimitMessageGrid"
+                            Row="1"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="ExtendedSizeLimitAttachmentsMessage" Margin="35,0" Style="{StaticResource StatusTextBlockStyleNI}" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ExtendedSizeLimit" x:Uid="InlineCompose_ExtendedSizeLimit" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyleNI}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="SyncRequiredGrid"
+                            Row="0"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="4,0,0,13"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" />
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" Foreground="{ThemeResource FontIconForegroundBrush}" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="SyncRequiredMessageGrid"
+                            Row="1"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="SyncRequired" x:Uid="InlineCompose_SyncRequired" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyleNI}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="LoadingAccountGrid"
+                            Row="0"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="0,0,0,16"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <ProgressRing x:Name="LoadingAccountRing" Width="48" Height="48" IsActive="True" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="LoadingAccountMessageGrid"
+                            Row="1"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="LoadingAccount" x:Uid="InlineCompose_LoadingAccount" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyleNI}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="CountLimitGrid"
+                            Row="0"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="4,0,0,13"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" />
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" Foreground="{ThemeResource FontIconForegroundBrush}" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="CountLimitMessageGrid"
+                            Row="1"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="CountLimitAttachmentsMessage" Margin="35,0" Style="{StaticResource StatusTextBlockStyleNI}" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="CountLimit" x:Uid="InlineCompose_TeamsForWork_CountLimit" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyleNI}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ShareInProgressGrid"
+                            Row="0"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="0,0,0,16"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <ProgressRing x:Name="ShareInProgressRing" Width="48" Height="48" IsActive="True" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ShareInProgressMessageGrid"
+                            Row="1"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="ShareInProgressAttachmentsMessage" Margin="35,0" Style="{StaticResource StatusTextBlockStyleNI}" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ShareInProgress" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyleNI}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ShareSucceededGrid"
+                            Row="0"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="4,0,0,13"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" Foreground="{ThemeResource StatusIconAccentForegroundBrush}" />
+                                <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" Foreground="{ThemeResource FontIconForegroundBrush}" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ShareSucceededMessageGrid"
+                            Row="1"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="ShareSucceededAttachmentsMessage" Margin="35,0" Style="{StaticResource StatusTextBlockStyleNI}" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ShareSucceeded" Text="" LiveSetting="Assertive" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyleNI}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ShareFailedGrid"
+                            Row="0"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="4,0,0,13"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <Grid>
+                                    <Grid.Children>
+                                        <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" Foreground="{ThemeResource SystemControlErrorTextForegroundBrush}" />
+                                        <FontIcon Glyph="" Style="{StaticResource ShareUXStatusIconStyleNI}" Foreground="{ThemeResource FontIconForegroundBrush}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ShareFailedMessageGrid"
+                            Row="1"
+                            Width="{StaticResource SharePickerRefactoredWidth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Visibility="Collapsed">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="ShareFailedAttachmentsMessage" Margin="35,0" Style="{StaticResource StatusTextBlockStyleNI}" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ShareFailed" Text="" LiveSetting="Assertive" Margin="35,0,35,20" Style="{StaticResource StatusTextBlockStyleNI}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="InlineComposeActions" Visibility="Collapsed" Row="4" VerticalAlignment="Center" Padding="24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Button x:Name="InlineComposeSendMailButton" x:Uid="InlineCompose_Send" Style="{StaticResource SendButtonStyleRefactored}" Visibility="Collapsed">
+                            <Button.Content>
+                                <TextBlock x:Name="SendButtonText" x:Uid="SendButton" Style="{ThemeResource ShareInfoPanelButtonTextStyle}" />
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="InlineCompose_CloseButton" x:Uid="InlineCompose_Close"
+                            Column="1"
+                            Style="{StaticResource InlineComposeButtonStyle}"
+                            MinWidth="{StaticResource ShareFooterButtonRefactoredWidth}"
+                            MaxWidth="{StaticResource ShareFooterButtonRefactoredWidth}"
+                            HorizontalAlignment="left"
+                            Visibility="Collapsed"
+                            Margin="8,0,0,0">
+                            <Button.Content>
+                                <TextBlock x:Name="CloseButtonText" x:Uid="CloseButton" Style="{ThemeResource ShareInfoPanelButtonTextStyle}" />
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="InlineCompose_CancelButton" x:Uid="InlineCompose_Cancel"
+                            Column="1"
+                            Style="{StaticResource InlineComposeButtonStyle}"
+                            MinWidth="{StaticResource ShareFooterCancelButtonWidth}"
+                            MaxWidth="{StaticResource ShareFooterCancelButtonWidth}"
+                            HorizontalAlignment="left"
+                            VerticalAlignment="Center"
+                            Visibility="Visible"
+                            Margin="8,0,0,0">
+                            <Button.Content>
+                                <TextBlock x:Name="CancelButtonText" x:Uid="CancelButton" Style="{ThemeResource ShareInfoPanelButtonTextStyle}" />
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

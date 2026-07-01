@@ -1,0 +1,1 @@
+{0} value at {1}. Swipe down then up to access the respective value slider.

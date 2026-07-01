@@ -1,0 +1,1 @@
+Bluetooth is turned off. Turn it on to discover more devices and to enable auto reconnect.

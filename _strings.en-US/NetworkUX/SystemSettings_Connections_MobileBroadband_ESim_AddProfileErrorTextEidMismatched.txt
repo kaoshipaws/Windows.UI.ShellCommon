@@ -1,0 +1,1 @@
+The eSIM EID doesn't match the one for the profile. Please contact your mobile operator.

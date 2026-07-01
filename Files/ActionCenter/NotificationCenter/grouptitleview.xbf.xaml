@@ -1,0 +1,55 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:util="using:SharedUtilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="ActionCenter.GroupTitleView">
+    <UserControl.Resources>
+        <NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <BooleanToUniformThicknessConverter x:Key="BooleanToUniformThicknessConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="GroupTitleGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <Border x:Name="StandardImageBorder"
+                    Width="{StaticResource AppLogoIconSize}"
+                    Height="{StaticResource AppLogoIconSize}"
+                    VerticalAlignment="Center"
+                    BorderThickness="{ThemeResource BorderImageThickness}"
+                    BorderBrush="{ThemeResource ForegroundTransparentButtonTextBrush}">
+                    <Border.Padding>
+                        <Binding Path="ShowImageBackground" Converter="{StaticResource BooleanToUniformThicknessConverter}" ConverterParameter="{StaticResource PlatedAppLogoPadding}" />
+                    </Border.Padding>
+                    <Border.Background>
+                        <Binding Path="ImageBackgroundBrush" />
+                    </Border.Background>
+                    <Border.Child>
+                        <Image x:Name="StandardImage" AccessibilityView="Raw" Stretch="UniformToFill">
+                            <Image.Source>
+                                <Binding Path="Image" />
+                            </Image.Source>
+                        </Image>
+                    </Border.Child>
+                </Border>
+                <TextBlock x:Name="Title"
+                    Column="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Left"
+                    Margin="12,0,0,2"
+                    Style="{StaticResource LocBaseTextBlockStyle}"
+                    TextWrapping="NoWrap">
+                    <TextBlock.Text>
+                        <Binding Path="Title" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

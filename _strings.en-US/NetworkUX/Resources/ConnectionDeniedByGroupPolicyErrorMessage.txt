@@ -1,0 +1,1 @@
+Your network administrator doesn’t allow simultaneous connections to your workplace network and another network.

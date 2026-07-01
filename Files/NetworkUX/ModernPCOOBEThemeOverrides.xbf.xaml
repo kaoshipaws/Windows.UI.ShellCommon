@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="using:NetworkUX.View" xmlns:local="using:NetworkUX">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="FillAccentRestBrush" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="DialogBackgroundUnderlayBrush" Color="#FF000000" Opacity="0,3" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="FillAccentRestBrush" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="DialogBackgroundUnderlayBrush" Color="#FF000000" Opacity="0,3" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="FillAccentRestBrush" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="DialogBackgroundUnderlayBrush" Color="#FFFFFFFF" Opacity="0,3" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

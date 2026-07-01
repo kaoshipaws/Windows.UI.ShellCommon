@@ -1,0 +1,1 @@
+We couldn't connect to the other %1!s!. Remove %2!s! %3!s! from your PC and add them again.

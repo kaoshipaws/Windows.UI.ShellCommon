@@ -1,0 +1,110 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEEAPTLSCertSelect">
+    <UserControl.Content>
+        <StackPanel ButtonName="okButton" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <TextBlock x:Uid="ChooseACertificateTextBlock" Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPTLSCertSelect.HasCertList" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock x:Uid="PasswordIncorrectRetryTextBlock" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPTLSCertSelect.Retry" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock x:Uid="InsertSmartCardTextBlock" Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPTLSCertSelect.SmartCardAbsent" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel x:Name="NetworkProgressPanelReadingSmartCard">
+                    <StackPanel.Visibility>
+                        <Binding Path="EAPTLSCertSelect.ReadingSmartCard" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="ReadingSmartCardTextBlock" Style="{StaticResource LabelTextBlockStyle}" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="NetworkProgressPanelReadingCertificateStore">
+                    <StackPanel.Visibility>
+                        <Binding Path="EAPTLSCertSelect.ReadingCertificateStore" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="ReadingCertificateStoreTextBlock" Style="{StaticResource LabelTextBlockStyle}" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <ComboBox Style="{StaticResource ComboBoxStyle}">
+                    <ComboBox.Visibility>
+                        <Binding Path="EAPTLSCertSelect.HasCertList" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </ComboBox.Visibility>
+                    <ComboBox.ItemsSource>
+                        <Binding Path="EAPTLSCertSelect.CertificateList" />
+                    </ComboBox.ItemsSource>
+                    <ComboBox.SelectedIndex>
+                        <Binding Path="EAPTLSCertSelect.SelectedIndex" Mode="TwoWay" />
+                    </ComboBox.SelectedIndex>
+                </ComboBox>
+                <TextBox x:Uid="NetworkConnectionUserNameTextBox" Style="{StaticResource DialogTextBoxStyle}" FlowDirection="LeftToRight" IsSpellCheckEnabled="False">
+                    <TextBox.Text>
+                        <Binding Path="EAPTLSCertSelect.Username" Mode="TwoWay" />
+                    </TextBox.Text>
+                    <TextBox.Visibility>
+                        <Binding Path="EAPTLSCertSelect.UsernameAllowed" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBox.Visibility>
+                </TextBox>
+                <PasswordBox x:Uid="NetworkConnectionPasswordBox" Style="{StaticResource DialogPasswordBoxStyle}">
+                    <PasswordBox.Password>
+                        <Binding Path="EAPTLSCertSelect.Password" Mode="TwoWay" />
+                    </PasswordBox.Password>
+                    <PasswordBox.Visibility>
+                        <Binding Path="EAPTLSCertSelect.PasswordProtected" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </PasswordBox.Visibility>
+                </PasswordBox>
+                <TextBlock x:Uid="CertificateDetailsLabelTextBlock" Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPTLSCertSelect.CertDetails" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock Style="{StaticResource ParagraphTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="EAPTLSCertSelect.CertDetails" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPTLSCertSelect.CertDetails" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel Style="{StaticResource CfeButtonPanel}">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource CfeButtonSpacerWidth}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="okButton" x:Uid="NetworkConnectionOKButton" Column="0" Style="{StaticResource CfePrimaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="EAPTLSCertSelect.Action" />
+                                    </Button.Command>
+                                    <Button.Visibility>
+                                        <Binding Path="EAPTLSCertSelect.HasCertList" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Button.Visibility>
+                                </Button>
+                                <Button x:Uid="NetworkConnectionCancelButton" Column="2" Style="{StaticResource CfeSecondaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="Action" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

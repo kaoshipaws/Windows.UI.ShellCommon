@@ -1,0 +1,303 @@
+<UserControl x:Name="ClockCalendarRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:qa="using:QuickActions"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    x:Class="ActionCenter.ClockCalendarView">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <NonemptyStringToVisibilityConverter x:Key="NonemptyStringToVisibilityConverter" />
+            <Style x:Key="DayItemStyle" TargetType="CalendarViewDayItem" BasedOn="{StaticResource CalendarViewDayItemRevealStyle}">
+                <Setter Property="Padding" Value="0,0,0,5" />
+                <Setter Property="Margin" Value="3,1,3,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CalendarViewDayItem">
+                            <ControlTemplate.Template>
+                                <TextBlock x:Name="LunarTextBlock" Style="{StaticResource DayItemLunarTextBlockStyle}" IsTextScaleFactorEnabled="False">
+                                    <TextBlock.Foreground>
+                                        <Binding Path="ForegroundBrush" />
+                                    </TextBlock.Foreground>
+                                    <TextBlock.Text>
+                                        <Binding Path="ShortTitle" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Language>
+                                        <Binding Path="LunarAutomationLanguage" FallbackValue="zh-CN" />
+                                    </TextBlock.Language>
+                                    <TextBlock.DataContext>
+                                        <Binding />
+                                    </TextBlock.DataContext>
+                                </TextBlock>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="DayItemLunarTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="Light" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+            </Style>
+            <Style x:Key="DayItemLunarStyle" TargetType="CalendarViewDayItem" BasedOn="{StaticResource DayItemStyle}">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+            </Style>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <BooleanNegationConverter x:Key="BooleanNegationConverter" />
+            <Style x:Key="BigClockStyle" TargetType="TextBlock">
+                <Setter Property="Row" Value="0" />
+                <Setter Property="RowSpan" Value="1" />
+                <Setter Property="ColumnSpan" Value="3" />
+                <Setter Property="NumeralAlignment" Value="Tabular" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="CalendarExpandCollapseStates">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="CalendarExpanding">
+                            <VisualTransition.Storyboard>
+                                <Storyboard FillBehavior="HoldEnd">
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="CalendarControlScrollViewer" TargetProperty="Height">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame x:Name="ExpandAnimationHeightReset" KeyTime="0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="CalendarControlScrollViewer" TargetProperty="MaxHeight" EnableDependentAnimation="True">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame x:Name="ExpandAnimationInitialHeight" KeyTime="0" />
+                                                <SplineDoubleKeyFrame x:Name="ExpandAnimationFinalPosition" KeyTime="0,25" KeySpline="0,0,0,1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition To="CalendarCollapsing">
+                            <VisualTransition.Storyboard>
+                                <Storyboard FillBehavior="HoldEnd">
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="CalendarControlScrollViewer" TargetProperty="Height" EnableDependentAnimation="True">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame x:Name="CollapseAnimationInitialHeight" KeyTime="0" />
+                                                <SplineDoubleKeyFrame x:Name="CollapseAnimationFinalPosition" KeyTime="0,25" KeySpline="0,0,0,1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CalendarCollapsing">
+                            <VisualState.Setters>
+                                <Setter Target="ExpandCollapseButtonIcon.(muxc:AnimatedIcon.State)" Value="NormalOn" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="CalendarCollapsed">
+                            <VisualState.Setters>
+                                <Setter Target="ExpandCollapseButtonIcon.(muxc:AnimatedIcon.State)" Value="NormalOn" />
+                                <Setter Target="CalendarHeaderMinimizedOverlay.Visibility" Value="Visible" />
+                                <Setter Target="CalendarControlScrollViewer.Height" Value="0" />
+                                <Setter Target="CalendarControl.IsEnabled" Value="False" />
+                                <Setter Target="AgendaViewer.IsEnabled" Value="False" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="CalendarExpanding">
+                            <VisualState.Setters>
+                                <Setter Target="ExpandCollapseButtonIcon.(muxc:AnimatedIcon.State)" Value="NormalOff" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="CalendarExpanded">
+                            <VisualState.Setters>
+                                <Setter Target="CalendarControlScrollViewer.Height" Value="Auto" />
+                                <Setter Target="ExpandCollapseButtonIcon.(muxc:AnimatedIcon.State)" Value="NormalOff" />
+                                <Setter Target="CalendarHeaderMinimizedOverlay.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="CalendarNotLoaded">
+                            <VisualState.Setters>
+                                <Setter Target="ExpandCollapseButtonIcon.(muxc:AnimatedIcon.State)" Value="NormalOn" />
+                                <Setter Target="CalendarHeaderMinimizedOverlay.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="CalendarSection" Margin="16,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition x:Name="TimeRow" Height="Auto" />
+                        <RowDefinition x:Name="DateRow" Height="Auto" />
+                        <RowDefinition x:Name="ClocksRow" Height="Auto" />
+                        <RowDefinition x:Name="CalendarRow" Height="*" />
+                        <RowDefinition x:Name="FocusRow" Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Border x:Name="CalendarHeaderMinimizedOverlay"
+                            Row="0"
+                            RowSpan="3"
+                            ColumnSpan="3"
+                            Background="{ThemeResource ShellSurfaceOverlayBrush}"
+                            Margin="-16,-12" />
+                        <DeferredElement>
+                            <TextBlock x:Name="ClockWithoutMeridian" Style="{StaticResource BigClockStyle}" Row="0" Column="0">
+                                <TextBlock.Inlines>
+                                    <Run FontWeight="SemiBold" FontSize="{StaticResource TitleTextBlockFontSize}" />
+                                </TextBlock.Inlines>
+                            </TextBlock>
+                        </DeferredElement>
+                        <DeferredElement>
+                            <TextBlock x:Name="ClockWithMeridian" Style="{StaticResource BigClockStyle}" Row="0" Column="0">
+                                <TextBlock.Inlines>
+                                    <Run FontWeight="SemiBold" FontSize="{StaticResource TitleTextBlockFontSize}" />
+                                    <Verbatim Value=" " />
+                                    <Run />
+                                </TextBlock.Inlines>
+                            </TextBlock>
+                        </DeferredElement>
+                        <StackPanel x:Name="CalendarHeader" Orientation="Vertical" Row="1" Column="0">
+                            <StackPanel.Children>
+                                <DeferredElement>
+                                    <Button x:Name="DateTextButton" Style="{StaticResource TextOnlyButtonStyle}">
+                                        <Button.Content>
+                                            <TextBlock />
+                                        </Button.Content>
+                                    </Button>
+                                </DeferredElement>
+                                <DeferredElement>
+                                    <Button x:Name="DateTextButtonWithClock" Style="{StaticResource TextOnlyButtonStyle}">
+                                        <Button.Resources>
+                                            <ResourceDictionary>
+                                                <ResourceDictionary.ThemeDictionaries>
+                                                    <ResourceDictionary x:Key="Light">
+                                                        <StaticResource x:Key="HyperlinkRestForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                                                        <StaticResource x:Key="HyperlinkPressedForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                                                        <StaticResource x:Key="HyperlinkPointerOverForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+                                                        <StaticResource x:Key="HyperlinkDisabledForegroundBrush" ResourceKey="TextFillColorDisabledBrush" />
+                                                    </ResourceDictionary>
+                                                    <ResourceDictionary x:Key="Dark">
+                                                        <StaticResource x:Key="HyperlinkRestForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                                                        <StaticResource x:Key="HyperlinkPressedForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                                                        <StaticResource x:Key="HyperlinkPointerOverForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+                                                        <StaticResource x:Key="HyperlinkDisabledForegroundBrush" ResourceKey="TextFillColorDisabledBrush" />
+                                                    </ResourceDictionary>
+                                                    <ResourceDictionary x:Key="HighContrast">
+                                                        <StaticResource x:Key="HyperlinkRestForegroundBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+                                                        <StaticResource x:Key="HyperlinkPressedForegroundBrush" ResourceKey="SystemColorHighlightBrush" />
+                                                        <StaticResource x:Key="HyperlinkPointerOverForegroundBrush" ResourceKey="SystemColorHighlightBrush" />
+                                                        <StaticResource x:Key="HyperlinkPointerOverBorderBrush" ResourceKey="SystemColorHighlightBrush" />
+                                                        <StaticResource x:Key="HyperlinkDisabledForegroundBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+                                                        <StaticResource x:Key="BackgroundTransparentHighlightBrush" ResourceKey="SystemColorHighlightTextBrush" />
+                                                    </ResourceDictionary>
+                                                </ResourceDictionary.ThemeDictionaries>
+                                            </ResourceDictionary>
+                                        </Button.Resources>
+                                        <Button.Content>
+                                            <TextBlock />
+                                        </Button.Content>
+                                    </Button>
+                                </DeferredElement>
+                                <TextBlock x:Name="CurrentLunarDateTextBlock" Style="{ThemeResource LocBodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Button x:Name="SettingsButton" x:Uid="AC_Calendar_SettingsButton" VerticalAlignment="Center" Column="1" Style="{StaticResource ExpandCollapseButtonStyle}" Margin="0,0,8,0">
+                            <Button.Content>
+                                <TextBlock Style="{StaticResource GlyphTextBlockStyle}" Text="" />
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="ExpandCollapseButton" VerticalAlignment="Center" Column="2" Style="{ThemeResource ExpandCollapseButtonStyle}">
+                            <Button.Content>
+                                <AnimatedIcon x:Name="ExpandCollapseButtonIcon" AccessibilityView="Raw" MaxHeight="12" MaxWidth="12">
+                                    <AnimatedIcon.Source>
+                                        <Controls_DownChevron />
+                                    </AnimatedIcon.Source>
+                                </AnimatedIcon>
+                            </Button.Content>
+                        </Button>
+                        <Grid x:Name="ClocksSection" Row="2" ColumnSpan="3" Margin="0,20,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0,5*" />
+                                <ColumnDefinition Width="0,5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock Row="0" Column="0" Style="{ThemeResource LocBodyTextBlockStyle}" />
+                                <TextBlock Row="0" Column="1" Style="{ThemeResource LocBodyTextBlockStyle}" />
+                                <TextBlock Row="1" Column="0" Style="{ThemeResource LocBodyTextBlockStyle}" />
+                                <TextBlock Row="1" Column="1" Style="{ThemeResource LocBodyTextBlockStyle}" />
+                            </Grid.Children>
+                        </Grid>
+                        <DeferredElement>
+                            <ScrollViewer x:Name="CalendarControlScrollViewer"
+                                Row="3"
+                                ColumnSpan="3"
+                                VerticalScrollBarVisibility="Hidden"
+                                BorderThickness="0,1,0,0"
+                                BorderBrush="{ThemeResource HorizontalRuleBrush}"
+                                Background="{ThemeResource ShellSurfaceOverlayBrush}"
+                                Margin="-16,12,-16,-12">
+                                <ScrollViewer.Content>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition x:Name="CalendarControlRow" Height="Auto" />
+                                            <RowDefinition x:Name="AgendaViewerRow" Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.Children>
+                                            <CalendarView x:Name="CalendarControl"
+                                                Margin="0,4,0,0"
+                                                HorizontalAlignment="Stretch"
+                                                VerticalAlignment="Stretch"
+                                                Background="#00FFFFFF"
+                                                BorderBrush="#00FFFFFF"
+                                                BorderThickness="0"
+                                                OutOfScopeBackground="#00FFFFFF"
+                                                OutOfScopeForeground="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                            <Grid x:Name="AgendaViewer"
+                                                BorderThickness="0,1,0,0"
+                                                BorderBrush="{ThemeResource HorizontalRuleBrush}"
+                                                Row="1"
+                                                MaxHeight="500"
+                                                MinHeight="150"
+                                                Margin="0,4,0,0" />
+                                        </Grid.Children>
+                                    </Grid>
+                                </ScrollViewer.Content>
+                            </ScrollViewer>
+                        </DeferredElement>
+                        <FocusSessionControl x:Name="FocusSession" Margin="-16,12,-16,-12" Row="4" ColumnSpan="3" />
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+            <Grid.AttachedFlyout>
+                <MenuFlyout x:Name="AgendaMenuFlyout">
+                    <MenuFlyout.MenuFlyoutPresenterStyle>
+                        <Style TargetType="MenuFlyoutPresenter">
+                            <Setter Property="MaxWidth" Value="1000" />
+                        </Style>
+                    </MenuFlyout.MenuFlyoutPresenterStyle>
+                    <MenuFlyout.Items>
+                        <MenuFlyoutItem x:Name="ShowHideAgendaMenuItem" />
+                        <MenuFlyoutItem x:Name="ShowHideFocusSessionMenuItem" />
+                    </MenuFlyout.Items>
+                </MenuFlyout>
+            </Grid.AttachedFlyout>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

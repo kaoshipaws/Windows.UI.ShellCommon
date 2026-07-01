@@ -1,0 +1,96 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:qa="using:QuickActions"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    xmlns:pc="using:QuickActions.ControlCenter.PlaybackControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="QuickActions.ControlCenter.ControlCenterPage">
+    <Page.Content>
+        <Grid x:Name="RootGrid"
+            Margin="12,8,12,12"
+            ManipulationMode="TranslateY"
+            IsHitTestVisible="True"
+            VerticalAlignment="Bottom"
+            HorizontalAlignment="Center">
+            <Grid.RenderTransform>
+                <CompositeTransform />
+            </Grid.RenderTransform>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="AcrylicStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoAcrylic" />
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="MediaTransportControlsRegion.Background" Value="{ThemeResource ShellSurfaceBackgroundBrush}" />
+                                <Setter Target="ControlCenterRegion.Background" Value="{ThemeResource ShellSurfaceBackgroundBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="MediaTransportControlsRegion.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                                <Setter Target="ControlCenterRegion.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="RootContent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition x:Name="MediaTransportControlsRow" Height="Auto" />
+                        <RowDefinition x:Name="ControlCenterRow" Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="ToastPeekColumn" Width="{StaticResource ToastPeekRegionWidth}" />
+                        <ColumnDefinition x:Name="ControlCenterColumn" Width="{StaticResource ControlCenterWidth}" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Grid x:Name="ToastPeekRegion" Column="0" RowSpan="2">
+                            <Grid.Children>
+                                <Border x:Name="ToastPeekRegionBorder" Background="#00FFFFFF" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="MediaTransportControlsRegion" x:Uid="MediaTransportControlsTitle"
+                            Column="1"
+                            Row="0"
+                            Translation="0,0,36"
+                            Margin="0,0,0,12"
+                            VerticalAlignment="Bottom"
+                            Height="{StaticResource MediaTransportControlsHeight}"
+                            Shadow="{StaticResource ControlCenterPageShadow}"
+                            Background="{ThemeResource ShellSurfaceBackgroundBrush}"
+                            BorderThickness="{ThemeResource ControlCenterPanelBorderThickness}"
+                            BorderBrush="{ThemeResource ControlCenterPanelBorderBrush}"
+                            BackgroundSizing="InnerBorderEdge"
+                            CornerRadius="{StaticResource OverlayCornerRadius}">
+                            <Grid.Children>
+                                <DeferredElement>
+                                    <MediaTransportControls x:Name="MediaTransportControls" />
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ControlCenterRegion" x:Uid="QuickSettingsTitle"
+                            Row="1"
+                            Column="1"
+                            Translation="0,0,36"
+                            Shadow="{StaticResource ControlCenterPageShadow}"
+                            Background="{ThemeResource ShellSurfaceBackgroundBrush}"
+                            CornerRadius="{StaticResource OverlayCornerRadius}"
+                            BorderThickness="{ThemeResource ControlCenterPanelBorderThickness}"
+                            BorderBrush="{ThemeResource ControlCenterPanelBorderBrush}"
+                            BackgroundSizing="InnerBorderEdge">
+                            <Grid.Children>
+                                <ControlCenterView x:Name="ControlCenterView" Visibility="Collapsed" />
+                                <DeferredElement>
+                                    <PaginatedControlCenterView x:Name="PaginatedControlCenterView" Visibility="Collapsed" />
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

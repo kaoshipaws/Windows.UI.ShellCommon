@@ -1,0 +1,141 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEEAPSimIdentity">
+    <UserControl.Content>
+        <StackPanel ButtonName="okButton" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <TextBlock Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="EAPSimIdentity.HeadingMessage" Converter="{StaticResource ResourceLoaderConverter}" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPSimIdentity.HeadingMessage" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel x:Name="NetworkProgressPanel">
+                    <StackPanel.Visibility>
+                        <Binding Path="EAPSimIdentity.InProgressOperation" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock Style="{StaticResource LabelTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="EAPSimIdentity.InProgressOperation" Converter="{StaticResource ResourceLoaderConverter}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <TextBlock Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="EAPSimIdentity.ErrorMessage" Converter="{StaticResource ResourceLoaderConverter}" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPSimIdentity.ErrorMessage" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Visibility>
+                        <Binding Path="EAPSimIdentity.SelectedSimPinTriesRemaining" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="SimTriesLeftLabelTextBlock" Style="{StaticResource LabelTextBlockStyle}" />
+                        <TextBlock Style="{StaticResource LabelTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="EAPSimIdentity.SelectedSimPinTriesRemaining" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <ComboBox Style="{StaticResource ComboBoxStyle}">
+                    <ComboBox.ItemsSource>
+                        <Binding Path="EAPSimIdentity.SimList" />
+                    </ComboBox.ItemsSource>
+                    <ComboBox.SelectedIndex>
+                        <Binding Path="EAPSimIdentity.SelectedSimIndex" Mode="TwoWay" />
+                    </ComboBox.SelectedIndex>
+                    <ComboBox.Visibility>
+                        <Binding Path="EAPSimIdentity.IsSimListShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </ComboBox.Visibility>
+                </ComboBox>
+                <PasswordBox x:Uid="SimSelectPinPasswordBox" Style="{StaticResource DialogPasswordBoxStyle}">
+                    <PasswordBox.Password>
+                        <Binding Path="EAPSimIdentity.Pin" Mode="TwoWay" />
+                    </PasswordBox.Password>
+                    <PasswordBox.Visibility>
+                        <Binding Path="EAPSimIdentity.IsPinRequiredForSelectedSim" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </PasswordBox.Visibility>
+                </PasswordBox>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Visibility>
+                        <Binding Path="EAPSimIdentity.SelectedSimMobileNumber" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="SimMobileNumberLabelTextBlock" Style="{StaticResource LabelTextBlockStyle}" />
+                        <TextBlock Style="{StaticResource LabelTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="EAPSimIdentity.SelectedSimMobileNumber" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Visibility>
+                        <Binding Path="EAPSimIdentity.SelectedSimIccId" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="SimIccIdLabelTextBlock" Style="{StaticResource LabelTextBlockStyle}" />
+                        <TextBlock Style="{StaticResource LabelTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="EAPSimIdentity.SelectedSimIccId" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Visibility>
+                        <Binding Path="EAPSimIdentity.SelectedSimDeviceName" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="SimDeviceNameLabelTextBlock" Style="{StaticResource LabelTextBlockStyle}" />
+                        <TextBlock Style="{StaticResource LabelTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="EAPSimIdentity.SelectedSimDeviceName" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel Style="{StaticResource CfeButtonPanel}">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource CfeButtonSpacerWidth}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="okButton" x:Uid="NetworkConnectionOKButton" Column="0" Style="{StaticResource CfePrimaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="EAPSimIdentity.Action" />
+                                    </Button.Command>
+                                    <Button.Visibility>
+                                        <Binding Path="EAPSimIdentity.IsOkButtonVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Button.Visibility>
+                                    <Button.IsEnabled>
+                                        <Binding Path="EAPSimIdentity.IsOkButtonEnabled" />
+                                    </Button.IsEnabled>
+                                </Button>
+                                <Button x:Uid="NetworkConnectionCancelButton" Column="2" Style="{StaticResource CfeSecondaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="Action" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

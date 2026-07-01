@@ -1,0 +1,56 @@
+<QuickActionLayout
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    xmlns:qa="using:QuickActions.ViewModel"
+    ResizeType="NotResizable">
+    <QuickActionLayout.Groups>
+        <QuickActionGroup Name="Vertical" CustomTemplateKey="VerticalGroupTemplateLite">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Volume" CustomTemplateKey="VolumeSliderLite" AdvancedPageLabelKey="VolumePageTooltip" AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/VolumePageViewModel.xaml" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Brightness" CustomTemplateKey="SliderLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+        <QuickActionGroup Name="Toggles" CustomTemplateKey="GridViewGroupTemplateLite">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.InputSwitcher"
+                    CustomTemplateKey="L2PageButtonLite"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/InputSwitchPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/InputSwitchHeaderViewModel.xaml"
+                    CustomAdvancedPageHeaderTemplateKey="LeftAlignedHeaderTemplate"
+                    UriPath="inputswitcher" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.EaseOfAccess" CustomTemplateKey="L2PageButtonLite" AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/EaseOfAccessPageViewModel.xaml" UriPath="easeofaccess" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.RotationLock" CustomTemplateKey="ToggleLite" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.WiFi"
+                    CustomTemplateKey="ToggleLite"
+                    AdvancedPageLabelKey="{StaticResource WiFiPageTooltipKey}"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/WiFiPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/WiFiHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate"
+                    UriPath="wifi" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Cellular"
+                    CustomTemplateKey="ToggleLite"
+                    AdvancedPageLabelKey="CellularPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/MBBPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/MBBHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.AirplaneMode" CustomTemplateKey="ToggleLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Groups>
+    <QuickActionLayout.Footer>
+        <QuickActionGroup Name="LeftFooter" CustomTemplateKey="LeftFooterTemplateLite">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Battery" CustomTemplateKey="BatteryTemplate" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+        <QuickActionGroup Name="RightFooter" CustomTemplateKey="RightFooterTemplateLite">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Power" CustomTemplateKey="FooterButtonLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Footer>
+</QuickActionLayout>

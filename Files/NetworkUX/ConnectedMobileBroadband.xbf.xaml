@@ -1,0 +1,79 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.ConnectedMobileBroadband">
+    <UserControl.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <ContentControl ContentTemplate="{StaticResource MbaeLinksTemplate}" IsTabStop="False">
+                    <ContentControl.Content>
+                        <Binding />
+                    </ContentControl.Content>
+                    <ContentControl.Visibility>
+                        <Binding Path="ShouldShowMbaeLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </ContentControl.Visibility>
+                </ContentControl>
+                <StackPanel>
+                    <StackPanel.Visibility>
+                        <Binding Path="IsMsSim" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <ContentControl Margin="0,0,0,4" ContentTemplate="{StaticResource ConnectivityProviderContentTemplate}" Style="{StaticResource ContentControlStyle}">
+                            <ContentControl.Content>
+                                <Binding />
+                            </ContentControl.Content>
+                            <ContentControl.Visibility>
+                                <Binding Path="ShouldShowDatamartContent" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </ContentControl.Visibility>
+                        </ContentControl>
+                        <CheckBox x:Name="paidCellAutoConnectCheckBox">
+                            <CheckBox.IsChecked>
+                                <Binding Path="IsAutoConnect" Mode="TwoWay" />
+                            </CheckBox.IsChecked>
+                            <CheckBox.Visibility>
+                                <Binding Path="ShowAutoConnectInFlyout" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </CheckBox.Visibility>
+                            <CheckBox.IsEnabled>
+                                <Binding Path="AutoConnectControlEnabled" />
+                            </CheckBox.IsEnabled>
+                            <CheckBox.Content>
+                                <TextBlock x:Uid="LetWindowsManageConnectionLabel" TextWrapping="Wrap" />
+                            </CheckBox.Content>
+                        </CheckBox>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel>
+                    <StackPanel.Visibility>
+                        <Binding Path="IsMsSim" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <CheckBox x:Name="autoConnectCheckBox">
+                            <CheckBox.IsChecked>
+                                <Binding Path="IsAutoConnect" Mode="TwoWay" />
+                            </CheckBox.IsChecked>
+                            <CheckBox.Visibility>
+                                <Binding Path="ShowAutoConnectInFlyout" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </CheckBox.Visibility>
+                            <CheckBox.IsEnabled>
+                                <Binding Path="AutoConnectControlEnabled" />
+                            </CheckBox.IsEnabled>
+                            <CheckBox.Content>
+                                <TextBlock x:Uid="LetWindowsManageConnectionLabel" TextWrapping="Wrap" />
+                            </CheckBox.Content>
+                        </CheckBox>
+                    </StackPanel.Children>
+                </StackPanel>
+                <Button x:Name="MbbDisconnectButton" x:Uid="DisconnectButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                    <Button.Command>
+                        <Binding Path="Action" />
+                    </Button.Command>
+                    <Button.Visibility>
+                        <Binding Path="IsAutoConnect" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                    </Button.Visibility>
+                </Button>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,1 @@
+Session switch, click to change source app.

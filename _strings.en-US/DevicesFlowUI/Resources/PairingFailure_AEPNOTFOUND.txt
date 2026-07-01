@@ -1,0 +1,1 @@
+Make sure your device is discoverable, and then try connecting again.

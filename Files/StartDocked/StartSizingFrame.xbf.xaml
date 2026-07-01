@@ -1,0 +1,139 @@
+<ContentControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:StartDocked"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="StartDocked.StartSizingFrame">
+    <ContentControl.Template>
+        <ControlTemplate TargetType="ContentControl">
+            <ControlTemplate.Template>
+                <StartSizingFramePanel>
+                    <StartSizingFramePanel.Resources>
+                        <Style TargetType="Thumb">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <ControlTemplate.Template>
+                                            <Border Background="#00FFFFFF" />
+                                        </ControlTemplate.Template>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </StartSizingFramePanel.Resources>
+                    <StartSizingFramePanel.VisualStateGroups>
+                        <VisualStateGroup>
+                            <VisualStateGroup.States>
+                                <VisualState x:Name="ResizeEnabled" />
+                                <VisualState x:Name="ResizeDisabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="VerticalThumb.Visibility" Value="Collapsed" />
+                                        <Setter Target="DiagonalThumb.Visibility" Value="Collapsed" />
+                                        <Setter Target="HorizontalThumb.Visibility" Value="Collapsed" />
+                                        <Setter Target="VerticalThumb.IsEnabled" Value="False" />
+                                        <Setter Target="DiagonalThumb.IsEnabled" Value="False" />
+                                        <Setter Target="HorizontalThumb.IsEnabled" Value="False" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="HorizontalResizeDisabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="DiagonalThumb.Visibility" Value="Collapsed" />
+                                        <Setter Target="HorizontalThumb.Visibility" Value="Collapsed" />
+                                        <Setter Target="DiagonalThumb.IsEnabled" Value="False" />
+                                        <Setter Target="HorizontalThumb.IsEnabled" Value="False" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup.States>
+                        </VisualStateGroup>
+                        <VisualStateGroup x:Name="ScreenPosition">
+                            <VisualStateGroup.States>
+                                <VisualState x:Name="BottomLeft" />
+                                <VisualState x:Name="TopLeft">
+                                    <VisualState.Setters>
+                                        <Setter Target="VerticalThumb.VerticalAlignment" Value="Bottom" />
+                                        <Setter Target="DiagonalThumb.VerticalAlignment" Value="Bottom" />
+                                        <Setter Target="VerticalThumb.Margin" Value="0,0,4,-4" />
+                                        <Setter Target="DiagonalThumb.Margin" Value="0,0,-4,-4" />
+                                        <Setter Target="HorizontalThumb.Margin" Value="0,0,-4,8" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="TopRight">
+                                    <VisualState.Setters>
+                                        <Setter Target="VerticalThumb.VerticalAlignment" Value="Bottom" />
+                                        <Setter Target="DiagonalThumb.VerticalAlignment" Value="Bottom" />
+                                        <Setter Target="DiagonalThumb.HorizontalAlignment" Value="Left" />
+                                        <Setter Target="HorizontalThumb.HorizontalAlignment" Value="Left" />
+                                        <Setter Target="VerticalThumb.Margin" Value="4,0,0,-4" />
+                                        <Setter Target="DiagonalThumb.Margin" Value="-4,0,0,-4" />
+                                        <Setter Target="HorizontalThumb.Margin" Value="-4,0,0,8" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup.States>
+                        </VisualStateGroup>
+                        <VisualStateGroup x:Name="DropShadowStates">
+                            <VisualStateGroup.States>
+                                <VisualState x:Name="DropShadowVisible" />
+                                <VisualState x:Name="DropShadowCollapsed">
+                                    <VisualState.Setters>
+                                        <Setter Target="DropShadow.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup.States>
+                        </VisualStateGroup>
+                        <VisualStateGroup x:Name="HighContrastStates">
+                            <VisualStateGroup.States>
+                                <VisualState x:Name="NormalColors" />
+                                <VisualState x:Name="HighContrastBottomCentered">
+                                    <VisualState.Setters>
+                                        <Setter Target="HighContrastOuterBorder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="HighContrastBottomLeft">
+                                    <VisualState.Setters>
+                                        <Setter Target="HighContrastOuterBorder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="HighContrastTopLeft">
+                                    <VisualState.Setters>
+                                        <Setter Target="HighContrastOuterBorder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="HighContrastTopRight">
+                                    <VisualState.Setters>
+                                        <Setter Target="HighContrastOuterBorder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup.States>
+                        </VisualStateGroup>
+                    </StartSizingFramePanel.VisualStateGroups>
+                    <StartSizingFramePanel.Children>
+                        <DeferredElement>
+                            <Border x:Name="DropShadow" CornerRadius="{ThemeResource OverlayCornerRadius}" Translation="0,0,36" Shadow="{StaticResource StartFrameShadow}" />
+                        </DeferredElement>
+                        <DeferredElement>
+                            <Border x:Name="DropShadowDismissTarget" Background="#00FFFFFF" />
+                        </DeferredElement>
+                        <ContentPresenter />
+                        <DeferredElement>
+                            <Border x:Name="HighContrastOuterBorder"
+                                BorderThickness="2"
+                                BorderBrush="{ThemeResource StartMenuHighContrastBorderBrush}"
+                                CornerRadius="{ThemeResource OverlayCornerRadius}"
+                                IsHitTestVisible="False"
+                                Visibility="Collapsed" />
+                        </DeferredElement>
+                        <ResizeThumb x:Name="VerticalThumb" x:Uid="VerticalResizeThumb" VerticalAlignment="Top" Height="8" Margin="0,-4,4,0" />
+                        <ResizeThumb x:Name="DiagonalThumb" x:Uid="DiagonalResizeThumb"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Width="8"
+                            Height="12"
+                            Margin="0,-4,-4,0" />
+                        <ResizeThumb x:Name="HorizontalThumb" x:Uid="HorizontalResizeThumb" HorizontalAlignment="Right" Width="8" Margin="0,8,-4,0" />
+                    </StartSizingFramePanel.Children>
+                </StartSizingFramePanel>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+    </ContentControl.Template>
+</ContentControl>

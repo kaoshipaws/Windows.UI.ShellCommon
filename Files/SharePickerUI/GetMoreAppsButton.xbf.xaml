@@ -1,0 +1,41 @@
+<StackPanel
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SharePickerUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:util="using:SharedUtilities"
+    x:Class="SharePickerUI.GetMoreAppsButton">
+    <StackPanel.Children>
+        <Rectangle Margin="0" Style="{StaticResource RectangleLineSeparatorStyle}" />
+        <Button Style="{StaticResource TextBlockButtonStyle}" Foreground="{ThemeResource HyperlinkAccentForegroundBrush}" HorizontalAlignment="Stretch" Padding="8,12">
+            <Button.LabeledBy>
+                <Binding ElementName="SharePicker_GetMoreApps" />
+            </Button.LabeledBy>
+            <Button.Content>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontFamily="Assets/Fonts/SharMDL2.ttf#Share MDL2 Assets"
+                            FontSize="15"
+                            Text=""
+                            IsTextScaleFactorEnabled="False" />
+                        <TextBlock x:Name="SharePicker_GetMoreApps" x:Uid="SharePicker_GetMoreApps"
+                            Column="1"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="13"
+                            FontType="{StaticResource UIText}"
+                            MaxLines="2"
+                            Style="{StaticResource CaptionTextBlockStyle}" />
+                    </Grid.Children>
+                </Grid>
+            </Button.Content>
+        </Button>
+    </StackPanel.Children>
+</StackPanel>

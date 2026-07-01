@@ -1,0 +1,1 @@
+Your PC can’t project to another screen. Try reinstalling the driver or using a different video card.

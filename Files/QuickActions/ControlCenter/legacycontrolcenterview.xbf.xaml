@@ -1,0 +1,193 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuickActions.ControlCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:qa="using:QuickActions"
+    x:Class="QuickActions.ControlCenter.LegacyControlCenterView"
+    MaxWidth="380">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="GripperBrush" Color="{StaticResource SystemChromeBlackHighColor}" Opacity="0,4644" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="GripperBrush" Color="{StaticResource SystemChromeWhiteColor}" Opacity="0,25" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <StaticResource x:Key="GripperBrush" ResourceKey="SystemControlForegroundChromeHighBrush" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <QuickActionGroupTemplateSelector x:Key="QuickActionGroupTemplateSelector" DefaultTemplateKey="VerticalGroupTemplate" />
+            <NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <LayoutSettings x:Key="LayoutSettings" />
+            <Double x:Key="L2FrameMinHeight" Value="400" />
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <BooleanNegationConverter x:Key="BooleanNegationConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="RootGrid">
+            <Grid.Children>
+                <Border x:Name="RootGridBorder" IsHitTestVisible="False" />
+                <Grid x:Name="L1Grid" Background="{ThemeResource AcrylicBackgroundModifierBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition x:Name="HeaderRow" Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition x:Name="FooterRow" Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Border x:Name="GripperHitTarget" Row="0" RowSpan="3" Background="#00FFFFFF" ManipulationMode="TranslateY" />
+                        <Button x:Name="Gripper"
+                            Row="0"
+                            Margin="0,9,0,11"
+                            Padding="0"
+                            MinHeight="0"
+                            HorizontalAlignment="Center"
+                            ManipulationMode="TranslateY">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <ControlTemplate.Template>
+                                        <Border Background="{ThemeResource GripperBrush}" Width="32" Height="4" CornerRadius="2" />
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="{ThemeResource HorizontalRuleBrush}" Row="0" Height="40" />
+                        <TextBlock x:Name="Title" x:Uid="ControlCenterTitle" Row="0" Margin="16,0,0,4" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                        <ExpandCollapseButton x:Name="ExpandCollapseButtonControl"
+                            IsChevronOnly="True"
+                            Row="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="0,0,16,0" />
+                        <Border x:Name="ScrollWrapperBorder" Row="1" Background="{ThemeResource ControlCenterOverlayBrush}">
+                            <Border.Child>
+                                <ScrollViewer x:Name="ScrollWrapper"
+                                    Margin="{ThemeResource GroupsGridViewScrollWrapperMargin}"
+                                    Padding="{ThemeResource GroupsGridViewScrollWrapperPadding}"
+                                    Height="0"
+                                    ZoomMode="Disabled"
+                                    VerticalScrollMode="Disabled"
+                                    HorizontalScrollMode="Disabled"
+                                    VerticalScrollBarVisibility="Hidden"
+                                    HorizontalScrollBarVisibility="Hidden">
+                                    <ScrollViewer.Content>
+                                        <ItemsControl x:Name="GroupsGridView" IsTabStop="False" VerticalAlignment="Top" ItemTemplateSelector="{StaticResource QuickActionGroupTemplateSelector}" />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                            </Border.Child>
+                        </Border>
+                        <Grid x:Name="Footer"
+                            Row="2"
+                            MinHeight="48"
+                            BorderThickness="0,1,0,0"
+                            BorderBrush="{ThemeResource HorizontalRuleBrush}"
+                            LandmarkType="Custom">
+                            <Grid.Children>
+                                <ItemsControl IsTabStop="False" HorizontalAlignment="Left" ItemTemplateSelector="{StaticResource QuickActionGroupTemplateSelector}" />
+                                <ItemsControl IsTabStop="False" HorizontalAlignment="Right" ItemTemplateSelector="{StaticResource QuickActionGroupTemplateSelector}" />
+                            </Grid.Children>
+                        </Grid>
+                        <CommandBar
+                            Row="2"
+                            HorizontalAlignment="Center"
+                            DefaultLabelPosition="Right"
+                            Background="#00FFFFFF"
+                            IsTextScaleFactorEnabled="False">
+                            <CommandBar.PrimaryCommands>
+                                <AppBarButton x:Name="DoneButton" x:Uid="QS_DoneEditingButton" Icon="Accept" />
+                                <AppBarButton x:Name="AddButton" x:Uid="QS_AddQuickActionButton" Icon="Add">
+                                    <AppBarButton.AttachedFlyout>
+                                        <MenuFlyout x:Name="AddQuickActionsFlyout" MenuFlyoutPresenterStyle="{StaticResource EditMenuFlyoutPresenterStyle}" />
+                                    </AppBarButton.AttachedFlyout>
+                                </AppBarButton>
+                            </CommandBar.PrimaryCommands>
+                        </CommandBar>
+                    </Grid.Children>
+                </Grid>
+                <FrameWithContentChanged x:Name="L2Frame" MinHeight="{StaticResource L2FrameMinHeight}" CornerRadius="{ThemeResource ControlLargeCornerRadius}" />
+            </Grid.Children>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ExpandCollapseStates">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="QuickActionsExpanded">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation x:Name="ExpandAnimationFinalPosition" TargetName="ScrollWrapper" TargetProperty="Height" Duration="0:0:0.20" EnableDependentAnimation="True">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition To="QuickActionsCollapsed">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation x:Name="CollapseAnimationFinalPosition"
+                                            TargetName="ScrollWrapper"
+                                            TargetProperty="Height"
+                                            To="0"
+                                            Duration="0:0:0.20"
+                                            EnableDependentAnimation="True">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="QuickActionsCollapsed">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="QuickActionsCollapseStoryboard">
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ScrollWrapper" TargetProperty="Height">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame x:Name="CollapseFinalPosition" KeyTime="0" Value="0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="QuickActionsExpanded">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="QuickActionsExpandStoryboard">
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ScrollWrapper" TargetProperty="Height">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame x:Name="ExpandFinalPosition" KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Binding Path="ExtentHeight" ElementName="ScrollWrapper" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="QuickActionsResized">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="QuickActionsResizeStoryboard">
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ScrollWrapper" TargetProperty="Height" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

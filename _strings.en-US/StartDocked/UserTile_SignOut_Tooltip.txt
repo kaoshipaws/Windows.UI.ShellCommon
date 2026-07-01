@@ -1,0 +1,1 @@
+Signing out disconnects your Cloud PC and closes all apps

@@ -1,0 +1,1682 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DevicesFlowUI"
+    xmlns:vm="using:DevicesFlowUI.ViewModel"
+    xmlns:v="using:DevicesFlowUI.View"
+    xmlns:sharedUtil="using:SharedUtilities">
+    <Boolean x:Key="YesCommand" Value="True" />
+    <Thickness x:Key="WcosPaneMargins" Value="16,16,16,6" />
+    <UnpairedDeviceListTemplateSelector x:Key="UnpairedDeviceListTemplateSelector" DeviceListView="{StaticResource DeviceListView}" UnpairedBluetoothDeviceListView="{StaticResource UnpairedBluetoothDeviceListView}" />
+    <DataTemplate x:Key="UnpairedDeviceDiscoveryView">
+        <DataTemplate.Template>
+            <Grid x:Uid="UnpairedDeviceDiscoveryConnectionExperience" IsDialog="True" Background="{ThemeResource UnpairedDeviceDiscoveryConnectionExperienceBackroundBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <Grid Row="0" Height="4">
+                        <Grid.Children>
+                            <ProgressBar Style="{StaticResource TransparentProgressStyle}" AccessibilityView="Raw">
+                                <ProgressBar.Visibility>
+                                    <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter}" ConverterParameter="SelectDevice" />
+                                </ProgressBar.Visibility>
+                                <ProgressBar.IsIndeterminate>
+                                    <Binding Path="DevicesViewModel.IsDeviceDiscoveryInProgress" />
+                                </ProgressBar.IsIndeterminate>
+                            </ProgressBar>
+                        </Grid.Children>
+                    </Grid>
+                    <TextBlock x:Name="UnpairedDeviceDiscoveryHeading"
+                        Row="1"
+                        Style="{StaticResource TitleTextBlockStyle}"
+                        HeadingLevel="Level2"
+                        NotificationKind="ItemAdded"
+                        NotificationProcessing="ImportantMostRecent"
+                        Margin="12,12,12,6">
+                        <TextBlock.AutomationId>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryHeadingAutomationIDConverter}" />
+                        </TextBlock.AutomationId>
+                        <TextBlock.Name>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryHeadingConverter}" />
+                        </TextBlock.Name>
+                        <TextBlock.NotificationDisplayString>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryHeadingConverter}" />
+                        </TextBlock.NotificationDisplayString>
+                        <TextBlock.Changed>
+                            <Binding Path="Text">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.Changed>
+                        <TextBlock.Text>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryHeadingConverter}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock x:Name="UnpairedDeviceDiscoveryInstruction"
+                        Row="2"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        NotificationKind="ItemAdded"
+                        NotificationProcessing="ImportantMostRecent"
+                        Margin="12,6">
+                        <TextBlock.AutomationId>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryHeadingAutomationIDConverter}" />
+                        </TextBlock.AutomationId>
+                        <TextBlock.Name>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryInstructionConverter}" />
+                        </TextBlock.Name>
+                        <TextBlock.NotificationDisplayString>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryInstructionConverter}" />
+                        </TextBlock.NotificationDisplayString>
+                        <TextBlock.StringChanged>
+                            <Binding Path="Text">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.StringChanged>
+                        <TextBlock.Text>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryInstructionConverter}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <ScrollViewer Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" ZoomMode="Disabled">
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter}" ConverterParameter="ChooseDeviceType" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Content>
+                            <StackPanel MinHeight="60" Margin="0,6">
+                                <StackPanel.Visibility>
+                                    <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter}" ConverterParameter="ChooseDeviceType" />
+                                </StackPanel.Visibility>
+                                <StackPanel.Children>
+                                    <Button AutomationId="BluetoothDevicesButton" Style="{StaticResource DeviceTypeChoicesButtonStyle}" ContentTemplate="{StaticResource DeviceTypeTile}" IsDefaultFocus="True">
+                                        <Button.Name>
+                                            <Binding Path="TypeChoiceBluetooth.Category" Converter="{StaticResource DeviceTypeNameConverter}" />
+                                        </Button.Name>
+                                        <Button.HelpText>
+                                            <Binding Path="TypeChoiceBluetooth.Category" Converter="{StaticResource DeviceTypeDescriptionConverter}" />
+                                        </Button.HelpText>
+                                        <Button.Content>
+                                            <Binding Path="TypeChoiceBluetooth" />
+                                        </Button.Content>
+                                        <Button.CommandParameter>
+                                            <Binding Path="TypeChoiceBluetooth" />
+                                        </Button.CommandParameter>
+                                        <Button.Command>
+                                            <Binding Path="DeviceTypeInteractionCommand" />
+                                        </Button.Command>
+                                    </Button>
+                                    <Button AutomationId="DisplayDevicesButton" Style="{StaticResource DeviceTypeChoicesButtonStyle}" ContentTemplate="{StaticResource DeviceTypeTile}">
+                                        <Button.Name>
+                                            <Binding Path="TypeChoiceMiracast.Category" Converter="{StaticResource DeviceTypeNameConverter}" />
+                                        </Button.Name>
+                                        <Button.HelpText>
+                                            <Binding Path="TypeChoiceMiracast.Category" Converter="{StaticResource DeviceTypeDescriptionConverter}" />
+                                        </Button.HelpText>
+                                        <Button.Content>
+                                            <Binding Path="TypeChoiceMiracast" />
+                                        </Button.Content>
+                                        <Button.CommandParameter>
+                                            <Binding Path="TypeChoiceMiracast" />
+                                        </Button.CommandParameter>
+                                        <Button.Command>
+                                            <Binding Path="DeviceTypeInteractionCommand" />
+                                        </Button.Command>
+                                        <Button.Visibility>
+                                            <Binding Path="IsMiracastDiscoverySupressed" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                        </Button.Visibility>
+                                    </Button>
+                                    <Button AutomationId="OtherDevicesButton" Style="{StaticResource DeviceTypeChoicesButtonStyle}" ContentTemplate="{StaticResource DeviceTypeTile}">
+                                        <Button.Name>
+                                            <Binding Path="TypeChoiceOther.Category" Converter="{StaticResource DeviceTypeNameConverter}" />
+                                        </Button.Name>
+                                        <Button.HelpText>
+                                            <Binding Path="TypeChoiceOther.Category" Converter="{StaticResource DeviceTypeDescriptionConverter}" />
+                                        </Button.HelpText>
+                                        <Button.Content>
+                                            <Binding Path="TypeChoiceOther" />
+                                        </Button.Content>
+                                        <Button.CommandParameter>
+                                            <Binding Path="TypeChoiceOther" />
+                                        </Button.CommandParameter>
+                                        <Button.Command>
+                                            <Binding Path="DeviceTypeInteractionCommand" />
+                                        </Button.Command>
+                                    </Button>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <ScrollViewer
+                        Row="3"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Disabled"
+                        ZoomMode="Disabled"
+                        VerticalAlignment="Top">
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter}" ConverterParameter="SelectDevice" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Content>
+                            <StackPanel>
+                                <StackPanel.Children>
+                                    <StackPanel>
+                                        <StackPanel.Visibility>
+                                            <Binding Path="IsBluetoothDeviceDiscoveryType" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </StackPanel.Visibility>
+                                        <StackPanel.Children>
+                                            <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplateSelector="{StaticResource UnpairedDeviceListTemplateSelector}" Margin="0,6,0,0">
+                                                <ContentControl.Content>
+                                                    <Binding Path="DevicesViewModel" />
+                                                </ContentControl.Content>
+                                            </ContentControl>
+                                            <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource ShowAllDevicesButton}">
+                                                <ContentControl.Content>
+                                                    <Binding Path="DevicesViewModel" />
+                                                </ContentControl.Content>
+                                            </ContentControl>
+                                            <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource TroubleshootBluetoothConnectionsHyperlink}">
+                                                <ContentControl.Content>
+                                                    <Binding Path="DevicesViewModel" />
+                                                </ContentControl.Content>
+                                            </ContentControl>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource DeviceListView}" Margin="0,6,0,0">
+                                        <ContentControl.Content>
+                                            <Binding Path="DevicesViewModel" />
+                                        </ContentControl.Content>
+                                        <ContentControl.Visibility>
+                                            <Binding Path="IsBluetoothDeviceDiscoveryType" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                        </ContentControl.Visibility>
+                                    </ContentControl>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <ScrollViewer
+                        Row="3"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Disabled"
+                        ZoomMode="Disabled"
+                        VerticalAlignment="Top">
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter}" ConverterParameter="ConnectedConfirmation" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Content>
+                            <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource ProjectDeviceTile}" Margin="12,6">
+                                <ContentControl.Content>
+                                    <Binding Path="DevicesViewModel.SelectedDevice" />
+                                </ContentControl.Content>
+                            </ContentControl>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <ScrollViewer
+                        Row="3"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Disabled"
+                        ZoomMode="Disabled"
+                        VerticalAlignment="Top">
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter}" ConverterParameter="UnavailableDeviceType" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Content>
+                            <StackPanel Margin="12,6">
+                                <StackPanel.Children>
+                                    <ContentControl IsTabStop="False" ContentTemplate="{StaticResource UnpairedDeviceDiscoveryNoBluetoothRadioHelp}">
+                                        <ContentControl.Content>
+                                            <Binding />
+                                        </ContentControl.Content>
+                                        <ContentControl.Visibility>
+                                            <Binding Path="DeviceDiscoveryType" Converter="{StaticResource UnpairedDeviceDiscoveryTypeToVisibilityConverter}" ConverterParameter="Bluetooth" />
+                                        </ContentControl.Visibility>
+                                    </ContentControl>
+                                    <ContentControl IsTabStop="False" ContentTemplate="{StaticResource UnpairedDeviceDiscoveryNoMiracastRadioHelp}">
+                                        <ContentControl.Content>
+                                            <Binding />
+                                        </ContentControl.Content>
+                                        <ContentControl.Visibility>
+                                            <Binding Path="DeviceDiscoveryType" Converter="{StaticResource UnpairedDeviceDiscoveryTypeToVisibilityConverter}" ConverterParameter="Miracast" />
+                                        </ContentControl.Visibility>
+                                    </ContentControl>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <Button
+                        Row="4"
+                        AutomationId="ButtonClose"
+                        Width="{StaticResource ButtonMinWidth}"
+                        HorizontalAlignment="Right"
+                        Margin="0,6,24,24">
+                        <Button.Content>
+                            <Binding Path="ViewModelState" Converter="{StaticResource UnpairedDeviceDiscoveryButtonNameConverter}" />
+                        </Button.Content>
+                        <Button.Command>
+                            <Binding Path="CommandClose" />
+                        </Button.Command>
+                    </Button>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter x:Key="UnpairedDeviceDiscoveryViewModelStateToVisibilityConverter" />
+    <UnpairedDeviceDiscoveryTypeToVisibilityConverter x:Key="UnpairedDeviceDiscoveryTypeToVisibilityConverter" />
+    <DataTemplate x:Key="UnpairedDeviceDiscoveryNoRadioHelpItem">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.Children>
+                    <TextBlock Column="0" Style="{StaticResource BodyTextBlockStyle}" Text="{StaticResource BulletPoint}" HorizontalAlignment="Center" />
+                    <TextBlock Column="1" LiveSetting="Polite" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                        <TextBlock.Name>
+                            <Binding Path="Text">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.Name>
+                        <TextBlock.Changed>
+                            <Binding Path="Text">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.Changed>
+                        <TextBlock.Text>
+                            <Binding />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="UnpairedDeviceDiscoveryNoMiracastRadioHelp">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.Visibility>
+                    <Binding Path="DeviceDiscoveryType" Converter="{StaticResource UnpairedDeviceDiscoveryTypeToVisibilityConverter}" ConverterParameter="Miracast" />
+                </Grid.Visibility>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <ContentControl
+                        Row="0"
+                        IsTabStop="False"
+                        HorizontalContentAlignment="Stretch"
+                        ContentTemplate="{StaticResource UnpairedDeviceDiscoveryNoRadioHelpItem}"
+                        Margin="24,6,48,6">
+                        <ContentControl.Content>
+                            <Binding Path="ViewModelState" Converter="{StaticResource NoRadioInstructionConverter}" />
+                        </ContentControl.Content>
+                    </ContentControl>
+                    <ContentControl x:Uid="UnpairedDeviceDiscoveryWirelessDisplayNoRadioInstr2"
+                        Row="1"
+                        IsTabStop="False"
+                        HorizontalContentAlignment="Stretch"
+                        ContentTemplate="{StaticResource UnpairedDeviceDiscoveryNoRadioHelpItem}"
+                        Margin="24,6,48,6" />
+                    <ContentControl x:Uid="UnpairedDeviceDiscoveryWirelessDisplayNoRadioInstr3"
+                        Row="2"
+                        IsTabStop="False"
+                        HorizontalContentAlignment="Stretch"
+                        ContentTemplate="{StaticResource UnpairedDeviceDiscoveryNoRadioHelpItem}"
+                        Margin="24,6,48,6" />
+                    <HyperlinkButton x:Uid="UnpairedDeviceDiscoveryWirelessDisplayNoRadioLink" Row="3" Style="{StaticResource LaunchLinkStyle}" Margin="0,6,0,0" />
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="UnpairedDeviceDiscoveryNoBluetoothRadioHelp">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <ContentControl x:Uid="UnpairedDeviceDiscoveryBluetoothNoRadioInstr1"
+                        Row="0"
+                        IsTabStop="False"
+                        HorizontalContentAlignment="Stretch"
+                        ContentTemplate="{StaticResource UnpairedDeviceDiscoveryNoRadioHelpItem}"
+                        Margin="24,6,48,6" />
+                    <ContentControl x:Uid="UnpairedDeviceDiscoveryBluetoothNoRadioInstr2"
+                        Row="1"
+                        IsTabStop="False"
+                        HorizontalContentAlignment="Stretch"
+                        ContentTemplate="{StaticResource UnpairedDeviceDiscoveryNoRadioHelpItem}"
+                        Margin="24,6,48,6" />
+                    <HyperlinkButton x:Uid="UnpairedDeviceDiscoveryBluetoothNoRadioLink" Row="2" Style="{StaticResource LaunchLinkStyle}" Margin="0,6,0,0" />
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <UnpairedDeviceDiscoveryModeToStringConverter x:Key="UnpairedDeviceDiscoveryInstructionConverter"
+        ChooseDeviceTypeResourceID="UnpairedDeviceDiscoveryCategoryInstr"
+        SelectDeviceResourceID="UnpairedDeviceDiscoverySearchingInstr"
+        NeedDisconnectResourceID="UnpairedDeviceDiscoveryNeedDisconnectInstr"
+        ConnectedConfirmationResourceID="UnpairedDeviceDiscoveryCompleteInstr"
+        UnavailableDeviceTypeResourceID="UnpairedDeviceDiscoveryNoRadioInstr"
+        DeviceConnectedWithWarningResourceID="UnpairedDeviceDiscoveryCompleteInstr" />
+    <UnpairedDeviceDiscoveryModeToStringConverter x:Key="UnpairedDeviceDiscoveryHeadingConverter"
+        ChooseDeviceTypeResourceID="UnpairedDeviceDiscoverySearchingHeading"
+        SelectDeviceResourceID="UnpairedDeviceDiscoverySearchingHeading"
+        NeedDisconnectResourceID="UnpairedDeviceDiscoveryNeedDisconnectHeading"
+        ConnectedConfirmationResourceID="UnpairedDeviceDiscoveryCompleteHeading"
+        UnavailableDeviceTypeResourceID="UnpairedDeviceDiscoveryCantConnectHeading"
+        DeviceConnectedWithWarningResourceID="UnpairedDeviceDiscoveryWarningHeading" />
+    <UnpairedDeviceDiscoveryModeToAutomationIDConverter x:Key="UnpairedDeviceDiscoveryHeadingAutomationIDConverter"
+        ChooseDeviceTypeAutomationID="ChooseDeviceTypeHeading"
+        SelectDeviceAutomationID="SelectDeviceHeading"
+        NeedDisconnectAutomationID="NeedDisconnectHeading"
+        ConnectedConfirmationAutomationID="ConnectionSuccessConfirmationHeading"
+        UnavailableDeviceTypeAutomationID="DeviceDiscoveryCantConnectHeading"
+        DeviceConnectedWithWarningAutomationID="DeviceConnectedWithWarningHeading" />
+    <UnpairedDeviceDiscoveryModeToStringConverter x:Key="UnpairedDeviceDiscoveryButtonNameConverter"
+        ChooseDeviceTypeResourceID="UnpairedDeviceDiscoverySearchingButtonName"
+        SelectDeviceResourceID="UnpairedDeviceDiscoverySearchingButtonName"
+        NeedDisconnectResourceID="UnpairedDeviceDiscoverySearchingButtonName"
+        ConnectedConfirmationResourceID="UnpairedDeviceDiscoveryCompleteButtonName"
+        UnavailableDeviceTypeResourceID="UnpairedDeviceDiscoverySearchingButtonName"
+        DeviceConnectedWithWarningResourceID="UnpairedDeviceDiscoveryCompleteButtonName" />
+    <DataTemplate x:Key="UnpairedBluetoothDeviceListView">
+        <DataTemplate.Template>
+            <NoKeyboardFocusListView x:Name="deviceList"
+                AutomationId="ListViewDevices"
+                SelectionMode="Single"
+                ItemTemplateSelector="{StaticResource BluetoothDeviceTileSelector}"
+                IsItemClickEnabled="True"
+                SetKeyboardFocusOnFirstItem="True"
+                EnableDefaultFocus="False"
+                IsDefaultFocus="True">
+                <NoKeyboardFocusListView.ItemsSource>
+                    <Binding Path="UnpairedDevices" />
+                </NoKeyboardFocusListView.ItemsSource>
+                <NoKeyboardFocusListView.Command>
+                    <Binding Path="DeviceInteractionCommand" />
+                </NoKeyboardFocusListView.Command>
+                <NoKeyboardFocusListView.HasFocus>
+                    <Binding Path="HasFocusOnUnpairedDeviceList" Mode="OneWay" />
+                </NoKeyboardFocusListView.HasFocus>
+                <NoKeyboardFocusListView.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource ListViewItemStyleNoSelection}" TargetType="NoKeyboardFocusListViewItem">
+                        <Setter Property="NameBinding" Value="{StaticResource AccessibilityHelperDeviceTile}" />
+                        <Setter Property="StatusBinding" Value="{StaticResource StatusHelperDeviceTile}" />
+                    </Style>
+                </NoKeyboardFocusListView.ItemContainerStyle>
+            </NoKeyboardFocusListView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <UIBCSettingsTextConverter x:Key="UIBCSettingsTextConverter" />
+    <DataTemplate x:Key="TopologyIconInternal">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Children>
+                    <TextBlock Text="{StaticResource DeviceLaptopPicIcon}" Style="{StaticResource TopologyTileGlyphRepaintStyle}" />
+                    <TextBlock Text="{StaticResource DeviceMonitorNoPicIcon}" Style="{StaticResource TopologyTileGlyphMediumLowStyle}" />
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="TopologyIconExternal">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Children>
+                    <TextBlock Text="{StaticResource DeviceLaptopNoPicIcon}" Style="{StaticResource TopologyTileGlyphMediumLowRepaintStyle}" />
+                    <TextBlock Text="{StaticResource DeviceMonitorRightPicIcon}" Style="{StaticResource TopologyTileGlyphStyle}" />
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="TopologyIconExtended">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Children>
+                    <TextBlock Text="{StaticResource DeviceLaptopPicIcon}" Style="{StaticResource TopologyTileGlyphRepaintStyle}" />
+                    <TextBlock Text="{StaticResource DeviceMonitorLeftPicIcon}" Style="{StaticResource TopologyTileGlyphStyle}" />
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="TopologyIconDuplicate">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Children>
+                    <TextBlock Text="{StaticResource DeviceLaptopPicIcon}" Style="{StaticResource TopologyTileGlyphRepaintStyle}" />
+                    <TextBlock Text="{StaticResource DeviceMonitorRightPicIcon}" Style="{StaticResource TopologyTileGlyphStyle}" />
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DeviceGlyphTemplateSelector x:Key="TopologyGlyphTemplateSelector" DuplicateTemplate="{StaticResource TopologyIconDuplicate}" ExtendedTemplate="{StaticResource TopologyIconExtended}" ExternalTemplate="{StaticResource TopologyIconExternal}" InternalTemplate="{StaticResource TopologyIconInternal}" />
+    <TitleConverter x:Key="TitleConverter" />
+    <DataTemplate x:Key="SystemPushButtonCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <TextBlock AutomationId="ConfirmationInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_AppInitiated_Confirmation" />
+                        </TextBlock.Text>
+                        <TextBlock.Visibility>
+                            <Binding Path="UserConsent" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_PushButton" />
+                        </TextBlock.Text>
+                        <TextBlock.Visibility>
+                            <Binding Path="UserConsent" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <Grid HorizontalAlignment="Stretch" Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingYesButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.Visibility>
+                                    <Binding Path="UserConsent" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                </Button.Visibility>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SystemPinEntryCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceNameAppName" Converter="{StaticResource FormatDeviceNameAppNameConverter}" ConverterParameter="Instruction_AppInitiated_PinEntry" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBox AutomationId="TextBoxPinEntry" Margin="0,8,0,0">
+                        <TextBox.Text>
+                            <Binding Path="Passcode" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                        </TextBox.Text>
+                        <TextBox.IsEnabled>
+                            <Binding Path="IsInputEnabled" />
+                        </TextBox.IsEnabled>
+                    </TextBox>
+                    <Grid HorizontalAlignment="Stretch" Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingAllowButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SystemPinDisplayCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <TextBlock AutomationId="ConfirmationInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_AppInitiated_Confirmation" />
+                        </TextBlock.Text>
+                        <TextBlock.Visibility>
+                            <Binding Path="UserConsent" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_PinDisplay" />
+                        </TextBlock.Text>
+                        <TextBlock.Visibility>
+                            <Binding Path="UserConsent" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <TextBlock AutomationId="TextPinDisplay" Style="{StaticResource PairingPinTextStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="Passcode" />
+                        </TextBlock.Text>
+                        <TextBlock.Visibility>
+                            <Binding Path="UserConsent" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <Grid HorizontalAlignment="Stretch" Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingYesButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                                <Button.Visibility>
+                                    <Binding Path="UserConsent" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                </Button.Visibility>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SystemPinCompareCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_AppInitiated_PinCompare" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock AutomationId="TextPinCompare" Style="{StaticResource PairingPinTextStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="Passcode" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Grid HorizontalAlignment="Stretch" Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingYesButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SystemPassphraseCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_Passphrase" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBox AutomationId="TextBoxPassphrase" Margin="0,8,0,0">
+                        <TextBox.Text>
+                            <Binding Path="Passcode" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                        </TextBox.Text>
+                        <TextBox.IsEnabled>
+                            <Binding Path="IsInputEnabled" />
+                        </TextBox.IsEnabled>
+                    </TextBox>
+                    <Grid HorizontalAlignment="Stretch" Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingAllowButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SystemGeneralErrorTemplate" />
+    <DataTemplate x:Key="SystemConfirmationCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_AppInitiated_Confirmation" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Grid HorizontalAlignment="Stretch" Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingAllowButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <CeremonyTemplateSelector x:Key="SystemCeremonyTemplateSelector"
+        PinDisplayTemplate="{StaticResource SystemPinDisplayCeremonyTemplate}"
+        PinCompareTemplate="{StaticResource SystemPinCompareCeremonyTemplate}"
+        PinEntryTemplate="{StaticResource SystemPinEntryCeremonyTemplate}"
+        PassphraseTemplate="{StaticResource SystemPassphraseCeremonyTemplate}"
+        PushButtonTemplate="{StaticResource SystemPushButtonCeremonyTemplate}"
+        ConfirmationTemplate="{StaticResource SystemConfirmationCeremonyTemplate}"
+        GeneralErrorTemplate="{StaticResource SystemGeneralErrorTemplate}" />
+    <DataTemplate x:Key="SystemCeremonyHostTemplate">
+        <DataTemplate.Template>
+            <Grid x:Uid="DevicePairingExperience" IsDialog="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <Border Style="{StaticResource PairingDialogBoxStyle}">
+                        <Border.Child>
+                            <StackPanel Row="0">
+                                <StackPanel.Children>
+                                    <StackPanel>
+                                        <StackPanel.Visibility>
+                                            <Binding Path="IsPairingCompleteUiVisible" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                        </StackPanel.Visibility>
+                                        <StackPanel.Children>
+                                            <TextBlock x:Uid="DevicePairingTitle" Style="{StaticResource SubtitleTextBlockStyle}" Margin="24,18,24,0">
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="IsLoadingUiShown" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <StackPanel>
+                                                <StackPanel.Visibility>
+                                                    <Binding Path="IsLoadingUiShown" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                                </StackPanel.Visibility>
+                                                <StackPanel.Children>
+                                                    <TextBlock AutomationId="SystemConnectingText" Style="{StaticResource SubtitleTextBlockStyle}" Margin="24,18,24,0">
+                                                        <TextBlock.Text>
+                                                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="SystemConnectingText" />
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                    <ProgressRing Margin="0,10,0,0">
+                                                        <ProgressRing.IsActive>
+                                                            <Binding Path="IsLoadingUiShown" />
+                                                        </ProgressRing.IsActive>
+                                                    </ProgressRing>
+                                                </StackPanel.Children>
+                                            </StackPanel>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <StackPanel.Visibility>
+                                            <Binding Path="IsPairingCompleteUiVisible" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </StackPanel.Visibility>
+                                        <StackPanel.Children>
+                                            <TextBlock x:Name="SystemTextPairingCompleteDeviceName"
+                                                AutomationId="TextPairingCompleteDeviceName"
+                                                Style="{StaticResource SubtitleTextBlockStyle}"
+                                                Margin="24,18,24,0"
+                                                NotificationKind="ActionCompleted"
+                                                NotificationProcessing="ImportantAll">
+                                                <TextBlock.Name>
+                                                    <Binding Path="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+                                                </TextBlock.Name>
+                                                <TextBlock.Text>
+                                                    <Binding Path="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+                                                </TextBlock.Text>
+                                                <TextBlock.NotificationDisplayString>
+                                                    <Binding Path="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+                                                </TextBlock.NotificationDisplayString>
+                                                <TextBlock.Changed>
+                                                    <Binding Path="Text">
+                                                        <Binding.RelativeSource>
+                                                            <RelativeSource Mode="Self" />
+                                                        </Binding.RelativeSource>
+                                                    </Binding>
+                                                </TextBlock.Changed>
+                                            </TextBlock>
+                                            <StackPanel Margin="24,8,24,24">
+                                                <StackPanel.Children>
+                                                    <TextBlock x:Name="SystemTextPairingCompleteStatus" AutomationId="TextPairingCompleteStatus" Style="{StaticResource BodyTextBlockStyle}" NotificationKind="ActionCompleted" NotificationProcessing="ImportantAll">
+                                                        <TextBlock.Name>
+                                                            <Binding Path="PairingResult" Converter="{StaticResource PairingResultToMessageBrushConverter}" />
+                                                        </TextBlock.Name>
+                                                        <TextBlock.Foreground>
+                                                            <Binding Path="PairingResult" Converter="{StaticResource PairingResultToMessageBrushConverter}" />
+                                                        </TextBlock.Foreground>
+                                                        <TextBlock.Text>
+                                                            <Binding Path="PairingResult" Converter="{StaticResource PairingResultToMessageConverter}" />
+                                                        </TextBlock.Text>
+                                                        <TextBlock.NotificationDisplayString>
+                                                            <Binding Path="PairingResult" Converter="{StaticResource PairingResultToMessageConverter}" />
+                                                        </TextBlock.NotificationDisplayString>
+                                                        <TextBlock.Changed>
+                                                            <Binding Path="Text">
+                                                                <Binding.RelativeSource>
+                                                                    <RelativeSource Mode="Self" />
+                                                                </Binding.RelativeSource>
+                                                            </Binding>
+                                                        </TextBlock.Changed>
+                                                    </TextBlock>
+                                                    <Grid HorizontalAlignment="Stretch" Margin="0,24,0,0">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="4" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.Children>
+                                                            <Button x:Uid="ClosePairingButton" Column="2" AutomationId="ButtonClose" Style="{StaticResource PairingDialogButtonStyle}">
+                                                                <Button.Command>
+                                                                    <Binding Path="CommandClose" />
+                                                                </Button.Command>
+                                                            </Button>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </StackPanel.Children>
+                                            </StackPanel>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <StackPanel Margin="24,8,24,24">
+                                        <StackPanel.Children>
+                                            <LiveRegionContentControl
+                                                AutomationId="ContentControlPairingCeremony"
+                                                LiveSetting="Assertive"
+                                                IsTabStop="False"
+                                                ContentTemplateSelector="{StaticResource SystemCeremonyTemplateSelector}"
+                                                HorizontalContentAlignment="Stretch">
+                                                <LiveRegionContentControl.DataContext>
+                                                    <Binding Path="Ceremony" />
+                                                </LiveRegionContentControl.DataContext>
+                                                <LiveRegionContentControl.Content>
+                                                    <Binding />
+                                                </LiveRegionContentControl.Content>
+                                                <LiveRegionContentControl.Visibility>
+                                                    <Binding Path="IsCeremonyUiVisible" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                                </LiveRegionContentControl.Visibility>
+                                            </LiveRegionContentControl>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Border.Child>
+                    </Border>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <AutomationPropertyHelper x:Key="StatusHelperDeviceTile" BindingPath="DeviceStatus" Converter="{StaticResource DeviceStatusConverter}" />
+    <String x:Key="SliderThumb" Value="" />
+    <DataTemplate x:Key="ShowAllDevicesButton">
+        <DataTemplate.Template>
+            <Button x:Uid="ShowAllDevicesButton" Style="{StaticResource DeviceTileButtonWinuiFluentStyle}" Padding="8,4">
+                <Button.CommandParameter>
+                    <Binding />
+                </Button.CommandParameter>
+                <Button.Command>
+                    <Binding Path="EnableShowAllDevicesButton" />
+                </Button.Command>
+                <Button.Visibility>
+                    <Binding Path="DisplayShowAllDevicesOption" Converter="{StaticResource BoolToVisibilityConverter}" />
+                </Button.Visibility>
+            </Button>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <String x:Key="RightChevron" Value="" />
+    <ReadyToCastSubHeaderConverter x:Key="ReadyToCastSubHeaderConverter" />
+    <DataTemplate x:Key="ProjectDeviceTile">
+        <DataTemplate.Template>
+            <StackPanel HorizontalAlignment="Stretch">
+                <StackPanel.Background>
+                    <Binding Path="DeviceStatus" Converter="{StaticResource AppearanceConverter}" ConverterParameter="BackgroundColor" />
+                </StackPanel.Background>
+                <StackPanel.Children>
+                    <ContentControl x:Name="deviceObject" AutomationId="ContentControlDeviceObject" IsTabStop="False" ContentTemplateSelector="{StaticResource DeviceObjectTemplateSelector}" HorizontalContentAlignment="Stretch">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                    </ContentControl>
+                    <ContentControl x:Name="deviceObjectActions" AutomationId="ContentControlDeviceObjectActions" IsTabStop="False" Style="{StaticResource DeviceObjectActionsStyle}" ContentTemplateSelector="{StaticResource DevicesInteractionTemplateSelector}">
+                        <ContentControl.Content>
+                            <Binding Path="InteractionViewModel" />
+                        </ContentControl.Content>
+                        <ContentControl.Visibility>
+                            <Binding Path="DeviceObjectInteraction" Converter="{StaticResource DeviceInteractionToVisibilityConverter}" />
+                        </ContentControl.Visibility>
+                    </ContentControl>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <Thickness x:Key="ProjectDeviceTileMargin" Value="0,0,0,8" />
+    <Thickness x:Key="ProjectDeviceTileMarginWithCustomAppearance" Value="2" />
+    <DataTemplate x:Key="ProjectDeviceListNewView">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <StackPanel Row="0" Margin="0,-4,0,0">
+                        <StackPanel.Visibility>
+                            <Binding Path="CanDeviceConnectToWirelessDisplay" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <Grid Height="4">
+                                <Grid.Children>
+                                    <ProgressBar AccessibilityView="Raw">
+                                        <ProgressBar.Visibility>
+                                            <Binding Path="IsDeviceDiscoveryInProgress" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </ProgressBar.Visibility>
+                                        <ProgressBar.IsIndeterminate>
+                                            <Binding Path="IsDeviceDiscoveryInProgress" />
+                                        </ProgressBar.IsIndeterminate>
+                                    </ProgressBar>
+                                </Grid.Children>
+                            </Grid>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel Row="1">
+                        <StackPanel.Visibility>
+                            <Binding Path="CanDeviceConnectToWirelessDisplay" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock AutomationId="AvailableDisplaysTextBlock" Margin="{StaticResource WcosPaneMargins}" Style="{StaticResource SecondaryBodyStyleWcos}">
+                                <TextBlock.Text>
+                                    <Binding Path="IsDisplayDevicesOnlyMode" Converter="{StaticResource DevicesAvailabilityHeaderConverter}" />
+                                </TextBlock.Text>
+                                <TextBlock.Visibility>
+                                    <Binding Path="ShowNoDeviceMessage" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel Row="2">
+                        <StackPanel.Visibility>
+                            <Binding Path="CanDeviceConnectToWirelessDisplay" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="NoDisplaysAvailableMessageonTimeOut" AutomationId="TextDeviceListEmpty" Style="{StaticResource DisabledTextStyle}">
+                                <TextBlock.Visibility>
+                                    <Binding Path="ShowNoDeviceMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <ScrollViewer Row="3" Style="{StaticResource ScrollViewerWcosStyle}">
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ViewModelState" Converter="{StaticResource DeviceDiscoveryViewModelStateToVisibilityConverter}" ConverterParameter="SelectDevice" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Content>
+                            <StackPanel>
+                                <StackPanel.Name>
+                                    <Binding Path="CanDeviceConnectToWirelessDisplay" Converter="{StaticResource DeviceListAutomationNameConverter}" />
+                                </StackPanel.Name>
+                                <StackPanel.Children>
+                                    <ContentControl IsTabStop="False" ContentTemplate="{StaticResource DeviceListView}" HorizontalContentAlignment="Stretch">
+                                        <ContentControl.Content>
+                                            <Binding />
+                                        </ContentControl.Content>
+                                    </ContentControl>
+                                    <TextBlock x:Uid="WifiDisabledMessageOnDeviceSearchHeader" AutomationId="HeaderDeviceWiFiDisabled" Style="{StaticResource DisabledTextHeaderStyle}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShowWiFiDisabledMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <TextBlock x:Uid="WifiDisabledMessageOnDeviceSearch" AutomationId="TextDeviceWiFiDisabled" Style="{StaticResource DisabledTextStyle}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShowWiFiDisabledMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <AccentAwareHyperlinkButton x:Uid="LaunchWifiAdvancedPage" Margin="24,12,24,0" AutomationId="HyperlinkLaunchWifiAdvancedPage">
+                                        <AccentAwareHyperlinkButton.Command>
+                                            <Binding Path="LaunchWifiAdvancedPageCommand" />
+                                        </AccentAwareHyperlinkButton.Command>
+                                        <AccentAwareHyperlinkButton.Visibility>
+                                            <Binding Path="ShowWiFiDisabledMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </AccentAwareHyperlinkButton.Visibility>
+                                    </AccentAwareHyperlinkButton>
+                                    <TextBlock x:Uid="DeviceSearchMiracastNotSupportedWcosHeader" AutomationId="HeaderDeviceMiracastNotSupported" Style="{StaticResource DisabledTextHeaderStyle}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShowMiracastNotSupportedMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <TextBlock x:Uid="DeviceSearchMiracastNotSupportedWcos" AutomationId="TextDeviceMiracastNotSupported" Style="{StaticResource DisabledTextStyle}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShowMiracastNotSupportedMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <ProjectDeviceGlyphConverter x:Key="ProjectDeviceGlyphConverter" />
+    <PinnedTooltipConverter x:Key="PinnedTooltipConverter" />
+    <PinnedIconGlyphConverter x:Key="PinnedIconGlyphConverter" />
+    <PinnedButtonNameConverter x:Key="PinnedButtonNameConverter" />
+    <PercentageIntToStringConverter x:Key="PercentageIntToStringConverter" />
+    <Thickness x:Key="PaneMargins" Value="12,0" />
+    <PairingResultToMessageConverter x:Key="PairingResultToMessageConverter" />
+    <PairingResultToMessageBrushConverter x:Key="PairingResultToMessageBrushConverter" />
+    <PairingCeremonyDividerLineVisibilityConverter x:Key="PairingCeremonyDividerLineVisibilityConverter" />
+    <WiFiWLANConverter x:Key="NoRadioInstructionConverter" WiFiID="UnpairedDeviceDiscoveryWirelessDisplayNoRadioInstr1" WLANID="UnpairedDeviceDiscoveryWirelessDisplayNoRadioInstr1Alt" />
+    <Boolean x:Key="NoCommand" Value="False" />
+    <Boolean x:Key="NegateBool" Value="True" />
+    <NegateBoolConverter x:Key="NegateBoolConverter" />
+    <AutomationPropertyHelper x:Key="NameHelperDisplayTopology" Converter="{StaticResource DisplayTopologyDescriptionConverter}" />
+    <AutomationPropertyHelper x:Key="NameHelperDeviceTile" BindingPath="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+    <DataTemplate x:Key="MainViewTopologyTile">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Stretch">
+                <StackPanel.Children>
+                    <ContentControl IsTabStop="False" Style="{StaticResource MainViewTopologyItemStyle}" ContentTemplateSelector="{StaticResource TopologyGlyphTemplateSelector}">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                    </ContentControl>
+                    <TextBlock
+                        AutomationId="TextTopologyTileDescription"
+                        FontSize="14"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        VerticalAlignment="Center"
+                        Margin="12,0,0,0">
+                        <TextBlock.Text>
+                            <Binding Converter="{StaticResource DisplayTopologyDescriptionConverter}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <LatencyTextConverter x:Key="LatencyTextConverter" />
+    <LatencySelectedBackgroundConverter x:Key="LatencySelectedBackgroundConverter" />
+    <DataTemplate x:Key="InlinePushButtonCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource PairingCeremonyPanelStyle}">
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource PairingInstructionTextStyle}" Margin="0,0,0,12">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_PushButton" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Button x:Uid="PairingCancelButton" HorizontalAlignment="Right" AutomationId="ButtonCancel" MinWidth="{StaticResource ButtonMinWidth}" Margin="{StaticResource ButtonMargin}">
+                        <Button.Command>
+                            <Binding Path="CommandCancel" />
+                        </Button.Command>
+                        <Button.IsEnabled>
+                            <Binding Path="IsCancelEnabled" />
+                        </Button.IsEnabled>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="InlinePushButtonCeremonyTemplate2">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource PairingCeremonyPanelStyle}">
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource PairingInstructionTextStyle}" Margin="0,0,0,12">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="ConnectInstruction_PushButton" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Button x:Uid="PairingCancelButton" HorizontalAlignment="Right" AutomationId="ButtonCancel" MinWidth="{StaticResource ButtonMinWidth}" Margin="{StaticResource ButtonMargin}">
+                        <Button.Command>
+                            <Binding Path="CommandCancel" />
+                        </Button.Command>
+                        <Button.IsEnabled>
+                            <Binding Path="IsCancelEnabled" />
+                        </Button.IsEnabled>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="InlinePinDisplayCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource PairingCeremonyPanelStyle}">
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource PairingInstructionTextStyle}" Margin="0,0,0,12">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_PinDisplay" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock AutomationId="TextPinDisplay" Style="{StaticResource PairingPinTextStyle}" Margin="0,0,0,12">
+                        <TextBlock.Text>
+                            <Binding Path="Passcode" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Button x:Uid="PairingCancelButton" AutomationId="ButtonCancel" Margin="{StaticResource ButtonMargin}" MinWidth="{StaticResource ButtonMinWidth}">
+                        <Button.Command>
+                            <Binding Path="CommandCancel" />
+                        </Button.Command>
+                        <Button.IsEnabled>
+                            <Binding Path="IsCancelEnabled" />
+                        </Button.IsEnabled>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="InlinePinCompareCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource PairingCeremonyPanelStyle}">
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource PairingInstructionTextStyle}" Margin="0,0,0,12">
+                        <TextBlock.Changed>
+                            <Binding Path="Text">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.Changed>
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_PinCompare" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock AutomationId="TextPinCompare" Style="{StaticResource PairingPinTextStyle}" Margin="0,0,0,12">
+                        <TextBlock.Changed>
+                            <Binding Path="Text">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.Changed>
+                        <TextBlock.Text>
+                            <Binding Path="Passcode" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Grid HorizontalAlignment="Stretch" Margin="{StaticResource ButtonMargin}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingOkButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingConnectButtonStyle}" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="InlinePassphraseCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource PairingCeremonyPanelStyle}">
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource PairingInstructionTextStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_Passphrase" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBox AutomationId="TextBoxPassphrase" Margin="0,8,0,12">
+                        <TextBox.Text>
+                            <Binding Path="Passcode" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                        </TextBox.Text>
+                        <TextBox.IsEnabled>
+                            <Binding Path="IsInputEnabled" />
+                        </TextBox.IsEnabled>
+                    </TextBox>
+                    <Grid HorizontalAlignment="Stretch" Margin="{StaticResource ButtonMargin}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingOkButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingConnectButtonStyle}" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="InlineGeneralErrorTemplate" />
+    <DataTemplate x:Key="InlineConfirmationCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource PairingCeremonyPanelStyle}">
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource PairingInstructionTextStyle}" Margin="0,0,0,12">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_Confirmation" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Grid HorizontalAlignment="Stretch" Margin="{StaticResource ButtonMargin}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingOkButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingConnectButtonStyle}" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <CeremonyTemplateSelector x:Key="InlineCeremonyTemplateSelector"
+        PinDisplayTemplate="{StaticResource InlinePinDisplayCeremonyTemplate}"
+        PinCompareTemplate="{StaticResource InlinePinCompareCeremonyTemplate}"
+        PinEntryTemplate="{StaticResource InlinePinEntryCeremonyTemplate}"
+        PassphraseTemplate="{StaticResource InlinePassphraseCeremonyTemplate}"
+        PushButtonTemplate="{StaticResource InlinePushButtonCeremonyTemplate}"
+        PushButtonTemplate2="{StaticResource InlinePushButtonCeremonyTemplate2}"
+        ConfirmationTemplate="{StaticResource InlineConfirmationCeremonyTemplate}"
+        GeneralErrorTemplate="{StaticResource InlineGeneralErrorTemplate}" />
+    <DataTemplate x:Key="InlineCeremonyHostTemplate">
+        <DataTemplate.Template>
+            <LiveRegionContentControl
+                AutomationId="ContentControlPairingCeremony"
+                LiveSetting="Assertive"
+                IsTabStop="False"
+                ContentTemplateSelector="{StaticResource InlineCeremonyTemplateSelector}"
+                HorizontalContentAlignment="Stretch">
+                <LiveRegionContentControl.DataContext>
+                    <Binding Path="Ceremony" />
+                </LiveRegionContentControl.DataContext>
+                <LiveRegionContentControl.Content>
+                    <Binding />
+                </LiveRegionContentControl.Content>
+                <LiveRegionContentControl.Visibility>
+                    <Binding Path="IsCeremonyUiVisible" Converter="{StaticResource BoolToVisibilityConverter}" />
+                </LiveRegionContentControl.Visibility>
+            </LiveRegionContentControl>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <InfraWalkAwayVisibilityConverter x:Key="InfraWalkAwayVisibilityConverter" />
+    <FormatDeviceNameConverter x:Key="FormatDeviceNameConverter" />
+    <FormatDeviceNameAppNameConverter x:Key="FormatDeviceNameAppNameConverter" />
+    <DataTemplate x:Key="ExternalDisplayModeView">
+        <DataTemplate.Template>
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <ExternalDisplayPrivacyScreenControl Row="0" ColumnSpan="2" />
+                    <ScrollViewer
+                        ZoomMode="Disabled"
+                        HorizontalScrollMode="Disabled"
+                        VerticalScrollBarVisibility="Auto"
+                        VerticalScrollMode="Auto"
+                        AccessibilityView="Raw"
+                        Row="1"
+                        ColumnSpan="2">
+                        <ScrollViewer.Content>
+                            <ExternalDisplayModeControl>
+                                <ExternalDisplayModeControl.SelectedDevice>
+                                    <Binding Path="SelectedDevice" />
+                                </ExternalDisplayModeControl.SelectedDevice>
+                            </ExternalDisplayModeControl>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <DisconnectConnectedDeviceControl Row="2" Column="1" Margin="0,16,16,16" />
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <EmptyFieldToVisibilityConverter x:Key="EmptyFieldToVisibilityConverter" />
+    <String x:Key="DisplayTopologyView" Value="Windows.Internal.ShellExperience.DisplayTopology" />
+    <DisplayTopologyStateConverter x:Key="DisplayTopologyStateConverter" />
+    <DisplayTopologyListTemplateSelector x:Key="DisplayTopologyListTemplateSelector" DisplayTopologyListTemplate="{StaticResource DisplayTopologyList}" />
+    <DisplayTopologyDescriptionConverter x:Key="DisplayTopologyDescriptionConverter" />
+    <DisplaySwitchTopologyRevertCountdownConverter x:Key="DisplaySwitchTopologyRevertCountdownConverter" />
+    <DisplaySwitchStateVisibilityConverter x:Key="DisplaySwitchStateVisibilityConverter" />
+    <String x:Key="DisplaySwitchStateErrorVisibilityConverterMode" Value="DisplaySwitchStateErrorVisibilityConverter" />
+    <String x:Key="DisplaySwitchStateContentVisibilityConverterMode" Value="DisplaySwitchStateContentVisibilityConverter" />
+    <String x:Key="DisplaySwitchStateConfirmationVisibilityConverterMode" Value="DisplaySwitchStateConfirmationVisibilityConverter" />
+    <DataTemplate x:Key="DisconnectDeviceView">
+        <DataTemplate.Template>
+            <Button x:Uid="DisconnectDevice" AutomationId="ButtonDisconnect" Margin="{StaticResource ButtonMargin}" MinWidth="{StaticResource ButtonMinWidth}" HorizontalAlignment="Right">
+                <Button.Command>
+                    <Binding Path="DisconnectDeviceCommand" />
+                </Button.Command>
+            </Button>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DevicesFlowTemplateSelector x:Key="DevicesInteractionTemplateSelector"
+        DisplaySwitchTemplate="{StaticResource DisplaySwitchViewWithProgressBar}"
+        DeviceDisconnectTemplate="{StaticResource DisconnectDeviceView}"
+        BluetoothDeviceDisconnectTemplate="{StaticResource BluetoothDisconnectDeviceView}"
+        BluetoothDisconnectWithSharedAudioTemplate="{StaticResource BluetoothDisconnectWithSharedAudioDeviceView}"
+        BluetoothDeviceRemoveTemplate="{StaticResource BluetoothRemoveDeviceView}"
+        DevicePairingTemplate="{StaticResource InlineCeremonyHostTemplate}" />
+    <DevicesFlowTemplateSelector x:Key="DevicesFlowTemplateSelector"
+        DisplaySwitchTemplate="{StaticResource DisplaySwitchMainView}"
+        ProjectDeviceListTemplate="{StaticResource ProjectDeviceListView}"
+        ProjectDeviceListNewTemplate="{StaticResource ProjectDeviceListNewView}"
+        UnpairedDeviceDiscoveryTemplate="{StaticResource UnpairedDeviceDiscoveryView}"
+        DevicePairingTemplate="{StaticResource SystemCeremonyHostTemplate}"
+        DeviceDiscoveryErrorTemplate="{StaticResource DeviceDiscoveryError}"
+        MiracastBannerTemplate="{StaticResource MiracastBannerView}" />
+    <DevicesAvailabilityHeaderConverter x:Key="DevicesAvailabilityHeaderConverter" />
+    <DataTemplate x:Key="DeviceTypeTile">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <Grid VerticalAlignment="Center" MinHeight="60">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <TextBlock Padding="0,15,12,12" Column="0" Style="{StaticResource InterfaceTileGlyphStyle}" AccessibilityView="Raw">
+                                <TextBlock.Text>
+                                    <Binding Path="Category" Converter="{StaticResource DeviceTypeGlyphConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <StackPanel Column="1" Padding="0,10">
+                                <StackPanel.Children>
+                                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" AccessibilityView="Raw">
+                                        <TextBlock.Text>
+                                            <Binding Path="Category" Converter="{StaticResource DeviceTypeNameConverter}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock Style="{StaticResource DeviceTypeDescriptionStyle}" AccessibilityView="Raw">
+                                        <TextBlock.Text>
+                                            <Binding Path="Category" Converter="{StaticResource DeviceTypeDescriptionConverter}" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShouldUseWcosStyle" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <TextBlock Style="{StaticResource DeviceTypeDescriptionStyleWcos}" AccessibilityView="Raw">
+                                        <TextBlock.Text>
+                                            <Binding Path="Category" Converter="{StaticResource DeviceTypeDescriptionConverter}" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShouldUseWcosStyle" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <UnpairedDeviceDiscoveryDeviceTypeConverter x:Key="DeviceTypeNameConverter" BluetoothResourceID="UnpairedDeviceDiscoveryBluetoothLabel" MiracastResourceID="UnpairedDeviceDiscoveryMiracastLabel" OtherDevicesResourceID="UnpairedDeviceDiscoveryOtherDevicesLabel" />
+    <DeviceTypeGlyphConverter x:Key="DeviceTypeGlyphConverter" />
+    <UnpairedDeviceDiscoveryDeviceTypeConverter x:Key="DeviceTypeDescriptionConverter" BluetoothResourceID="UnpairedDeviceDiscoveryBluetoothSecondaryText" MiracastResourceID="UnpairedDeviceDiscoveryMiracastSecondaryText" OtherDevicesResourceID="UnpairedDeviceDiscoveryOtherDevicesSecondaryText" />
+    <Style x:Key="DeviceTypeChoicesButtonStyle" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Margin" Value="0,3" />
+    </Style>
+    <DeviceTileMarginConverter x:Key="DeviceTileMarginConverter" />
+    <DeviceStatusToForegroundConverter x:Key="DeviceStatusToForegroundConverter" />
+    <DeviceStatusConverter x:Key="DeviceStatusConverter" />
+    <DeviceSearchBluetoothDisabledConverter x:Key="DeviceSearchBluetoothDisabledConverter" />
+    <DeviceObjectTemplateSelector x:Key="DeviceObjectTemplateSelector" AssociationEndPointTemplate="{StaticResource ProjectAepDeviceTile}" DeviceInterfaceTemplate="{StaticResource ProjectInterfaceDeviceTile}" />
+    <String x:Key="DeviceMonitorRightPicIcon" Value="" />
+    <String x:Key="DeviceMonitorNoPicIcon" Value="" />
+    <String x:Key="DeviceMonitorLeftPicIcon" Value="" />
+    <DataTemplate x:Key="DeviceListView">
+        <DataTemplate.Template>
+            <NoKeyboardFocusListView x:Name="deviceList"
+                AutomationId="ListViewDevices"
+                SelectionMode="Single"
+                ItemTemplateSelector="{StaticResource BluetoothDeviceTileSelector}"
+                IsItemClickEnabled="True"
+                SetKeyboardFocusOnFirstItem="True"
+                EnableDefaultFocus="False"
+                IsDefaultFocus="True">
+                <NoKeyboardFocusListView.ItemsSource>
+                    <Binding Path="Devices" />
+                </NoKeyboardFocusListView.ItemsSource>
+                <NoKeyboardFocusListView.Command>
+                    <Binding Path="DeviceInteractionCommand" />
+                </NoKeyboardFocusListView.Command>
+                <NoKeyboardFocusListView.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource ListViewItemStyleNoSelection}" TargetType="NoKeyboardFocusListViewItem">
+                        <Setter Property="NameBinding" Value="{StaticResource AccessibilityHelperDeviceTile}" />
+                        <Setter Property="StatusBinding" Value="{StaticResource StatusHelperDeviceTile}" />
+                    </Style>
+                </NoKeyboardFocusListView.ItemContainerStyle>
+            </NoKeyboardFocusListView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DeviceListLengthToVisibilityConverter x:Key="DeviceListLengthToVisibilityConverter" />
+    <DeviceListAutomationNameConverter x:Key="DeviceListAutomationNameConverter" />
+    <String x:Key="DeviceLaptopPicIcon" Value="" />
+    <String x:Key="DeviceLaptopNoPicIcon" Value="" />
+    <DeviceInteractionToVisibilityConverter x:Key="DeviceInteractionToVisibilityConverter" />
+    <DeviceInteractionToGlyphConverter x:Key="DeviceInteractionToGlyphConverter" />
+    <DeviceFriendlyNameConverter x:Key="DeviceFriendlyNameConverter" />
+    <DeviceFriendlyNameConnectedConverter x:Key="DeviceFriendlyNameConnectedConverter" />
+    <String x:Key="DeviceDiscoveryView" Value="Windows.Internal.ShellExperience.DeviceDiscovery" />
+    <DeviceDiscoveryViewModelStateToVisibilityConverter x:Key="DeviceDiscoveryViewModelStateToVisibilityConverter" />
+    <DeviceAccessibilityDetailConverter x:Key="DeviceAccessibilityDetailConverter" />
+    <CountdownTimerConverter x:Key="CountdownTimerConverter" />
+    <ConnectionStatusVisibilityConverter x:Key="ConnectionStatusVisibilityConverter" />
+    <ConnectionStateConverter x:Key="ConnectionStateConverter" />
+    <String x:Key="Cog" Value="" />
+    <Thickness x:Key="CastPaneMargins" Value="16,8,16,6" />
+    <Double x:Key="ButtonMinWidth" Value="148" />
+    <String x:Key="BulletPoint" Value="•" />
+    <BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    <DataTemplate x:Key="BluetoothRemoveDeviceView">
+        <DataTemplate.Template>
+            <Button x:Uid="RemoveDevice" AutomationId="ButtonRemoveDevice" Margin="{StaticResource ButtonMargin}" MinWidth="{StaticResource ButtonMinWidth}" HorizontalAlignment="Right">
+                <Button.Command>
+                    <Binding Path="RemoveDeviceCommand" />
+                </Button.Command>
+            </Button>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="BluetoothPlaceholderTemplate">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Vertical">
+                <StackPanel.Children>
+                    <TextBlock Text="Placeholder bluetooth pairing template" />
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="BluetoothDisconnectWithSharedAudioDeviceView">
+        <DataTemplate.Template>
+            <Grid HorizontalAlignment="Right" Margin="{StaticResource ButtonMargin}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.Children>
+                    <Button x:Uid="LaunchShareAudioPage"
+                        Column="0"
+                        AutomationId="LaunchShareAudioPageNavigationButton"
+                        HorizontalAlignment="Stretch"
+                        MinWidth="{StaticResource ButtonMinWidth}"
+                        AutoTooltip="True">
+                        <Button.Command>
+                            <Binding Path="LaunchSharedAudioPageCommand" />
+                        </Button.Command>
+                    </Button>
+                    <Button x:Uid="DisconnectDevice"
+                        Column="2"
+                        AutomationId="ButtonDisconnect"
+                        HorizontalAlignment="Stretch"
+                        MinWidth="{StaticResource ButtonMinWidth}"
+                        AutoTooltip="True">
+                        <Button.Command>
+                            <Binding Path="DisconnectDeviceCommand" />
+                        </Button.Command>
+                    </Button>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="BluetoothDisconnectDeviceView">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="10">
+                <StackPanel.Children>
+                    <Button x:Uid="DisconnectDevice" AutomationId="ButtonDisconnect" Margin="{StaticResource ButtonMargin}" MinWidth="{StaticResource ButtonMinWidth}" HorizontalAlignment="Right">
+                        <Button.Command>
+                            <Binding Path="DisconnectDeviceCommand" />
+                        </Button.Command>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <BluetoothDeviceTileSelector x:Key="BluetoothDeviceTileSelector" ClassicAudioDeviceTile="{StaticResource ProjectDeviceTile}" LEAudioPairingTile="{StaticResource ProjectCoordinatedSetPairingDeviceTile}" />
+    <DataTemplate x:Key="BluetoothDeviceListView">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <StackPanel Row="0" Margin="0,-4,0,0">
+                        <StackPanel.Visibility>
+                            <Binding Path="IsBluetoothRadioOn" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <Grid Height="4">
+                                <Grid.Children>
+                                    <ProgressBar IsIndeterminate="True" AccessibilityView="Raw">
+                                        <ProgressBar.Visibility>
+                                            <Binding Path="IsPairedDeviceDiscoveryOnlyMode" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                        </ProgressBar.Visibility>
+                                    </ProgressBar>
+                                </Grid.Children>
+                            </Grid>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <ScrollViewer Row="1" Style="{StaticResource ScrollViewerWcosStyle}">
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ShowBluetoothDisabledMessageIfNoPairedDevices" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Content>
+                            <StackPanel>
+                                <StackPanel.Children>
+                                    <StackPanel>
+                                        <StackPanel.Visibility>
+                                            <Binding Path="PairedDevices" Converter="{StaticResource DeviceListLengthToVisibilityConverter}" />
+                                        </StackPanel.Visibility>
+                                        <StackPanel.Children>
+                                            <TextBlock x:Uid="PairedDevices" AutomationId="PairedDevices" Style="{StaticResource ListHeaderStyleBluetooth}" />
+                                            <ContentControl Name="PairedDevices" IsTabStop="False" ContentTemplate="{StaticResource PairedDeviceListView}" HorizontalContentAlignment="Stretch">
+                                                <ContentControl.Content>
+                                                    <Binding />
+                                                </ContentControl.Content>
+                                            </ContentControl>
+                                            <Rectangle
+                                                HorizontalAlignment="Stretch"
+                                                Height="1"
+                                                Fill="{ThemeResource SystemControlPageTextBaseMediumBrush}"
+                                                Opacity="0,2"
+                                                Margin="0,0,0,8">
+                                                <Rectangle.Visibility>
+                                                    <Binding Path="IsBluetoothRadioOn" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                                </Rectangle.Visibility>
+                                            </Rectangle>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <TextBlock x:Uid="DisconnectMiracastToUseBluetooth" AutomationId="DisconnectMiracastToUseBluetooth" Style="{StaticResource ListHeaderStyleBluetooth}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="IsPairedDeviceDiscoveryOnlyMode" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <StackPanel>
+                                        <StackPanel.Visibility>
+                                            <Binding Path="IsPairedDeviceDiscoveryOnlyMode" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                        </StackPanel.Visibility>
+                                        <StackPanel.Children>
+                                            <TextBlock x:Uid="NotPaired" AutomationId="NotPaired" Style="{StaticResource ListHeaderStyleBluetooth}">
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="IsBluetoothRadioOn" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <ContentControl Name="NotPaired" IsTabStop="False" ContentTemplate="{StaticResource UnpairedDeviceListView}" HorizontalContentAlignment="Stretch">
+                                                <ContentControl.Content>
+                                                    <Binding />
+                                                </ContentControl.Content>
+                                            </ContentControl>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <StackPanel Row="1">
+                        <StackPanel.Visibility>
+                            <Binding Path="ShowBluetoothDisabledMessageIfNoPairedDevices" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="TurnOnBluetoothHeader" AutomationId="HeaderBluetoothDisabled" Style="{StaticResource DisabledTextHeaderStyleBluetooth}" />
+                            <TextBlock x:Uid="TryTurningOnBluetooth" AutomationId="TextBluetoothDisabled" Style="{StaticResource DisabledTextStyle}" />
+                        </StackPanel.Children>
+                    </StackPanel>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <BatteryStatusToGlyphConverter x:Key="BatteryStatusToGlyphConverter" />
+    <Thickness x:Key="BannerMargins" Value="4,0" />
+    <BTLEBackgroundTaskErrorMessageConverter x:Key="BTLEBackgroundTaskErrorMessageConverter" />
+    <AppearanceConverter x:Key="AppearanceConverter" />
+    <ActionStateConverter x:Key="ActionStateConverter" />
+    <ActionIconGlyphConverter x:Key="ActionIconGlyphConverter" />
+    <ActionButtonVisibilityConverter x:Key="ActionButtonVisibilityConverter" />
+    <ActionButtonTooltipConverter x:Key="ActionButtonTooltipConverter" />
+    <AutomationPropertyHelper x:Key="AccessibilityHelperDeviceTile" BindingPath="FriendlyNameProperties" Converter="{StaticResource DeviceAccessibilityDetailConverter}" />
+</ResourceDictionary>

@@ -1,0 +1,284 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SharePickerUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:util="using:SharedUtilities"
+    xmlns:viewModels="using:SharePickerUI.ViewModels"
+    x:Class="SharePickerUI.ShareToDevices">
+    <UserControl.Content>
+        <Grid>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ShareToDevicesStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Loaded">
+                            <VisualState.Setters>
+                                <Setter Target="ShareDeviceTargets.Visibility" Value="Visible" />
+                                <Setter Target="ShareToDevicesTitleText.Visibility" Value="Visible" />
+                                <Setter Target="ShareToDevicesInfoGlyph.Visibility" Value="Visible" />
+                                <Setter Target="MoreExpanderButton.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Loading">
+                            <VisualState.Setters>
+                                <Setter Target="SearchingForDevicesPanel.Visibility" Value="Visible" />
+                                <Setter Target="ShareToDevicesTitleText.Visibility" Value="Visible" />
+                                <Setter Target="ShareToDevicesInfoGlyph.Visibility" Value="Visible" />
+                                <Setter Target="MoreExpanderButton.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Off">
+                            <VisualState.Setters>
+                                <Setter Target="ShareDeviceTargetsSV2.Visibility" Value="Visible" />
+                                <Setter Target="DeviceSectionTurnOnSection.Visibility" />
+                                <Setter Target="ShareToDevicesTitleText.Visibility" Value="Visible" />
+                                <Setter Target="ShareToDevicesInfoGlyph.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition MinHeight="{StaticResource ShareDeviceItemHeightSV}" Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="0" />
+                    <RepositionThemeTransition />
+                </TransitionCollection>
+            </Grid.ChildrenTransitions>
+            <Grid.Children>
+                <Grid Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="ShareToDevicesTitleText" x:Uid="ShareToDevices_SectionTitle"
+                            Column="0"
+                            Visibility="Collapsed"
+                            AccessibilityView="Control"
+                            HeadingLevel="Level2"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource ShareInfoPanelHeaderStyleSV}" />
+                        <Button x:Name="ShareToDevicesInfoGlyph" x:Uid="ShareToDevices_InfoGlyph"
+                            Column="1"
+                            UseSystemFocusVisuals="True"
+                            IsTabStop="True"
+                            Style="{StaticResource TransparentButtonStyle}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed">
+                            <Button.ToolTip>
+                                <ToolTip x:Uid="ShareToDevices_InfoGlyph_ToolTip" MaxWidth="250" />
+                            </Button.ToolTip>
+                            <Button.Content>
+                                <TextBlock x:Name="ShareToDevicesInfoGlyphTextBlock" x:Uid="ShareToDevices_InfoGlyph_TextBlock"
+                                    Column="1"
+                                    Text=""
+                                    FontSize="12"
+                                    Margin="0,2,0,0"
+                                    Padding="0"
+                                    VerticalAlignment="Center"
+                                    AccessibilityView="Raw"
+                                    Style="{StaticResource ShareGlyphTextBlockStyleSV}" />
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="ShareToDevicesL2Screen" Row="0" Visibility="Collapsed">
+                    <Grid.Children>
+                        <TextBlock x:Name="ShareToDeviceCurrentSetting" x:Uid="ShareToDevices_L2Screen" Margin="12,16,12,25" Style="{StaticResource ShareToDeviceInfoPanelTextStyle}" MaxLines="3" FontFamily="Segoe UI Variable Static Text" />
+                    </Grid.Children>
+                </Grid>
+                <Button x:Name="MoreExpanderButton" x:Uid="ShareToDevices_MoreDevicesButton" Column="1" Style="{StaticResource ShareL1ButtonStyleRedesigned}" VerticalContentAlignment="Center" Visibility="Collapsed">
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="FindMoreDevicesButtonText" x:Uid="More" FontSize="14" Style="{ThemeResource CaptionTextBlockStyle}" AccessibilityView="Raw" MaxLines="1" />
+                                <FontIcon x:Name="FontGlyph"
+                                    Column="1"
+                                    Glyph=""
+                                    FontSize="12"
+                                    Margin="8,2,0,0"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" />
+                            </Grid.Children>
+                        </Grid>
+                    </Button.Content>
+                </Button>
+                <DeferredElement>
+                    <GridView x:Name="ShareDeviceTargets" x:Uid="ShareDeviceTargetsSV2"
+                        Row="1"
+                        ColumnSpan="2"
+                        Visibility="Collapsed"
+                        IsItemClickEnabled="True"
+                        ItemContainerStyle="{StaticResource ShareGridViewItemStyleSV}"
+                        Padding="10,0,0,0"
+                        SelectionMode="None"
+                        HorizontalScrollMode="Disabled"
+                        VerticalScrollMode="Disabled"
+                        TabIndex="1">
+                        <GridView.ItemTemplate>
+                            <DataTemplate>
+                                <DataTemplate.Template>
+                                    <ShareDeviceItem />
+                                </DataTemplate.Template>
+                            </DataTemplate>
+                        </GridView.ItemTemplate>
+                    </GridView>
+                </DeferredElement>
+                <DeferredElement>
+                    <StackPanel x:Name="SearchingForDevicesPanel"
+                        Row="1"
+                        ColumnSpan="2"
+                        Visibility="Collapsed"
+                        Margin="0,6,0,0"
+                        VerticalAlignment="Center">
+                        <StackPanel.Children>
+                            <TextBlock x:Name="SearchingForDevicesText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource ShareInfoPanelTextStyleSV2}" />
+                            <TextBlock x:Name="SearchingForDevicesBodyText" MaxLines="3" Margin="12,0,12,30" Style="{StaticResource ShareInfoPanelTextStyleSV2}" />
+                            <Grid x:Name="ShimmerGrid" Margin="12,8,12,32">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <StackPanel Orientation="Vertical" Column="0">
+                                        <StackPanel.Children>
+                                            <ShimmerControl Width="32" Height="32" />
+                                            <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical" Column="1">
+                                        <StackPanel.Children>
+                                            <ShimmerControl Width="32" Height="32" />
+                                            <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical" Column="2">
+                                        <StackPanel.Children>
+                                            <ShimmerControl Width="32" Height="32" />
+                                            <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical" Column="3">
+                                        <StackPanel.Children>
+                                            <ShimmerControl Width="32" Height="32" />
+                                            <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical" Column="4">
+                                        <StackPanel.Children>
+                                            <ShimmerControl Width="32" Height="32" />
+                                            <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Grid.Children>
+                            </Grid>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </DeferredElement>
+                <Grid x:Name="SharingOff" Row="1" ColumnSpan="2" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="NearbySharingOffText" x:Uid="ShareToDevices_NearShareOff_PCToPhone" Margin="12,22,56,32" MaxLines="3" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource ShareInfoPanelTextStyleSV2}" />
+                        <Button x:Name="TurnOnNearbyShare" x:Uid="DeviceSection_TurnOnNearbyShare"
+                            Column="1"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TurnOnNearbyShareButtonStyle}"
+                            Margin="0,30,12,41">
+                            <Button.Content>
+                                <TextBlock x:Name="TurnOnNearbyShareText" x:Uid="TurnOnNearbyShare" Style="{StaticResource ShareInfoPanelButtonTextStyle}" />
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+                <Grid Row="1" ColumnSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <DeferredElement>
+                            <GridView x:Name="ShareDeviceTargetsSV2" x:Uid="ShareDeviceTargetsSV2"
+                                Visibility="Collapsed"
+                                IsItemClickEnabled="True"
+                                ItemContainerStyle="{StaticResource ShareGridViewItemStyleSV}"
+                                Padding="10,0,0,0"
+                                SelectionMode="None"
+                                HorizontalScrollMode="Disabled"
+                                VerticalScrollMode="Disabled">
+                                <GridView.ItemTemplate>
+                                    <DataTemplate>
+                                        <DataTemplate.Template>
+                                            <ShareDeviceItem />
+                                        </DataTemplate.Template>
+                                    </DataTemplate>
+                                </GridView.ItemTemplate>
+                            </GridView>
+                        </DeferredElement>
+                        <Rectangle x:Name="DeviceSectionVerticalSeparator"
+                            Column="1"
+                            Margin="8"
+                            Style="{StaticResource VerticalLineSeparatorStyle}"
+                            Height="{StaticResource DevicesSectionVerticalSeperatorHeight}"
+                            VerticalAlignment="Center" />
+                        <Grid x:Name="DeviceSectionTurnOnSection" Column="2" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="NearbySharingOffTextSV2" x:Uid="ShareToDevices_NearShareOff_PCToPhoneSV2" Margin="8" Column="0" MaxLines="3" Style="{StaticResource DeviceSectionTurnOnNearbyTextStyle}" />
+                                <Button x:Name="TurnOnNearbyShareSV2" x:Uid="DeviceSection_TurnOnNearbyShare"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Column="1"
+                                    Margin="0,0,8,0"
+                                    Style="{StaticResource TurnOnNearbyShareButtonStyleCPS}">
+                                    <Button.Content>
+                                        <TextBlock x:Name="TurnOnNearbyShareTextSV2" x:Uid="TurnOnNearbyShare" Style="{StaticResource ShareInfoPanelButtonTextStyle}" />
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="DevicesSectionSeparator" Row="2" ColumnSpan="2">
+                    <Grid.Children>
+                        <Rectangle x:Name="LineSeparator" Style="{StaticResource RectangleLineSeparatorStyleSV}" VerticalAlignment="Center" />
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,40 @@
+<UserControl x:Name="DisconnectConnectedDeviceControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:v="using:DevicesFlowUI.View"
+    xmlns:local="using:DevicesFlowUI"
+    x:Class="DevicesFlowUI.DisconnectConnectedDeviceControl">
+    <UserControl.Content>
+        <Grid>
+            <Grid.Children>
+                <Border x:Name="WADFeatureFooter" Style="{StaticResource DisconnectConnectedDeviceControlBorderStyle}">
+                    <Border.Child>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button
+                                    Column="0"
+                                    Style="{StaticResource LinkButtonWinuiFluentStyle}"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Margin="4,0"
+                                    Height="не число"
+                                    MinHeight="40">
+                                    <Button.Content>
+                                        <TextBlock TextTrimming="CharacterEllipsis" />
+                                    </Button.Content>
+                                </Button>
+                                <Button Column="1" Style="{StaticResource DisconnectConnectedDeviceControlButtonStyle}" LandmarkType="Custom" />
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

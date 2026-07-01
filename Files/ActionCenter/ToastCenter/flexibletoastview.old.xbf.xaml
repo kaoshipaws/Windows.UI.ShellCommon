@@ -1,0 +1,209 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shellui="using:WindowsInternal.ShellUI"
+    x:Class="ActionCenter.FlexibleToastView"
+    UseSystemFocusVisuals="True"
+    IsTabStop="True"
+    FocusVisualMargin="{StaticResource ToastFocusVisualMarginThickness}">
+    <UserControl.Content>
+        <Grid x:Name="MainGrid" MinHeight="52" RenderTransformOrigin="0.5,0.5">
+            <Grid.Projection>
+                <PlaneProjection />
+            </Grid.Projection>
+            <Grid.RenderTransform>
+                <CompositeTransform />
+            </Grid.RenderTransform>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="StateMachine">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="Appearing" />
+                        <VisualTransition To="Activated" />
+                        <VisualTransition To="ActivatedInteractive" />
+                        <VisualTransition To="ActivatedInteractive_Dismiss" />
+                        <VisualTransition To="ActivatedInteractive_Delete" />
+                        <VisualTransition To="ActivatedInteractive_Favorite" />
+                        <VisualTransition To="Dismissed" />
+                        <VisualTransition To="Decayed" />
+                        <VisualTransition To="CancelingDrag" />
+                        <VisualTransition From="CancelingDrag" />
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Focused">
+                            <VisualState.Setters>
+                                <Setter Target="AuxAreaPanel.Opacity" Value="1.0" />
+                                <Setter Target="AuxAreaPanel.IsHitTestVisible" Value="True" />
+                                <Setter Target="ToastContentView.IsToastFocused" Value="True" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Appearing" />
+                        <VisualState x:Name="Visible" />
+                        <VisualState x:Name="Pressed" />
+                        <VisualState x:Name="Activated" />
+                        <VisualState x:Name="StickyActivated" />
+                        <VisualState x:Name="StickyActivatedInteractive" />
+                        <VisualState x:Name="ActivatedInteractive" />
+                        <VisualState x:Name="ActivatedInteractive_Dismiss" />
+                        <VisualState x:Name="ActivatedInteractive_Delete" />
+                        <VisualState x:Name="ActivatedInteractive_Favorite" />
+                        <VisualState x:Name="Decayed" />
+                        <VisualState x:Name="Dragging" />
+                        <VisualState x:Name="CancelingDrag" />
+                        <VisualState x:Name="Dismissed" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="AcrylicStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoAcrylic" />
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="ToastBackgroundBorder.Background" Value="{ThemeResource ShellSurfaceBackgroundBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="ToastBackgroundBorder.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="RevealGrid" VerticalAlignment="Stretch" Background="#00FFFFFF">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Border x:Name="ToastBackgroundBorder"
+                            RowSpan="2"
+                            Shadow="{StaticResource NotificationCenterPageShadow}"
+                            Translation="0,0,36"
+                            BorderThickness="{ThemeResource NotificationCenterPagePanelBorderThickness}"
+                            BorderBrush="{ThemeResource NotificationCenterPagePanelBorderBrush}"
+                            CornerRadius="{ThemeResource ControlLargeCornerRadius}" />
+                        <Grid x:Name="UrgentToastContentCollapsedGrid" Row="0" Padding="16" CornerRadius="{ThemeResource ControlLargeCornerRadius}" Background="#00FFFFFF">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid x:Name="UrgentToastContentCollapsedTitleBar" Row="0" Padding="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock Column="0" Style="{StaticResource UrgentNotificationToastIconStyle}" Text="" />
+                                        <Border x:Name="UrgentToastTitleBarAppLogoBorder" Column="1" Width="16" Height="16" BorderThickness="{ThemeResource BorderImageThickness}">
+                                            <Border.Child>
+                                                <Image x:Name="AppLogo" Stretch="UniformToFill" AccessibilityView="Raw" />
+                                            </Border.Child>
+                                        </Border>
+                                        <TextBlock x:Name="UrgentToastTitleBarSenderName"
+                                            Margin="8,0,0,4"
+                                            Column="2"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource LocCaptionTextBlockStyle}"
+                                            TextWrapping="NoWrap"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <Grid x:Name="UrgentToastTitleBarAuxAreaPanel" Column="3" Opacity="1" IsHitTestVisible="True">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Button x:Name="UrgentToastTitleBarSettingsButton" x:Uid="AC_NotificationCenter_Item_Settings" Column="0" Opacity="1" Style="{StaticResource ToastSettingsGlyphButtonStyle}">
+                                                    <Button.Content>
+                                                        <TextBlock Style="{StaticResource GlyphTextBlockStyle}" Text="" />
+                                                    </Button.Content>
+                                                </Button>
+                                                <Button x:Name="UrgentToastTitleBarDismissButton" x:Uid="AC_ToastCenter_Toast_Decay" Column="1" Style="{StaticResource ToastDismissGlyphButtonStyle}">
+                                                    <Button.Content>
+                                                        <TextBlock x:Name="UrgentToastTitleBarDismissTextBlock" Style="{StaticResource GlyphTextBlockStyle}" Text="" />
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock x:Uid="ToastCenter_UrgentToastContentCollapsedText"
+                                    Row="1"
+                                    Style="{StaticResource LocBaseTextBlockStyle}"
+                                    HorizontalAlignment="Left"
+                                    TextTrimming="Clip"
+                                    TextWrapping="Wrap" />
+                                <Button x:Uid="ToastCenter_UrgentToastRevealNotificationButtonText" Row="2" Style="{StaticResource UrgentToastRevealNotificationButtonStyle}" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ToastContentExpandedGrid" Row="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" MaxHeight="275" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid x:Name="ToastGrid"
+                                    Row="0"
+                                    Padding="16"
+                                    VerticalAlignment="Top"
+                                    CornerRadius="{ThemeResource ControlLargeCornerRadius}"
+                                    Background="#00FFFFFF">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Image x:Name="StandardHeroImage"
+                                            Row="0"
+                                            Stretch="UniformToFill"
+                                            FlowDirection="LeftToRight"
+                                            MaxHeight="180"
+                                            Margin="-16,-16,-16,16" />
+                                        <ToastContentView x:Name="ToastContentView" Row="1" IsToastFocused="False" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="HeaderInteractiveGrid" Margin="16,0" Row="1" VerticalAlignment="Top" Background="#00FFFFFF">
+                                    <Grid.Children>
+                                        <InteractiveView x:Name="HeaderInteractiveView" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="InteractiveGrid" Margin="16,0" Row="2" VerticalAlignment="Top" Background="#00FFFFFF">
+                                    <Grid.Children>
+                                        <InteractiveView x:Name="InteractiveView" />
+                                    </Grid.Children>
+                                </Grid>
+                                <DeferredElement>
+                                    <Grid x:Name="IntelligentActionsGrid" Margin="16,0,16,16" Row="3" VerticalAlignment="Top">
+                                        <Grid.Children>
+                                            <IntelligentActionView x:Name="IntelligentActionView" />
+                                        </Grid.Children>
+                                    </Grid>
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <DeferredElement>
+                    <MediaElement x:Name="ToastAudioElement" Visibility="Collapsed" />
+                </DeferredElement>
+            </Grid.Children>
+            <Grid.AttachedFlyout>
+                <MenuFlyout x:Name="NotificationMenuFlyout">
+                    <MenuFlyout.Items>
+                        <MenuFlyoutItem x:Name="TurnOffNotificationsMenuItem" />
+                        <MenuFlyoutItem x:Name="GoToNotificationSettingsMenuItem" x:Uid="GoToNotificationSettings" />
+                    </MenuFlyout.Items>
+                </MenuFlyout>
+            </Grid.AttachedFlyout>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

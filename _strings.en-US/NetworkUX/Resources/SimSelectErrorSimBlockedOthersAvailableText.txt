@@ -1,0 +1,1 @@
+An incorrect PIN was entered too many times for this device. Choose another SIM or contact your mobile operator to get an unblock key (PUK).

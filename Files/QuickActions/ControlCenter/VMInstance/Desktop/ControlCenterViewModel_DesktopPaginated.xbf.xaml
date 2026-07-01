@@ -1,0 +1,111 @@
+<PaginatedQuickActionLayout
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    xmlns:vm="using:QuickActions.ViewModel"
+    xmlns:qa="using:QuickActions">
+    <PaginatedQuickActionLayout.Groups>
+        <PaginatedQuickActionGroup Name="Toggles" CustomTemplateKey="PaginatedGridViewGroupTemplate">
+            <PaginatedQuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel
+                    CustomTemplateKey="SplitTogglePaginatedTemplate"
+                    FriendlyName="Microsoft.QuickAction.WiFi"
+                    AdvancedPageLabelKey="{StaticResource WiFiPageTooltipKey}"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/WiFiPageViewModel_DesktopWinuiFluent.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/WiFiHeaderViewModel_DesktopWinuiFluent.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageWithLeftAndRightFooterTemplate"
+                    LottieIconSource="{StaticResource WifiIcon}"
+                    UriPath="wifi" />
+                <QuickActionViewModel
+                    CustomTemplateKey="SplitTogglePaginatedTemplate"
+                    FriendlyName="Microsoft.QuickAction.Bluetooth"
+                    AdvancedPageLabelKey="BluetoothPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/BluetoothPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/BluetoothHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageWinUiFluentTemplate"
+                    LottieIconSource="{StaticResource BluetoothIcon}"
+                    UriPath="bluetooth" />
+                <QuickActionViewModel
+                    CustomTemplateKey="SplitTogglePaginatedTemplate"
+                    FriendlyName="Microsoft.QuickAction.Cellular"
+                    AdvancedPageLabelKey="CellularPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/MBBPageViewModel_DesktopWinuiFluent.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/MBBHeaderViewModel_DesktopWinuiFluent.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageWinUiFluentTemplate"
+                    LottieIconSource="{StaticResource CellularIcon}" />
+                <QuickActionViewModel
+                    CustomTemplateKey="L2PageButtonPaginatedTemplate"
+                    FriendlyName="Microsoft.QuickAction.Vpn"
+                    AdvancedPageLabelKey="VpnPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/VPNPageViewModel_DesktopWinuiFluent.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageWinUiFluentTemplate"
+                    LottieIconSource="{StaticResource VPNIcon}" />
+                <QuickActionViewModel CustomTemplateKey="ToggleButtonPaginatedTemplate" FriendlyName="Microsoft.QuickAction.AirplaneMode" LottieIconSource="{StaticResource AirplaneModeIcon}" />
+                <QuickActionViewModel CustomTemplateKey="ToggleButtonPaginatedTemplate" FriendlyName="Microsoft.QuickAction.RotationLock" LottieIconSource="{StaticResource RotationLockIcon}" />
+                <QuickActionViewModel CustomTemplateKey="ToggleButtonPaginatedTemplate" FriendlyName="Microsoft.QuickAction.BatterySaver" LottieIconSource="{StaticResource BatterySaverIcon}" />
+                <QuickActionViewModel CustomTemplateKey="ToggleButtonPaginatedTemplate" FriendlyName="Microsoft.QuickAction.BlueLightReduction" LottieIconSource="{StaticResource NightlightIcon}" />
+                <QuickActionViewModel CustomTemplateKey="ToggleButtonPaginatedTemplate" FriendlyName="Microsoft.QuickAction.MobileHotspot" LottieIconSource="{StaticResource MobileHotspotIcon}" />
+                <QuickActionViewModel
+                    CustomTemplateKey="L2PageButtonPaginatedTemplate"
+                    FriendlyName="Microsoft.QuickAction.Accessibility"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/AccessibilityPageViewModel.xaml"
+                    LottieIconSource="{StaticResource AccessibilityIcon}"
+                    UriPath="easeofaccess" />
+                <QuickActionViewModel CustomTemplateKey="ToggleButtonPaginatedTemplate" FriendlyName="Microsoft.QuickAction.NearShare" LottieIconSource="{StaticResource NearbySharingIcon}" />
+                <QuickActionViewModel CustomTemplateKey="ToggleButtonPaginatedTemplate" FriendlyName="Microsoft.QuickAction.ColorProfile" LottieIconSource="{StaticResource ColorProfileIcon}" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Cast"
+                    CustomTemplateKey="L2PageButtonPaginatedTemplate"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/CastPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/CastHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageWinUiFluentTemplate"
+                    CustomAdvancedPageHeaderTemplateKey="LeftAlignedHeaderWinUiFluentTemplate"
+                    LottieIconSource="{StaticResource CastIcon}"
+                    UriPath="cast" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.ProjectL2"
+                    CustomTemplateKey="L2PageButtonPaginatedTemplate"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/ProjectPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/ProjectHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageWinUiFluentTemplate"
+                    CustomAdvancedPageHeaderTemplateKey="LeftAlignedHeaderWinUiFluentTemplate"
+                    LottieIconSource="{StaticResource ProjectIcon}"
+                    UriPath="project" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.WindowsStudio"
+                    CustomTemplateKey="L2PageButtonWinuiFluentTemplate"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/StudioEffectsPageViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="RightAlignedExtendedContentAreaPageTemplate"
+                    CustomAdvancedPageHeaderTemplateKey="ExtendedContentAreaEmptyHeaderTemplate"
+                    LottieIconSource="{StaticResource StudioEffectsIcon}"
+                    UriPath="studioeffects" />
+            </PaginatedQuickActionGroup.DefaultQuickActions>
+        </PaginatedQuickActionGroup>
+        <PaginatedQuickActionGroup Name="Sliders" CustomTemplateKey="PaginatedSliderGroupDesktopTemplate">
+            <PaginatedQuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Brightness" CustomTemplateKey="SliderPaginatedTemplate" LottieIconSource="{StaticResource BrightnessIcon}" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Volume"
+                    CustomTemplateKey="VolumeSliderPaginatedTemplate"
+                    AdvancedPageLabelKey="VolumePageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/VolumePageViewModelWinuiFluent2.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/VolumeHeaderViewModel.xaml"
+                    CustomAdvancedPageHeaderTemplateKey="LeftAlignedHeaderWinUiFluentTemplate"
+                    LottieIconSource="{StaticResource VolumeIcon}"
+                    UriPath="volume" />
+            </PaginatedQuickActionGroup.DefaultQuickActions>
+        </PaginatedQuickActionGroup>
+    </PaginatedQuickActionLayout.Groups>
+    <PaginatedQuickActionLayout.Footer>
+        <PaginatedQuickActionGroup Name="LeftFooter" CustomTemplateKey="LeftFooterDesktopWinuiFluentTemplate">
+            <PaginatedQuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Battery" CustomTemplateKey="BatteryWinuiFluentTemplate" />
+            </PaginatedQuickActionGroup.DefaultQuickActions>
+        </PaginatedQuickActionGroup>
+        <PaginatedQuickActionGroup Name="RightFooter" CustomTemplateKey="RightFooterDesktopWinuiFluentTemplate">
+            <PaginatedQuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.AllSettings" CustomTemplateKey="FooterButtonWinuiFluentTemplate" LottieIconSource="{StaticResource AllSettingsIcon}" />
+            </PaginatedQuickActionGroup.DefaultQuickActions>
+        </PaginatedQuickActionGroup>
+    </PaginatedQuickActionLayout.Footer>
+</PaginatedQuickActionLayout>

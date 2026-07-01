@@ -1,0 +1,968 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:DevicesFlowUI.ViewModel"
+    xmlns:v="using:DevicesFlowUI.View"
+    xmlns:sharedUtil="using:SharedUtilities">
+    <DataTemplate x:Key="UnpairedDeviceListView">
+        <DataTemplate.Template>
+            <NoKeyboardFocusListView x:Name="unpairedDeviceList"
+                AutomationId="ListViewUnpairedDevices"
+                SelectionMode="Single"
+                ItemTemplate="{StaticResource ProjectDeviceTile}"
+                IsItemClickEnabled="True"
+                SetKeyboardFocusOnFirstItem="True"
+                EnableDefaultFocus="False"
+                Style="{StaticResource ListViewWithNoFlickerOnUpdateStyle}"
+                IsDefaultFocus="True">
+                <NoKeyboardFocusListView.ItemsSource>
+                    <Binding Path="UnpairedDevices" />
+                </NoKeyboardFocusListView.ItemsSource>
+                <NoKeyboardFocusListView.Command>
+                    <Binding Path="DeviceInteractionCommand" />
+                </NoKeyboardFocusListView.Command>
+                <NoKeyboardFocusListView.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource ListViewItemStyleNoSelection}" TargetType="NoKeyboardFocusListViewItem">
+                        <Setter Property="NameBinding" Value="{StaticResource AccessibilityHelperDeviceTile}" />
+                        <Setter Property="StatusBinding" Value="{StaticResource StatusHelperDeviceTile}" />
+                    </Style>
+                </NoKeyboardFocusListView.ItemContainerStyle>
+            </NoKeyboardFocusListView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="TroubleshootBluetoothConnectionsHyperlink">
+        <DataTemplate.Template>
+            <AccentAwareHyperlinkButton x:Name="TroubleshootBluetoothConnectionsHyperlink" x:Uid="TroubleshootBluetoothConnections" Margin="12,0,0,0" AutomationId="HyperlinkTroubleshootBluetoothConnections">
+                <AccentAwareHyperlinkButton.Command>
+                    <Binding Path="LaunchBluetoothTroubleshooterCommand" />
+                </AccentAwareHyperlinkButton.Command>
+                <AccentAwareHyperlinkButton.Visibility>
+                    <Binding Path="ShowTroubleshootBluetoothMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                </AccentAwareHyperlinkButton.Visibility>
+            </AccentAwareHyperlinkButton>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ProjectInterfaceDeviceTile">
+        <DataTemplate.Template>
+            <Grid VerticalAlignment="Center" MinHeight="60">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="36" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.Children>
+                    <TextBlock Padding="0,15,12,0" Column="0" Style="{StaticResource InterfaceTileGlyphStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceCategory" Converter="{StaticResource ProjectDeviceGlyphConverter}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <StackPanel Column="1">
+                        <StackPanel.Children>
+                            <Grid Margin="0,11,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="20" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <TextBlock x:Name="ProjectInterfaceDeviceTileTextDeviceName" AutomationId="TextDeviceName" NotificationKind="ActionCompleted" NotificationProcessing="ImportantMostRecent" Style="{StaticResource ProjectDeviceTileNameStyle}">
+                                        <TextBlock.Name>
+                                            <Binding Path="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+                                        </TextBlock.Name>
+                                        <TextBlock.Text>
+                                            <Binding Path="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+                                        </TextBlock.Text>
+                                        <TextBlock.NotificationDisplayString>
+                                            <Binding Path="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+                                        </TextBlock.NotificationDisplayString>
+                                        <TextBlock.StringChanged>
+                                            <Binding Path="Text">
+                                                <Binding.RelativeSource>
+                                                    <RelativeSource Mode="Self" />
+                                                </Binding.RelativeSource>
+                                            </Binding>
+                                        </TextBlock.StringChanged>
+                                    </TextBlock>
+                                </Grid.Children>
+                            </Grid>
+                            <TextBlock x:Name="ProjectInterfaceDeviceTileTextDeviceStatus" AutomationId="TextDeviceStatus" Style="{StaticResource DeviceStatusTextStyle}" NotificationKind="ActionCompleted" NotificationProcessing="ImportantMostRecent">
+                                <TextBlock.Name>
+                                    <Binding Path="DeviceStatus" Converter="{StaticResource DeviceStatusConverter}" />
+                                </TextBlock.Name>
+                                <TextBlock.Text>
+                                    <Binding Path="DeviceStatus" Converter="{StaticResource DeviceStatusConverter}" />
+                                </TextBlock.Text>
+                                <TextBlock.NotificationDisplayString>
+                                    <Binding Path="DeviceStatus" Converter="{StaticResource DeviceStatusConverter}" />
+                                </TextBlock.NotificationDisplayString>
+                                <TextBlock.StringChanged>
+                                    <Binding Path="Text">
+                                        <Binding.RelativeSource>
+                                            <RelativeSource Mode="Self" />
+                                        </Binding.RelativeSource>
+                                    </Binding>
+                                </TextBlock.StringChanged>
+                                <TextBlock.Visibility>
+                                    <Binding Path="Text" Converter="{StaticResource EmptyFieldToVisibilityConverter}">
+                                        <Binding.RelativeSource>
+                                            <RelativeSource Mode="Self" />
+                                        </Binding.RelativeSource>
+                                    </Binding>
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <ProgressBar AccessibilityView="Raw" Style="{StaticResource TransparentProgressStyle}" Margin="0,4,0,8">
+                                <ProgressBar.Visibility>
+                                    <Binding Path="IsActionInProgress" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </ProgressBar.Visibility>
+                                <ProgressBar.IsIndeterminate>
+                                    <Binding Path="IsActionInProgress" />
+                                </ProgressBar.IsIndeterminate>
+                            </ProgressBar>
+                            <Button x:Uid="PairingCancelButton" AutomationId="ButtonDisconnect" HorizontalAlignment="Right" MinWidth="{StaticResource ButtonMinWidth}" Margin="{StaticResource ButtonMargin}">
+                                <Button.Command>
+                                    <Binding Path="DisconnectDeviceCommand" />
+                                </Button.Command>
+                                <Button.Visibility>
+                                    <Binding Path="IsDisconnectDeviceCommandAvailable" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </Button.Visibility>
+                            </Button>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel.Visibility>
+                            <Binding Path="ShowBatteryStatus" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock AutomationId="BatteryPercentage" Style="{StaticResource DeviceTypeDescriptionStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}" Margin="0,0,2,0">
+                                <TextBlock.Text>
+                                    <Binding Path="BatteryLife" Converter="{StaticResource PercentageIntToStringConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource BatteryGlyphStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}">
+                                <TextBlock.Text>
+                                    <Binding Path="BatteryLife" Converter="{StaticResource BatteryStatusToGlyphConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ProjectDeviceListView">
+        <DataTemplate.Template>
+            <Grid IsDialog="True">
+                <Grid.Name>
+                    <Binding Path="Title" Converter="{StaticResource TitleConverter}" ConverterParameter="DeviceDiscoveryTitle" />
+                </Grid.Name>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <StackPanel Row="0">
+                        <StackPanel.Children>
+                            <Grid Height="4">
+                                <Grid.Children>
+                                    <ProgressBar Style="{StaticResource TransparentProgressStyle}" AccessibilityView="Raw">
+                                        <ProgressBar.Visibility>
+                                            <Binding Path="IsDeviceDiscoveryInProgress" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </ProgressBar.Visibility>
+                                        <ProgressBar.IsIndeterminate>
+                                            <Binding Path="IsDeviceDiscoveryInProgress" />
+                                        </ProgressBar.IsIndeterminate>
+                                    </ProgressBar>
+                                </Grid.Children>
+                            </Grid>
+                            <TextBlock AccessibilityView="Raw" Style="{StaticResource BaseAltTextBlockStyle}" Margin="12,14,0,18">
+                                <TextBlock.Text>
+                                    <Binding Path="Title" Converter="{StaticResource TitleConverter}" ConverterParameter="DeviceDiscoveryTitle" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel Row="1" Margin="{StaticResource PaneMargins}">
+                        <StackPanel.Visibility>
+                            <Binding Path="ShowDeviceDiscoveryMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="DeviceDiscoveryTextSearching" Style="{StaticResource BodyTextBlockStyle}">
+                                <TextBlock.Visibility>
+                                    <Binding Path="IsBluetoothPairingMode" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <TextBlock x:Uid="DeviceDiscoveryBluetoothTextSearching" Style="{StaticResource BodyTextBlockStyle}">
+                                <TextBlock.Visibility>
+                                    <Binding Path="IsBluetoothPairingMode" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <TextBlock x:Uid="DeviceStoppedSearchingMessage" AutomationId="DeviceStoppedSearchingMessage" Row="1" Margin="{StaticResource PaneMargins}" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Visibility>
+                            <Binding Path="ShowStoppedScanningMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <AccentAwareHyperlinkButton x:Uid="CantFindDevice" Row="2" Margin="{StaticResource PaneMargins}" AutomationId="HyperlinkFindDevice">
+                        <AccentAwareHyperlinkButton.Command>
+                            <Binding Path="FindDeviceCommand" />
+                        </AccentAwareHyperlinkButton.Command>
+                        <AccentAwareHyperlinkButton.Visibility>
+                            <Binding Path="ShowFindDeviceLink" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </AccentAwareHyperlinkButton.Visibility>
+                    </AccentAwareHyperlinkButton>
+                    <StackPanel Row="3">
+                        <StackPanel.Visibility>
+                            <Binding Path="ShowWidgetPanel" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <DefaultFocusButton x:Name="SearchDeviceByNameButton" x:Uid="ShowSearchBoxButton" AutomationId="ButtonSearch" Margin="0,4,0,0" Style="{StaticResource ShowSearchBoxButtonStyle}">
+                                <DefaultFocusButton.Visibility>
+                                    <Binding Path="ShowSearchBox" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                </DefaultFocusButton.Visibility>
+                                <DefaultFocusButton.IsEnabled>
+                                    <Binding Path="ShowSearchBox" Converter="{StaticResource NegateBoolConverter}" />
+                                </DefaultFocusButton.IsEnabled>
+                                <DefaultFocusButton.Command>
+                                    <Binding Path="ShowSearchBoxCommand" />
+                                </DefaultFocusButton.Command>
+                                <DefaultFocusButton.Resources>
+                                    <ResourceDictionary>
+                                        <ResourceDictionary.ThemeDictionaries>
+                                            <ResourceDictionary x:Key="Dark">
+                                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource SystemListMediumColor}" />
+                                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource SystemBaseLowColor}" />
+                                            </ResourceDictionary>
+                                            <ResourceDictionary x:Key="HighContrast">
+                                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#00FFFFFF" />
+                                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource ButtonBackgroundPointerOver}" />
+                                            </ResourceDictionary>
+                                            <ResourceDictionary x:Key="Light">
+                                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource SystemAltMediumLowColor}" />
+                                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource SystemAltMediumColor}" />
+                                            </ResourceDictionary>
+                                        </ResourceDictionary.ThemeDictionaries>
+                                    </ResourceDictionary>
+                                </DefaultFocusButton.Resources>
+                                <DefaultFocusButton.Content>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.Children>
+                                            <TextBlock Style="{StaticResource ShowSearchBoxMagnifyingGlassGlyphStyle}" VerticalAlignment="Center" />
+                                            <TextBlock x:Uid="ShowSearchBoxTextBlock" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </DefaultFocusButton.Content>
+                            </DefaultFocusButton>
+                            <DefaultFocusTextBox x:Name="SearchDeviceByNameTextBox" x:Uid="DeviceSearchBox" AutomationId="TextBoxSearch" VerticalAlignment="Center" Margin="12,10,12,6" AllowDrop="True">
+                                <DefaultFocusTextBox.Text>
+                                    <Binding Path="FilterText" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                                </DefaultFocusTextBox.Text>
+                                <DefaultFocusTextBox.Visibility>
+                                    <Binding Path="ShowSearchBox" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </DefaultFocusTextBox.Visibility>
+                                <DefaultFocusTextBox.IsEnabled>
+                                    <Binding Path="ShowSearchBox" />
+                                </DefaultFocusTextBox.IsEnabled>
+                            </DefaultFocusTextBox>
+                            <TextBlock x:Uid="NoDeviceFoundTextBlock" AutomationId="NoDeviceFoundTextBlock" Style="{StaticResource BodyTextBlockStyle}" Margin="12,8,12,20">
+                                <TextBlock.Visibility>
+                                    <Binding Path="ShowEmptySearchResultMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <TextBlock x:Uid="DeviceSearchTimeoutMessage" AutomationId="TextDeviceListEmpty" Row="4" Margin="{StaticResource PaneMargins}" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock.Visibility>
+                            <Binding Path="ShowNoDeviceMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <ScrollViewer Row="5" VerticalScrollBarVisibility="Auto" ZoomMode="Disabled">
+                        <ScrollViewer.Content>
+                            <StackPanel>
+                                <StackPanel.Children>
+                                    <ContentControl IsTabStop="False" ContentTemplate="{StaticResource DeviceListView}" HorizontalContentAlignment="Stretch">
+                                        <ContentControl.Content>
+                                            <Binding />
+                                        </ContentControl.Content>
+                                    </ContentControl>
+                                    <TextBlock AutomationId="TextDeviceBluetoothDisabled" Margin="12,18,12,20" Style="{StaticResource BodyTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Converter="{StaticResource DeviceSearchBluetoothDisabledConverter}" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShowBluetoothDisabledMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <TextBlock x:Uid="DeviceSearchWifiDisabled" AutomationId="TextDeviceWiFiDisabled" Margin="12,18,12,20" Style="{StaticResource BodyTextBlockStyle}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShowWiFiDisabledMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <TextBlock x:Uid="DeviceSearchMiracastNotSupported" AutomationId="TextDeviceMiracastNotSupported" Margin="12,18,12,20" Style="{StaticResource BodyTextBlockStyle}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ShowMiracastNotSupportedMessage" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <AccentAwareHyperlinkButton x:Uid="LaunchPCAASSettingsToFindDevice" AutomationId="HyperlinkLaunchSettings" Margin="12,12,12,0" Row="6">
+                        <AccentAwareHyperlinkButton.Command>
+                            <Binding Path="LaunchPCAASSettingsCommand" />
+                        </AccentAwareHyperlinkButton.Command>
+                        <AccentAwareHyperlinkButton.Visibility>
+                            <Binding Path="ShowLaunchPCAASSettingsLink" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </AccentAwareHyperlinkButton.Visibility>
+                    </AccentAwareHyperlinkButton>
+                    <AccentAwareHyperlinkButton x:Uid="LaunchSettingsToFindDevice" AutomationId="HyperlinkLaunchSettings" Margin="12,12,12,16" Row="7">
+                        <AccentAwareHyperlinkButton.Command>
+                            <Binding Path="LaunchSettingsCommand" />
+                        </AccentAwareHyperlinkButton.Command>
+                        <AccentAwareHyperlinkButton.Visibility>
+                            <Binding Path="ShowLaunchSettingsLink" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </AccentAwareHyperlinkButton.Visibility>
+                    </AccentAwareHyperlinkButton>
+                    <Button x:Uid="DevicePickerCancelButton"
+                        AutomationId="ButtonCancel"
+                        Row="8"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="{StaticResource ButtonMargin}"
+                        MinWidth="{StaticResource ButtonMinWidth}">
+                        <Button.Command>
+                            <Binding Path="CancelButtonClickedCommand" />
+                        </Button.Command>
+                        <Button.Visibility>
+                            <Binding Path="ShowCancelButton" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </Button.Visibility>
+                        <Button.IsEnabled>
+                            <Binding Path="ShowCancelButton" />
+                        </Button.IsEnabled>
+                    </Button>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ProjectCoordinatedSetPairingDeviceTile" />
+    <DataTemplate x:Key="ProjectAepDeviceTile">
+        <DataTemplate.Template>
+            <Grid VerticalAlignment="Center" MinHeight="60">
+                <Grid.Background>
+                    <Binding Path="DeviceStatus" Converter="{StaticResource AppearanceConverter}" ConverterParameter="BackgroundColor" />
+                </Grid.Background>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="36" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.Children>
+                    <TextBlock Padding="0,15,12,12" Column="0" Style="{StaticResource InterfaceTileGlyphStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceCategory" Converter="{StaticResource ProjectDeviceGlyphConverter}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <StackPanel Column="1">
+                        <StackPanel.Children>
+                            <TextBlock AutomationId="TextDeviceName" Style="{StaticResource ProjectDeviceTileNameStyle}" Margin="0,11,0,0">
+                                <TextBlock.Text>
+                                    <Binding Path="FriendlyNameProperties" Converter="{StaticResource DeviceFriendlyNameConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <TextBlock AutomationId="TextDeviceStatus" Style="{StaticResource DeviceStatusTextStyle}">
+                                <TextBlock.Name>
+                                    <Binding Path="DeviceStatus" Converter="{StaticResource DeviceStatusConverter}" />
+                                </TextBlock.Name>
+                                <TextBlock.Text>
+                                    <Binding Path="DeviceStatus" Converter="{StaticResource DeviceStatusConverter}" />
+                                </TextBlock.Text>
+                                <TextBlock.Visibility>
+                                    <Binding Path="Text" Converter="{StaticResource EmptyFieldToVisibilityConverter}">
+                                        <Binding.RelativeSource>
+                                            <RelativeSource Mode="Self" />
+                                        </Binding.RelativeSource>
+                                    </Binding>
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <ProgressBar AccessibilityView="Raw" Style="{StaticResource TransparentProgressStyle}" Margin="0,4,0,0">
+                                <ProgressBar.Visibility>
+                                    <Binding Path="IsActionInProgress" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </ProgressBar.Visibility>
+                                <ProgressBar.IsIndeterminate>
+                                    <Binding Path="IsActionInProgress" />
+                                </ProgressBar.IsIndeterminate>
+                            </ProgressBar>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="PairedDeviceListView">
+        <DataTemplate.Template>
+            <NoKeyboardFocusListView x:Name="pairedDeviceList"
+                AutomationId="ListViewPairedDevices"
+                SelectionMode="Single"
+                ItemTemplate="{StaticResource ProjectDeviceTile}"
+                IsItemClickEnabled="True"
+                SetKeyboardFocusOnFirstItem="True"
+                EnableDefaultFocus="False"
+                Style="{StaticResource ListViewWithNoFlickerOnUpdateStyle}"
+                IsDefaultFocus="True">
+                <NoKeyboardFocusListView.ItemsSource>
+                    <Binding Path="PairedDevices" />
+                </NoKeyboardFocusListView.ItemsSource>
+                <NoKeyboardFocusListView.Command>
+                    <Binding Path="DeviceInteractionCommand" />
+                </NoKeyboardFocusListView.Command>
+                <NoKeyboardFocusListView.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource ListViewItemStyleNoSelection}" TargetType="NoKeyboardFocusListViewItem">
+                        <Setter Property="NameBinding" Value="{StaticResource AccessibilityHelperDeviceTile}" />
+                        <Setter Property="StatusBinding" Value="{StaticResource StatusHelperDeviceTile}" />
+                    </Style>
+                </NoKeyboardFocusListView.ItemContainerStyle>
+            </NoKeyboardFocusListView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="MiracastBannerView">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <TextBlock Column="0" Visibility="Collapsed">
+                        <TextBlock.Text>
+                            <Binding Path="Title" Converter="{StaticResource TitleConverter}" ConverterParameter="MiracastBannerWindowTitle" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock x:Uid="BannerSlider"
+                        Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Width="10"
+                        FontSize="12"
+                        Text="{StaticResource SliderThumb}"
+                        FontFamily="{StaticResource DeviceGlyphsFontFamily}"
+                        AccessibilityView="Raw" />
+                    <ScrollViewer x:Uid="MiracastConnectionStateScrollViewer"
+                        VerticalScrollBarVisibility="Disabled"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollMode="Disabled"
+                        HorizontalScrollMode="Enabled"
+                        Column="1">
+                        <ScrollViewer.ToolTip>
+                            <Binding Path="ConnectionStatePair" Converter="{StaticResource ConnectionStateConverter}" />
+                        </ScrollViewer.ToolTip>
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ShowActionButton" Converter="{StaticResource ConnectionStatusVisibilityConverter}" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Text>
+                            <Binding Path="ConnectionStatePair" Converter="{StaticResource ConnectionStateConverter}" />
+                        </ScrollViewer.Text>
+                        <ScrollViewer.ScrollTrigger>
+                            <Binding Path="ScrollTriggered" />
+                        </ScrollViewer.ScrollTrigger>
+                        <ScrollViewer.Content>
+                            <TextBlock x:Uid="MiracastConnectionStateString" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{StaticResource BannerMargins}" Style="{StaticResource MiracastBannerTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="ConnectionStatePair" Converter="{StaticResource ConnectionStateConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <ScrollViewer x:Uid="InfraWalkAwayStatusScrollViewer"
+                        VerticalScrollBarVisibility="Disabled"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollMode="Disabled"
+                        HorizontalScrollMode="Enabled"
+                        Column="1">
+                        <ScrollViewer.ToolTip>
+                            <Binding Path="DisconnectCountdownTimer" Converter="{StaticResource CountdownTimerConverter}" />
+                        </ScrollViewer.ToolTip>
+                        <ScrollViewer.Visibility>
+                            <Binding Path="ShowActionButton" Converter="{StaticResource InfraWalkAwayVisibilityConverter}" />
+                        </ScrollViewer.Visibility>
+                        <ScrollViewer.Text>
+                            <Binding Path="DisconnectCountdownTimer" Converter="{StaticResource CountdownTimerConverter}" />
+                        </ScrollViewer.Text>
+                        <ScrollViewer.ScrollTrigger>
+                            <Binding Path="ScrollTriggered" />
+                        </ScrollViewer.ScrollTrigger>
+                        <ScrollViewer.Content>
+                            <TextBlock x:Uid="InfraWalkAwayStatus" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{StaticResource BannerMargins}" Style="{StaticResource MiracastBannerTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="DisconnectCountdownTimer" Converter="{StaticResource CountdownTimerConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </ScrollViewer.Content>
+                    </ScrollViewer>
+                    <Button Column="2" HorizontalAlignment="Right" Style="{StaticResource MiracastButtonStyle}">
+                        <Button.Command>
+                            <Binding Path="ActionButtonClickedCommand" />
+                        </Button.Command>
+                        <Button.Visibility>
+                            <Binding Path="ShowActionButton" Converter="{StaticResource ActionButtonVisibilityConverter}" />
+                        </Button.Visibility>
+                        <Button.ToolTip>
+                            <Binding Path="ConnectionStatePair" Converter="{StaticResource ActionButtonTooltipConverter}" />
+                        </Button.ToolTip>
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel.Children>
+                                    <TextBlock Style="{StaticResource MiracastLatencySettingsGlyphStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="ConnectionStatePair" Converter="{StaticResource ActionIconGlyphConverter}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock VerticalAlignment="Center" Margin="{StaticResource BannerMargins}" Style="{StaticResource MiracastBannerTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="ConnectionStatePair" Converter="{StaticResource ActionStateConverter}" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ActionTextVisibility" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                    <Button x:Uid="StayConnectedButton" Column="2" HorizontalAlignment="Right" Style="{StaticResource MiracastButtonStyle}">
+                        <Button.Command>
+                            <Binding Path="StayConnectedCommand" />
+                        </Button.Command>
+                        <Button.Visibility>
+                            <Binding Path="ShowActionButton" Converter="{StaticResource InfraWalkAwayVisibilityConverter}" />
+                        </Button.Visibility>
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel.Children>
+                                    <TextBlock Style="{StaticResource MiracastLatencySettingsGlyphStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="ConnectionStatePair" Converter="{StaticResource ActionIconGlyphConverter}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock x:Uid="WalkAwayAction" VerticalAlignment="Center" Margin="{StaticResource BannerMargins}" Style="{StaticResource MiracastBannerTextBlockStyle}">
+                                        <TextBlock.Visibility>
+                                            <Binding Path="ActionTextVisibility" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                    <FlyoutButton x:Name="MiracastLatencyButton" x:Uid="MiracastLatencyButton" Column="3" HorizontalAlignment="Right" Style="{StaticResource MiracastButtonStyle}">
+                        <FlyoutButton.IsEnabled>
+                            <Binding Path="EnableLatencyButton" />
+                        </FlyoutButton.IsEnabled>
+                        <FlyoutButton.Content>
+                            <TextBlock Text="{StaticResource Cog}" Style="{StaticResource MiracastLatencySettingsGlyphStyle}" />
+                        </FlyoutButton.Content>
+                        <FlyoutButton.Flyout>
+                            <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource BaseMenuFlyoutPresenterStyle}" Placement="Bottom">
+                                <MenuFlyout.Command>
+                                    <Binding Path="MenuFocusChangedCommand" />
+                                </MenuFlyout.Command>
+                                <MenuFlyout.Items>
+                                    <MenuFlyoutItem>
+                                        <MenuFlyoutItem.Text>
+                                            <Binding Path="SelectedLatency" Converter="{StaticResource LatencyTextConverter}" ConverterParameter="Gaming" />
+                                        </MenuFlyoutItem.Text>
+                                        <MenuFlyoutItem.CommandParameter>
+                                            <Binding Path="LatencyTypeGaming" />
+                                        </MenuFlyoutItem.CommandParameter>
+                                        <MenuFlyoutItem.Command>
+                                            <Binding Path="LatencySelectedCommand" />
+                                        </MenuFlyoutItem.Command>
+                                        <MenuFlyoutItem.Background>
+                                            <Binding Path="SelectedLatency" Converter="{StaticResource LatencySelectedBackgroundConverter}" ConverterParameter="Gaming" />
+                                        </MenuFlyoutItem.Background>
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon FontFamily="{StaticResource MiracastBannerFontFamily}" Glyph="" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem>
+                                        <MenuFlyoutItem.Text>
+                                            <Binding Path="SelectedLatency" Converter="{StaticResource LatencyTextConverter}" ConverterParameter="Productivity" />
+                                        </MenuFlyoutItem.Text>
+                                        <MenuFlyoutItem.CommandParameter>
+                                            <Binding Path="LatencyTypeProductivity" />
+                                        </MenuFlyoutItem.CommandParameter>
+                                        <MenuFlyoutItem.Command>
+                                            <Binding Path="LatencySelectedCommand" />
+                                        </MenuFlyoutItem.Command>
+                                        <MenuFlyoutItem.Background>
+                                            <Binding Path="SelectedLatency" Converter="{StaticResource LatencySelectedBackgroundConverter}" ConverterParameter="Productivity" />
+                                        </MenuFlyoutItem.Background>
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon FontFamily="{StaticResource MiracastBannerFontFamily}" Glyph="" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem>
+                                        <MenuFlyoutItem.Text>
+                                            <Binding Path="SelectedLatency" Converter="{StaticResource LatencyTextConverter}" ConverterParameter="Video" />
+                                        </MenuFlyoutItem.Text>
+                                        <MenuFlyoutItem.CommandParameter>
+                                            <Binding Path="LatencyTypeVideo" />
+                                        </MenuFlyoutItem.CommandParameter>
+                                        <MenuFlyoutItem.Command>
+                                            <Binding Path="LatencySelectedCommand" />
+                                        </MenuFlyoutItem.Command>
+                                        <MenuFlyoutItem.Background>
+                                            <Binding Path="SelectedLatency" Converter="{StaticResource LatencySelectedBackgroundConverter}" ConverterParameter="Video" />
+                                        </MenuFlyoutItem.Background>
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon FontFamily="{StaticResource MiracastBannerFontFamily}" Glyph="" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout.Items>
+                            </MenuFlyout>
+                        </FlyoutButton.Flyout>
+                    </FlyoutButton>
+                    <Button Column="4" HorizontalAlignment="Right" Style="{StaticResource MiracastButtonStyle}">
+                        <Button.Command>
+                            <Binding Path="PinnedButtonClickedCommand" />
+                        </Button.Command>
+                        <Button.ToolTip>
+                            <Binding Path="PinnedIconSymbol" Converter="{StaticResource PinnedTooltipConverter}" />
+                        </Button.ToolTip>
+                        <Button.IsEnabled>
+                            <Binding Path="EnablePinnedButton" />
+                        </Button.IsEnabled>
+                        <Button.Content>
+                            <TextBlock FontSize="16" FontFamily="{StaticResource DeviceGlyphsFontFamily}" AccessibilityView="Raw">
+                                <TextBlock.Text>
+                                    <Binding Path="PinnedIconSymbol" Converter="{StaticResource PinnedIconGlyphConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </Button.Content>
+                    </Button>
+                    <TextBlock x:Uid="BannerSlider"
+                        Column="5"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Width="10"
+                        FontSize="6"
+                        Text="{StaticResource RightChevron}"
+                        FontFamily="{StaticResource DeviceGlyphsFontFamily}"
+                        AccessibilityView="Raw" />
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="InlinePinEntryCeremonyTemplate">
+        <DataTemplate.Template>
+            <StackPanel Style="{StaticResource PairingCeremonyPanelStyle}">
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextInstruction" Style="{StaticResource PairingInstructionTextStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_PinEntry" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBox AutomationId="TextBoxPinEntry" Margin="0,12">
+                        <TextBox.Name>
+                            <Binding Path="DeviceName" Converter="{StaticResource FormatDeviceNameConverter}" ConverterParameter="Instruction_PinEntry" />
+                        </TextBox.Name>
+                        <TextBox.Text>
+                            <Binding Path="Passcode" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                        </TextBox.Text>
+                        <TextBox.IsEnabled>
+                            <Binding Path="IsInputEnabled" />
+                        </TextBox.IsEnabled>
+                    </TextBox>
+                    <Grid HorizontalAlignment="Stretch" Margin="{StaticResource ButtonMargin}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button x:Uid="PairingOkButton" Column="0" AutomationId="ButtonOk" Style="{StaticResource PairingConnectButtonStyle}" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandOK" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsOKEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                            <Button x:Uid="PairingCancelButton" Column="2" AutomationId="ButtonCancel" HorizontalAlignment="Stretch">
+                                <Button.Command>
+                                    <Binding Path="CommandCancel" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsCancelEnabled" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DisplayTopologyList">
+        <DataTemplate.Template>
+            <NoKeyboardFocusListView x:Name="displayTopologyList"
+                AutomationId="ListViewDisplaySwitch"
+                SelectionMode="Single"
+                ItemTemplate="{StaticResource MainViewTopologyTile}"
+                ShowsScrollingPlaceholders="False"
+                IsItemClickEnabled="True"
+                UseContentSelector="True">
+                <NoKeyboardFocusListView.ItemsSource>
+                    <Binding Path="ProjectionModes" />
+                </NoKeyboardFocusListView.ItemsSource>
+                <NoKeyboardFocusListView.SelectedItem>
+                    <Binding Path="SelectedTopology" Mode="TwoWay" />
+                </NoKeyboardFocusListView.SelectedItem>
+                <NoKeyboardFocusListView.Command>
+                    <Binding Path="DisplayTopologyInteractionCommand" />
+                </NoKeyboardFocusListView.Command>
+                <NoKeyboardFocusListView.Visibility>
+                    <Binding Path="State" Converter="{StaticResource DisplaySwitchStateVisibilityConverter}" ConverterParameter="{StaticResource DisplaySwitchStateContentVisibilityConverterMode}" />
+                </NoKeyboardFocusListView.Visibility>
+                <NoKeyboardFocusListView.ItemContainerStyle>
+                    <Style TargetType="NoKeyboardFocusListViewItem">
+                        <Setter Property="NameBinding" Value="{StaticResource NameHelperDisplayTopology}" />
+                    </Style>
+                </NoKeyboardFocusListView.ItemContainerStyle>
+            </NoKeyboardFocusListView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DisplaySwitchView">
+        <DataTemplate.Template>
+            <StackPanel HorizontalAlignment="Stretch">
+                <StackPanel.Visibility>
+                    <Binding Path="ShouldUseWcosStyle" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                </StackPanel.Visibility>
+                <StackPanel.Children>
+                    <TextBlock AutomationId="TextDisplaySwitchErrorMessage" Style="{StaticResource BodyTextBlockStyle}" Margin="0,10,0,0">
+                        <TextBlock.Visibility>
+                            <Binding Path="State" Converter="{StaticResource DisplaySwitchStateVisibilityConverter}" ConverterParameter="{StaticResource DisplaySwitchStateErrorVisibilityConverterMode}" />
+                        </TextBlock.Visibility>
+                        <TextBlock.Text>
+                            <Binding Path="State" Converter="{StaticResource DisplayTopologyStateConverter}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Grid x:Name="gridDisplayTopologyChangeConfirmation" Margin="{StaticResource PaneMargins}" ButtonName="btnConfirmationCancel">
+                        <Grid.Visibility>
+                            <Binding Path="State" Converter="{StaticResource DisplaySwitchStateVisibilityConverter}" ConverterParameter="{StaticResource DisplaySwitchStateConfirmationVisibilityConverterMode}" />
+                        </Grid.Visibility>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MinWidth="120" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition MinWidth="120" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition MinHeight="50" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <TextBlock x:Uid="DisplayTopologyChangeConfirmation" Row="0" ColumnSpan="3" Style="{StaticResource BodyTextBlockStyle}" />
+                            <Button x:Name="btnConfirmationOk" x:Uid="DisplayTopologyChangeConfirmationYes"
+                                AutomationId="ButtonConfirmationOk"
+                                Column="0"
+                                Row="2"
+                                CommandParameter="{StaticResource YesCommand}"
+                                Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="TopologyChangeConfirmCommand" />
+                                </Button.Command>
+                            </Button>
+                            <Button x:Name="btnConfirmationCancel" x:Uid="DisplayTopologyChangeConfirmationNo"
+                                AutomationId="ButtonConfirmationCancel"
+                                Column="2"
+                                Row="2"
+                                CommandParameter="{StaticResource NoCommand}"
+                                Style="{StaticResource PairingDialogButtonStyle}">
+                                <Button.Command>
+                                    <Binding Path="TopologyChangeConfirmCommand" />
+                                </Button.Command>
+                            </Button>
+                            <TextBlock
+                                AutomationId="TextCountDown"
+                                Row="1"
+                                ColumnSpan="3"
+                                Style="{StaticResource BodyTextBlockStyle}"
+                                Foreground="{ThemeResource ForegroundBaseMediumBrush}">
+                                <TextBlock.Text>
+                                    <Binding Path="TopologyRevertCountDown" Converter="{StaticResource DisplaySwitchTopologyRevertCountdownConverter}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </Grid.Children>
+                    </Grid>
+                    <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplateSelector="{StaticResource DisplayTopologyListTemplateSelector}">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                    </ContentControl>
+                    <AccentAwareHyperlinkButton x:Uid="ChangeDisplayTopology" AutomationId="HyperlinkChangeDisplayTopology" HorizontalAlignment="Left" Margin="36,0,12,12" CommandParameter="{StaticResource DisplayTopologyView}">
+                        <AccentAwareHyperlinkButton.Command>
+                            <Binding Path="NavigateCommand" />
+                        </AccentAwareHyperlinkButton.Command>
+                        <AccentAwareHyperlinkButton.Visibility>
+                            <Binding Path="ShowTopologyChangeLink" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </AccentAwareHyperlinkButton.Visibility>
+                    </AccentAwareHyperlinkButton>
+                    <CheckBox x:Uid="ChangeUIBCSettingsCheckBox" Margin="36,0,12,12" HorizontalAlignment="Left" AutomationId="UIBCEnabledCheckBox">
+                        <CheckBox.Visibility>
+                            <Binding Path="IsUIBCCheckBoxVisible" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </CheckBox.Visibility>
+                        <CheckBox.IsChecked>
+                            <Binding Path="IsUIBCEnabled" Mode="TwoWay" />
+                        </CheckBox.IsChecked>
+                    </CheckBox>
+                    <CheckBox x:Uid="AutoConnectCheckBox" Margin="36,0,12,12" HorizontalAlignment="Left" AutomationId="AutoConnectCheckBox">
+                        <CheckBox.Visibility>
+                            <Binding Path="IsAutoConnectSupported" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </CheckBox.Visibility>
+                        <CheckBox.IsChecked>
+                            <Binding Path="IsAutoConnectEnabled" Mode="TwoWay" />
+                        </CheckBox.IsChecked>
+                        <CheckBox.IsEnabled>
+                            <Binding Path="LocalDeviceSettingsAllowAutoConnect" />
+                        </CheckBox.IsEnabled>
+                    </CheckBox>
+                    <TextBlock AutomationId="TextAutoConnectErrorMessage" Style="{StaticResource BodyTextBlockStyle}" Margin="36,0,12,12">
+                        <TextBlock.Text>
+                            <Binding Path="IsBtleSlotFull" Converter="{StaticResource BTLEBackgroundTaskErrorMessageConverter}" />
+                        </TextBlock.Text>
+                        <TextBlock.Visibility>
+                            <Binding Path="IsBTLEBackgroundTaskErrorVisible" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <StackPanel Margin="36,0,12,12" HorizontalAlignment="Stretch">
+                        <StackPanel.Visibility>
+                            <Binding Path="IsMiracastQualityWarningVisible" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="MiracastQualityWarningTextBlock" Style="{StaticResource BodyTextBlockStyle}" />
+                            <AccentAwareHyperlinkButton x:Uid="MiracastQualityLearnMoreLink" NavigateUri="http://go.microsoft.com/fwlink/p/?LinkID=627258">
+                                <AccentAwareHyperlinkButton.Command>
+                                    <Binding Path="MiracastQualityLearnMoreCommand" />
+                                </AccentAwareHyperlinkButton.Command>
+                            </AccentAwareHyperlinkButton>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <Button x:Uid="DisconnectDevice" AutomationId="ButtonDisconnect" MinWidth="{StaticResource ButtonMinWidth}" Margin="{StaticResource ButtonMargin}" HorizontalAlignment="Right">
+                        <Button.Command>
+                            <Binding Path="DisconnectDeviceCommand" />
+                        </Button.Command>
+                        <Button.Visibility>
+                            <Binding Path="IsDisconnectDeviceCommandAvailable" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </Button.Visibility>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DisplaySwitchViewWithProgressBar">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.Children>
+                    <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource DisplaySwitchView}">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                        <ContentControl.Visibility>
+                            <Binding Path="IsAsyncLoadingEnabled" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                        </ContentControl.Visibility>
+                    </ContentControl>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="IsAsyncLoadingEnabled" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <ProgressBar Style="{StaticResource TransparentProgressStyle}" IsIndeterminate="True" AccessibilityView="Raw">
+                                <ProgressBar.Visibility>
+                                    <Binding Path="IsInitializing" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                </ProgressBar.Visibility>
+                            </ProgressBar>
+                            <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource DisplaySwitchView}">
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                                <ContentControl.Visibility>
+                                    <Binding Path="IsInitializing" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                                </ContentControl.Visibility>
+                            </ContentControl>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DisplaySwitchMainView">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <TextBlock x:Uid="ChangeDisplayTopologyTitle" Row="0" Margin="12,18" Style="{StaticResource BaseAltTextBlockStyle}" />
+                    <ContentControl Row="1" HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource DisplaySwitchView}">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                        <ContentControl.Visibility>
+                            <Binding Path="IsRemoteSession" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                        </ContentControl.Visibility>
+                    </ContentControl>
+                    <TextBlock x:Uid="NoTopologyChangeUnderRemote" Row="2" AutomationId="DeviceDiscoveryErrorMessage" Style="{StaticResource BaseTextBlockStyle}" Margin="12,8">
+                        <TextBlock.Visibility>
+                            <Binding Path="IsRemoteSession" Converter="{StaticResource BoolToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <AccentAwareHyperlinkButton x:Uid="ConnectWirelessDisplay" AutomationId="HyperlinkConnectWirelessDisplay" Row="3" Margin="12,20,12,0" CommandParameter="{StaticResource DeviceDiscoveryView}">
+                        <AccentAwareHyperlinkButton.Command>
+                            <Binding Path="NavigateCommand" />
+                        </AccentAwareHyperlinkButton.Command>
+                        <AccentAwareHyperlinkButton.Visibility>
+                            <Binding Path="DisableMiracastConnect" Converter="{StaticResource BoolToVisibilityConverter}" ConverterParameter="{StaticResource NegateBool}" />
+                        </AccentAwareHyperlinkButton.Visibility>
+                    </AccentAwareHyperlinkButton>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DeviceDiscoveryError">
+        <DataTemplate.Template>
+            <Grid Margin="{StaticResource PaneMargins}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="60" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <StackPanel Margin="0,6,0,0" Row="0">
+                        <StackPanel.Children>
+                            <TextBlock Style="{StaticResource BaseAltTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="Title" Converter="{StaticResource TitleConverter}" ConverterParameter="DeviceDiscoveryTitle" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <TextBlock x:Uid="NoDeviceDiscoveryUnderRemote" AutomationId="DeviceDiscoveryErrorMessage" Margin="0,8" Style="{StaticResource BodyTextBlockStyle}" />
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <HyperlinkButton x:Uid="LaunchSettingsToFindDevice" AutomationId="HyperlinkLaunchSettings" Style="{StaticResource LaunchLinkStyle}" Row="1" Visibility="Visible">
+                        <HyperlinkButton.Command>
+                            <Binding Path="LaunchSettingsCommand" />
+                        </HyperlinkButton.Command>
+                    </HyperlinkButton>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+</ResourceDictionary>

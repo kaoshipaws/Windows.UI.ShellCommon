@@ -1,0 +1,1 @@
+Drag on slider or use arrow keys to change stroke thickness

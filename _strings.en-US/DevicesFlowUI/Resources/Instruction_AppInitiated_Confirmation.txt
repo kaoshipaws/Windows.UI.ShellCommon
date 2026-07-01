@@ -1,0 +1,1 @@
+"%1!s!" would like to pair to this Windows device. Do you want to allow this?

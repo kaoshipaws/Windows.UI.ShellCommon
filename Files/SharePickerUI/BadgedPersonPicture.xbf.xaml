@@ -1,0 +1,33 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SharePickerUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SharePickerUI.BadgedPersonPicture">
+    <UserControl.Content>
+        <Grid Width="64">
+            <Grid.Children>
+                <PersonPicture Width="48" Height="48" HorizontalAlignment="Center" />
+                <Ellipse
+                    Width="23"
+                    Height="23"
+                    StrokeThickness="1"
+                    Fill="{ThemeResource PersonBadgeBackgroundBrush}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom" />
+                <Ellipse
+                    Width="23"
+                    Height="23"
+                    StrokeThickness="1"
+                    Stroke="{ThemeResource PersonBadgeBorderBrush}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom">
+                    <Ellipse.Fill>
+                        <ImageBrush Stretch="None" />
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

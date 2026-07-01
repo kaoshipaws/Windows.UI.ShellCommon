@@ -1,0 +1,1 @@
+Select to blur, remove or replace the photo's background.

@@ -1,0 +1,394 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:v="using:NetworkUX.View"
+    xmlns:vm="using:NetworkUX.ViewModel"
+    xmlns:local="using:NetworkUX">
+    <DataTemplate x:Key="VPNInProgressTemplate">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Style="{StaticResource VPNStackPanel}">
+                <StackPanel.Children>
+                    <ProgressBar Style="{StaticResource IndeterminateProgressBarStyle}" />
+                    <TextBlock VerticalAlignment="Center" LiveSetting="Assertive" Style="{StaticResource LabelTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="VPNInProgress.ServerName" Converter="{StaticResource ResourceFormatStringConverter}" ConverterParameter="VpnInProgressMessage" />
+                        </TextBlock.Text>
+                        <TextBlock.StringChanged>
+                            <Binding Path="Text">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.StringChanged>
+                        <TextBlock.Visibility>
+                            <Binding Path="VPNInProgress.Connecting" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <TextBlock x:Uid="VpnAuthenticatingTextBlock" VerticalAlignment="Center" LiveSetting="Assertive" Style="{StaticResource LabelTextBlockStyle}">
+                        <TextBlock.BecameVisible>
+                            <Binding Path="Visibility">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.BecameVisible>
+                        <TextBlock.Visibility>
+                            <Binding Path="VPNInProgress.Authenticating" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <TextBlock x:Uid="VpnProjectingTextBlock" VerticalAlignment="Center" LiveSetting="Assertive" Style="{StaticResource LabelTextBlockStyle}">
+                        <TextBlock.BecameVisible>
+                            <Binding Path="Visibility">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.BecameVisible>
+                        <TextBlock.Visibility>
+                            <Binding Path="VPNInProgress.Projecting" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <ContentControl IsTabStop="False" HorizontalAlignment="Right" ContentTemplate="{StaticResource VPNInProgressCancelButtonTemplate}">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                    </ContentControl>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="PreCFETemplate">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Style="{StaticResource WifiStackPanel}">
+                <StackPanel.DataContext>
+                    <Binding Path="PreCFEDisconnected" />
+                </StackPanel.DataContext>
+                <StackPanel.Children>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="AuthProxyNeeded" Mode="OneWay" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="OpenNetworkWarningLabel" Style="{StaticResource ParagraphTextBlockStyle}" Margin="0,0,0,8">
+                                <TextBlock.Visibility>
+                                    <Binding Path="IsSecure" Mode="OneWay" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <TextBlock x:Uid="OldCipherNetworkWarningLabel" Style="{StaticResource ParagraphTextBlockStyle}" Margin="0,0,0,8">
+                                <TextBlock.Text>
+                                    <Binding Path="OldCipherNetworkWarningDescription" Converter="{StaticResource ResourceLoaderConverter}" />
+                                </TextBlock.Text>
+                                <TextBlock.Visibility>
+                                    <Binding Path="IsOldCipherNetwork" Mode="OneWay" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <TextBlock x:Uid="ConnectDisabledByPolicyLabel" Style="{StaticResource ErrorTextBlockStyle}" Margin="0,0,0,8">
+                                <TextBlock.Visibility>
+                                    <Binding Path="IsConnectAllowedByPolicy" Mode="OneWay" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <CheckBox HorizontalAlignment="Stretch">
+                                <CheckBox.Visibility>
+                                    <Binding Path="ShowAutoConnectOption" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </CheckBox.Visibility>
+                                <CheckBox.IsChecked>
+                                    <Binding Path="IsAutoConnect" Mode="TwoWay" />
+                                </CheckBox.IsChecked>
+                                <CheckBox.Content>
+                                    <TextBlock x:Uid="AutoConnectLabel" TextWrapping="Wrap" />
+                                </CheckBox.Content>
+                            </CheckBox>
+                            <Button x:Uid="ConnectButton" Style="{StaticResource EntityButtonStyle}" HorizontalAlignment="Right">
+                                <Button.AutomationId>
+                                    <Binding Path="AutomationId" Converter="{StaticResource AutomationIdConverter}" ConverterParameter="ConnectButton" />
+                                </Button.AutomationId>
+                                <Button.Command>
+                                    <Binding Path="Action" />
+                                </Button.Command>
+                                <Button.IsEnabled>
+                                    <Binding Path="IsConnectAllowedByPolicy" />
+                                </Button.IsEnabled>
+                            </Button>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="AuthProxyNeeded" Mode="OneWay" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="AuthProxyNeededLabel" TextWrapping="Wrap" Style="{StaticResource LabelTextBlockStyle}" />
+                            <Button x:Uid="ContinueButton" Style="{StaticResource EntityButtonStyle}" HorizontalAlignment="Right">
+                                <Button.Command>
+                                    <Binding Path="Action" />
+                                </Button.Command>
+                            </Button>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="MBInProgressTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <ProgressBar Style="{StaticResource IndeterminateProgressBarStyle}" />
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="MobileBroadbandConnectingWithProfileTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                                <TextBlock.Visibility>
+                                    <Binding Path="MBInProgress.ConnectingWithProfile" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <TextBlock x:Uid="MobileBroadbandConnectingWithoutProfileTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="MBInProgress.TryingAPN" Converter="{StaticResource ResourceFormatStringConverter}" ConverterParameter="MobileBroadbandTryingAPN" />
+                                </TextBlock.Text>
+                                <TextBlock.Visibility>
+                                    <Binding Path="MBInProgress.ConnectingWithoutProfile" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <TextBlock x:Uid="MobileBroadbandRegisteringTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                                <TextBlock.Visibility>
+                                    <Binding Path="MBInProgress.Registering" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <TextBlock x:Uid="MobileBroadbandUnlockingTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                                <TextBlock.Visibility>
+                                    <Binding Path="MBInProgress.Unlocking" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <Button x:Name="CancelButton" x:Uid="NetworkConnectionCancelButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                        <Button.Command>
+                            <Binding Path="Action" />
+                        </Button.Command>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="LearnAboutEsimContentTemplate">
+        <DataTemplate.Template>
+            <HyperlinkButton NavigateUri="https://go.microsoft.com/fwlink/?linkid=2310604" Style="{StaticResource HyperlinkButtonStyle}">
+                <HyperlinkButton.AutomationId>
+                    <Binding Path="AutomationId" ConverterParameter="LearnAboutEsimHyperlinkButton" Converter="{StaticResource AutomationIdConverter}" />
+                </HyperlinkButton.AutomationId>
+                <HyperlinkButton.Content>
+                    <TextBlock x:Uid="LearnAboutEsimTextBlock" HorizontalAlignment="Stretch" TextWrapping="Wrap" />
+                </HyperlinkButton.Content>
+            </HyperlinkButton>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DisconnectedMobileBroadbandTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowDatamartContent" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <ContentControl
+                                Margin="0,0,0,4"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                ContentTemplate="{StaticResource ConnectivityProviderContentTemplate}"
+                                IsTabStop="False">
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                                <ContentControl.Visibility>
+                                    <Binding Path="ShouldShowPaidCell" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </ContentControl.Visibility>
+                            </ContentControl>
+                            <ContentControl HorizontalContentAlignment="Stretch" IsTabStop="False">
+                                <ContentControl.ContentTemplate>
+                                    <Binding Path="CFEState" Converter="{StaticResource CFEStateToTemplateConverter}" />
+                                </ContentControl.ContentTemplate>
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                            </ContentControl>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowDatamartContent" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <ContentControl HorizontalContentAlignment="Stretch" IsTabStop="False">
+                                <ContentControl.ContentTemplate>
+                                    <Binding Path="CFEState" Converter="{StaticResource CFEStateToTemplateConverter}" />
+                                </ContentControl.ContentTemplate>
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                            </ContentControl>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DataProviderButtonTemplate">
+        <DataTemplate.Template>
+            <Button Style="{StaticResource ConnectivityProviderButtonStyle}">
+                <Button.AutomationId>
+                    <Binding Path="AutomationId" ConverterParameter="Button" Converter="{StaticResource AutomationIdConverter}" />
+                </Button.AutomationId>
+                <Button.Name>
+                    <Binding Path="AppNameFlyout" />
+                </Button.Name>
+                <Button.Command>
+                    <Binding Path="Action" />
+                </Button.Command>
+                <Button.ContentTemplate>
+                    <DataTemplate>
+                        <DataTemplate.Template>
+                            <Grid Padding="0,6" Margin="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <ContentControl IsTabStop="False">
+                                        <ContentControl.Content>
+                                            <Binding />
+                                        </ContentControl.Content>
+                                        <ContentControl.ContentTemplate>
+                                            <Binding Path="RedirectTemplate" Converter="{StaticResource ConnectivityToPreCFEConverter}" ConverterParameter="Paid" />
+                                        </ContentControl.ContentTemplate>
+                                    </ContentControl>
+                                    <BitmapIcon
+                                        HighContrastAdjustment="Auto"
+                                        Column="0"
+                                        Margin="0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Width="{StaticResource ConnectivityProviderIconInnerDimension}"
+                                        Height="{StaticResource ConnectivityProviderIconInnerDimension}"
+                                        ShowAsMonochrome="False">
+                                        <BitmapIcon.Visibility>
+                                            <Binding Path="ShouldShowGlyphLogo" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                        </BitmapIcon.Visibility>
+                                        <BitmapIcon.UriSource>
+                                            <Binding Path="LogoPath" />
+                                        </BitmapIcon.UriSource>
+                                    </BitmapIcon>
+                                    <FontIcon
+                                        HighContrastAdjustment="Auto"
+                                        Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                                        Column="0"
+                                        Margin="0"
+                                        Width="{StaticResource ConnectivityProviderIconOuterDimension}"
+                                        Height="{StaticResource ConnectivityProviderIconOuterDimension}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontFamily="{StaticResource SettingsFontFamily}"
+                                        FontSize="{StaticResource ConnectivityProviderIconInnerDimension}">
+                                        <FontIcon.Visibility>
+                                            <Binding Path="ShouldShowGlyphLogo" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                        </FontIcon.Visibility>
+                                        <FontIcon.Glyph>
+                                            <Binding Path="LogoGlyph" />
+                                        </FontIcon.Glyph>
+                                    </FontIcon>
+                                    <TextBlock x:Name="AppNameTextBlock" Column="1" Style="{StaticResource ConnectivityProviderTextStyle}">
+                                        <TextBlock.AutomationId>
+                                            <Binding Path="AutomationId" ConverterParameter="TextBlock" Converter="{StaticResource AutomationIdConverter}" />
+                                        </TextBlock.AutomationId>
+                                        <TextBlock.Text>
+                                            <Binding Path="AppNameFlyout" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid.Children>
+                            </Grid>
+                        </DataTemplate.Template>
+                    </DataTemplate>
+                </Button.ContentTemplate>
+            </Button>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ConnectivityProviderContentTemplate">
+        <DataTemplate.Template>
+            <StackPanel HorizontalAlignment="Stretch">
+                <StackPanel.DataContext>
+                    <Binding Path="DataMart" />
+                </StackPanel.DataContext>
+                <StackPanel.Children>
+                    <ProgressBar Style="{StaticResource IndeterminateProgressBarStyle}">
+                        <ProgressBar.Visibility>
+                            <Binding Path="IsActive" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </ProgressBar.Visibility>
+                    </ProgressBar>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="IsActive" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <StackPanel>
+                                <StackPanel.DataContext>
+                                    <Binding Path="BalanceHandlerFlyout" />
+                                </StackPanel.DataContext>
+                                <StackPanel.Visibility>
+                                    <Binding Path="Label" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                                </StackPanel.Visibility>
+                                <StackPanel.Children>
+                                    <ContentControl IsTabStop="False">
+                                        <ContentControl.Content>
+                                            <Binding />
+                                        </ContentControl.Content>
+                                        <ContentControl.ContentTemplate>
+                                            <Binding Path="RedirectTemplate" Converter="{StaticResource ConnectivityToPreCFEConverter}" ConverterParameter="Paid" />
+                                        </ContentControl.ContentTemplate>
+                                    </ContentControl>
+                                    <HyperlinkButton Style="{StaticResource HyperlinkButtonStyle}">
+                                        <HyperlinkButton.AutomationId>
+                                            <Binding Path="AutomationId" Converter="{StaticResource AutomationIdConverter}" ConverterParameter="ViewBalanceHyperlinkButton" />
+                                        </HyperlinkButton.AutomationId>
+                                        <HyperlinkButton.Content>
+                                            <Binding Path="Label" />
+                                        </HyperlinkButton.Content>
+                                        <HyperlinkButton.Command>
+                                            <Binding Path="Action" />
+                                        </HyperlinkButton.Command>
+                                        <HyperlinkButton.IsEnabled>
+                                            <Binding Path="IsEnabled" />
+                                        </HyperlinkButton.IsEnabled>
+                                    </HyperlinkButton>
+                                </StackPanel.Children>
+                            </StackPanel>
+                            <TextBlock HorizontalAlignment="Stretch" TextWrapping="Wrap" Margin="0,0,0,4">
+                                <TextBlock.Text>
+                                    <Binding Path="FlyoutMessageBody" />
+                                </TextBlock.Text>
+                                <TextBlock.Visibility>
+                                    <Binding Path="FlyoutMessageBody" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <ContentControl ContentTemplate="{StaticResource DataProviderButtonTemplate}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False">
+                                <ContentControl.Content>
+                                    <Binding Path="DataProviderButtonContent" />
+                                </ContentControl.Content>
+                                <ContentControl.Visibility>
+                                    <Binding Path="ShouldShowDataProviderButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </ContentControl.Visibility>
+                            </ContentControl>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <Style x:Key="ConnectivityProviderButtonStyle" TargetType="Button" BasedOn="{StaticResource TextBlockButtonStyle}">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="MinWidth" Value="90" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+</ResourceDictionary>

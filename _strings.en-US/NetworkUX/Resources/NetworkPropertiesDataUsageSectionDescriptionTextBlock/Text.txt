@@ -1,0 +1,1 @@
+If you have a limited data plan and want more control over your data usage, turn this on for this network. Apps might work differently to reduce data usage. Some updates for Windows won't be downloaded automatically.

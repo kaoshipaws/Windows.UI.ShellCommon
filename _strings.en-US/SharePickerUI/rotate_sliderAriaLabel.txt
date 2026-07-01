@@ -1,0 +1,1 @@
+Manual rotate. Maximum value at 45 degrees and Minimum value at -45 degrees

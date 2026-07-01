@@ -1,0 +1,1 @@
+Enter the name (SSID) for the network

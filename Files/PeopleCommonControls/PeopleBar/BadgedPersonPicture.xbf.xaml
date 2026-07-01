@@ -1,0 +1,87 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:depControls="using:Windows.UI.Xaml.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="PeopleCommonControls.PeopleBar.Views.BadgedPersonPicture">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <Double x:Key="BadgedPersonPictureEllipseBadgeStrokeOpacity" Value="0,8" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <Double x:Key="BadgedPersonPictureEllipseBadgeStrokeOpacity" Value="0,8" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <Double x:Key="BadgedPersonPictureEllipseBadgeStrokeOpacity" Value="1" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <SolidColorBrush x:Key="BadgedPersonPictureEllipseForegroundThemeBrush_HighContrast" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="BadgedPersonPictureEllipseForegroundThemeBrush_Default" Color="{ThemeResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="BadgedPersonPictureEllipseBadgeStrokeThemeBrush_HighContrast" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="BadgedPersonPictureEllipseBadgeStrokeThemeBrush_Default" Color="{ThemeResource SystemBaseMediumHighColor}" Opacity="0,5" />
+            <SolidColorBrush x:Key="BadgedPersonPictureEllipseBadgeFillThemeBrush_NoColor" Color="#FF000000" Opacity="0,5" />
+            <SolidColorBrush x:Key="BadgedPersonPictureEllipseBadgeFillThemeBrush_HighContrast" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="BadgedPersonPictureEllipseBadgeFillThemeBrush_Default" Color="{ThemeResource SystemAccentColor}" Opacity="0,5" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid AccessibilityView="Content">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="BadgeState">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="BadgeState_Collapsed" />
+                        <VisualState x:Name="BadgeState_Visible">
+                            <VisualState.Setters>
+                                <Setter Target="BadgeGrid.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="BadgeColor">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="BadgeColor_Default">
+                            <VisualState.Setters>
+                                <Setter Target="BadgeBackgroundRect.Fill" Value="{ThemeResource BadgedPersonPictureEllipseBadgeFillThemeBrush_Default}" />
+                                <Setter Target="BadgeImageRect.Stroke" Value="{ThemeResource BadgedPersonPictureEllipseBadgeStrokeThemeBrush_Default}" />
+                                <Setter Target="BadgeFontIcon.Foreground" Value="{ThemeResource BadgedPersonPictureEllipseForegroundThemeBrush_Default}" />
+                                <Setter Target="BadgeTextBlock.Foreground" Value="{ThemeResource BadgedPersonPictureEllipseForegroundThemeBrush_Default}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="BadgeColor_HighContrast">
+                            <VisualState.Setters>
+                                <Setter Target="BadgeBackgroundRect.Fill" Value="{ThemeResource BadgedPersonPictureEllipseBadgeFillThemeBrush_HighContrast}" />
+                                <Setter Target="BadgeImageRect.Stroke" Value="{ThemeResource BadgedPersonPictureEllipseBadgeStrokeThemeBrush_HighContrast}" />
+                                <Setter Target="BadgeFontIcon.Foreground" Value="{ThemeResource BadgedPersonPictureEllipseForegroundThemeBrush_HighContrast}" />
+                                <Setter Target="BadgeTextBlock.Foreground" Value="{ThemeResource BadgedPersonPictureEllipseForegroundThemeBrush_HighContrast}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="BadgeColor_NoColor">
+                            <VisualState.Setters>
+                                <Setter Target="BadgeBackgroundRect.Fill" Value="{ThemeResource BadgedPersonPictureEllipseBadgeFillThemeBrush_NoColor}" />
+                                <Setter Target="BadgeImageRect.Stroke" Value="{ThemeResource BadgedPersonPictureEllipseBadgeStrokeThemeBrush_Default}" />
+                                <Setter Target="BadgeFontIcon.Foreground" Value="{ThemeResource BadgedPersonPictureEllipseForegroundThemeBrush_Default}" />
+                                <Setter Target="BadgeTextBlock.Foreground" Value="{ThemeResource BadgedPersonPictureEllipseForegroundThemeBrush_Default}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <PersonPicture x:Name="PersonPicture" />
+                <Grid x:Name="BadgeGrid" Visibility="Collapsed">
+                    <Grid.RenderTransform>
+                        <TranslateTransform x:Name="BadgeOffsetTransform" />
+                    </Grid.RenderTransform>
+                    <Grid.Children>
+                        <Rectangle x:Name="BadgeBackgroundRect" Opacity="{ThemeResource BadgedPersonPictureEllipseBadgeStrokeOpacity}" />
+                        <Rectangle x:Name="BadgeImageRect" StrokeThickness="1" />
+                        <FontIcon x:Name="BadgeFontIcon" AccessibilityView="Raw" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="{ThemeResource SymbolThemeFontFamily}" />
+                        <TextBlock x:Name="BadgeTextBlock" AccessibilityView="Raw" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="{ThemeResource ContentControlThemeFontFamily}" />
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

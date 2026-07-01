@@ -1,0 +1,1 @@
+{0} filter at {1} percent intensity has been applied

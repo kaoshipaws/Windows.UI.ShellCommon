@@ -1,0 +1,1 @@
+Searching for devices, press tab to enumerate discovered devices, or enter to search for a specific device.

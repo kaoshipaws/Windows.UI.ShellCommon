@@ -1,0 +1,66 @@
+<QuickActionLayout
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    xmlns:vm="using:QuickActions.ViewModel"
+    xmlns:qa="using:QuickActions">
+    <QuickActionLayout.Groups>
+        <QuickActionGroup Name="Toggles" CustomTemplateKey="GridViewGroupDesktopWinuiFluentTemplate" MinRows="1">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel
+                    CustomTemplateKey="SplitToggleWinuiFluentTemplate"
+                    FriendlyName="Microsoft.QuickAction.WiFi"
+                    AdvancedPageLabelKey="{StaticResource WiFiPageTooltipKey}"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/WiFiPageViewModel_DesktopWinuiFluent.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/WiFiHeaderViewModel_DesktopWinuiFluent.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageWithLeftAndRightFooterTemplate"
+                    LottieIconSource="{StaticResource WifiIcon}"
+                    UriPath="wifi" />
+                <QuickActionViewModel
+                    CustomTemplateKey="SplitToggleWinuiFluentTemplate"
+                    FriendlyName="Microsoft.QuickAction.Bluetooth"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/BluetoothPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Desktop/BluetoothHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate"
+                    LottieIconSource="{StaticResource BluetoothIcon}"
+                    UriPath="bluetooth" />
+                <QuickActionViewModel
+                    CustomTemplateKey="L2PageButtonWinuiFluentTemplate"
+                    FriendlyName="Microsoft.QuickAction.Accessibility"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/AccessibilityPageViewModel.xaml"
+                    LottieIconSource="{StaticResource AccessibilityIcon}"
+                    UriPath="easeofaccess" />
+                <QuickActionViewModel
+                    CustomTemplateKey="L2PageButtonWinuiFluentTemplate"
+                    FriendlyName="Microsoft.QuickAction.Vpn"
+                    AdvancedPageLabelKey="VpnPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/VPNPageViewModel_DesktopWinuiFluent.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate"
+                    LottieIconSource="{StaticResource VPNIcon}" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+        <QuickActionGroup Name="Sliders" CustomTemplateKey="SliderGroupDesktopWinuiFluentTemplate" RowWidth="1">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Brightness" CustomTemplateKey="SliderWinuiFluentTemplate" LottieIconSource="{StaticResource BrightnessIcon}" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Volume"
+                    CustomTemplateKey="VolumeSliderWinuiFluentTemplate"
+                    AdvancedPageLabelKey="VolumePageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Desktop/VolumePageViewModelWinuiFluent.xaml"
+                    LottieIconSource="{StaticResource VolumeIcon}" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Groups>
+    <QuickActionLayout.Footer>
+        <QuickActionGroup Name="LeftFooter" CustomTemplateKey="LeftFooterDesktopWinuiFluentTemplate">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Battery" CustomTemplateKey="BatteryWinuiFluentTemplate" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+        <QuickActionGroup Name="RightFooter" CustomTemplateKey="RightFooterDesktopWinuiFluentTemplate">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.AllSettings" CustomTemplateKey="FooterButtonWinuiFluentTemplate" LottieIconSource="{StaticResource AllSettingsIcon}" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Footer>
+</QuickActionLayout>

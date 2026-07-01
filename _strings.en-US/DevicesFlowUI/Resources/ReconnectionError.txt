@@ -1,0 +1,1 @@
+Couldn't connect to %1!s!. Try to reconnect through the action center.

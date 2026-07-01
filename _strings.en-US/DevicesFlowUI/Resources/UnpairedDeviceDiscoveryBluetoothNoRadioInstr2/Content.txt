@@ -1,0 +1,1 @@
+If this device supports Bluetooth, but you can’t turn it on, try to update your driver through Windows Update in Settings

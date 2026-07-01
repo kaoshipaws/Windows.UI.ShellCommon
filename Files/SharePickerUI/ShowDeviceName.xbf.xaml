@@ -1,0 +1,79 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SharePickerUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:util="using:SharedUtilities"
+    x:Class="SharePickerUI.ShowDeviceName">
+    <UserControl.Content>
+        <Grid>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NearShareEnabled">
+                            <VisualState.Setters>
+                                <Setter Target="ShowDeviceNameContents.Visibility" Value="Visible" />
+                                <Setter Target="LineSeparator.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Rectangle x:Name="LineSeparator" Margin="0,0,0,32" Style="{StaticResource RectangleLineSeparatorStyleSV}" />
+                <DeferredElement>
+                    <Grid x:Name="ShowDeviceNameContents" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <Rectangle Margin="0,0,0,8" Style="{StaticResource RectangleLineSeparatorStyleSV}" />
+                            <Grid Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <TextBlock x:Name="DeviceNameText"
+                                        TextTrimming="CharacterEllipsis"
+                                        TextWrapping="NoWrap"
+                                        MaxWidth="296"
+                                        AccessibilityView="Raw"
+                                        Margin="12,0,0,8"
+                                        Opacity="0,8956"
+                                        Style="{StaticResource ShowDeviceNameTextStyle}" />
+                                    <Rectangle Column="1" Style="{StaticResource VerticalLineSeparatorStyle}" VerticalAlignment="Center" />
+                                    <Button x:Name="NearbyShareSetttingsLink" Column="2" Style="{StaticResource SettingsLinkButtonStyle}">
+                                        <Button.Content>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.Children>
+                                                    <FontIcon x:Name="SettingsIcon" FontSize="12" Glyph="" />
+                                                    <TextBlock x:Name="SettingsText"
+                                                        Column="1"
+                                                        Margin="8,0,0,0"
+                                                        TextTrimming="CharacterEllipsis"
+                                                        TextWrapping="NoWrap"
+                                                        Style="{StaticResource ShowDeviceNameTextStyle}" />
+                                                </Grid.Children>
+                                            </Grid>
+                                        </Button.Content>
+                                    </Button>
+                                </Grid.Children>
+                            </Grid>
+                        </Grid.Children>
+                    </Grid>
+                </DeferredElement>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

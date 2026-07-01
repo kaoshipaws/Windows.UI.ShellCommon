@@ -1,0 +1,2 @@
+Enter the PIN from the router label
+(usually 8 digits)

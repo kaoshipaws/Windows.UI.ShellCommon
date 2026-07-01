@@ -1,0 +1,19 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    x:Class="ActionCenter.CameraPreviewView">
+    <UserControl.Content>
+        <DeferredElement>
+            <Grid x:Name="CameraPreviewGrid" Height="200" CornerRadius="{ThemeResource ControlCornerRadius}" Margin="0,0,0,8">
+                <Grid.Children>
+                    <MediaPlayerElement x:Name="PreviewControl" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="UniformToFill" />
+                    <ProgressRing x:Name="ProgressRing" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                </Grid.Children>
+            </Grid>
+        </DeferredElement>
+    </UserControl.Content>
+</UserControl>

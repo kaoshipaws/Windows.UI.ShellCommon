@@ -1,0 +1,27 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="ActionCenter.AuxPanelView">
+    <UserControl.Content>
+        <StackPanel x:Name="AuxAreaPanel" Background="#00FFFFFF" HorizontalAlignment="Right">
+            <StackPanel.Children>
+                <Button x:Name="DismissButton" x:Uid="AC_NotificationCenter_Item_Dismiss" ManipulationMode="None">
+                    <Button.Content>
+                        <TextBlock Style="{StaticResource GlyphTextBlockStyle}" FontFamily="{ThemeResource SymbolThemeFontFamily}" Text="" />
+                    </Button.Content>
+                </Button>
+                <DeferredElement>
+                    <ExpandButtonView x:Name="ExpandButtonView" />
+                </DeferredElement>
+                <Button x:Name="SettingsButton" x:Uid="AC_NotificationCenter_Item_Settings" ManipulationMode="None">
+                    <Button.Content>
+                        <TextBlock Style="{StaticResource GlyphTextBlockStyle}" FontFamily="{ThemeResource SymbolThemeFontFamily}" Text="" />
+                    </Button.Content>
+                </Button>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

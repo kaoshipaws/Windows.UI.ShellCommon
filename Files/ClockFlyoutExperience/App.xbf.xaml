@@ -1,0 +1,10 @@
+<Application
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ClockFlyoutExperience"
+    xmlns:vm="using:ClockFlyout.ViewModels"
+    x:Class="ClockFlyoutExperience.App">
+    <Application.Resources>
+        <String x:Key="AppName" Value="Clock Experience Flyout" />
+    </Application.Resources>
+</Application>

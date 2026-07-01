@@ -1,0 +1,119 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:vm="using:NetworkUX.ViewModel"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.OOBEProfilePropertiesPage">
+    <Page.Resources>
+        <DataTemplate x:Key="TitleHeaderToggleSettingTemplate">
+            <DataTemplate.Template>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <TextBlock Style="{StaticResource SectionTitleTextBlockStyle}">
+                            <TextBlock.AutomationId>
+                                <Binding Path="AutomationId" ConverterParameter="TextBlock" Converter="{StaticResource AutomationIdConverter}" />
+                            </TextBlock.AutomationId>
+                            <TextBlock.Text>
+                                <Binding Path="Description" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <ToggleSwitch Style="{StaticResource OOBEProfilePropertiesToggleSwitchStyle}" IsDefaultFocus="True">
+                            <ToggleSwitch.AutomationId>
+                                <Binding Path="AutomationId" ConverterParameter="ToggleSwitch" Converter="{StaticResource AutomationIdConverter}" />
+                            </ToggleSwitch.AutomationId>
+                            <ToggleSwitch.Name>
+                                <Binding Path="Description" />
+                            </ToggleSwitch.Name>
+                            <ToggleSwitch.IsOn>
+                                <Binding Path="Value" Mode="TwoWay" />
+                            </ToggleSwitch.IsOn>
+                            <ToggleSwitch.IsEnabled>
+                                <Binding Path="IsEnabled" />
+                            </ToggleSwitch.IsEnabled>
+                            <ToggleSwitch.Visibility>
+                                <Binding Path="IsApplicable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </ToggleSwitch.Visibility>
+                        </ToggleSwitch>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <ResourceFormatStringConverter x:Key="ResourceFormatStringConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <DataTemplate x:Key="BooleanSettingTemplate">
+            <DataTemplate.Template>
+                <ToggleSwitch Style="{StaticResource OOBEProfilePropertiesToggleSwitchStyle}" IsDefaultFocus="True">
+                    <ToggleSwitch.AutomationId>
+                        <Binding Path="AutomationId" ConverterParameter="ToggleSwitch" Converter="{StaticResource AutomationIdConverter}" />
+                    </ToggleSwitch.AutomationId>
+                    <ToggleSwitch.Name>
+                        <Binding Path="Description" />
+                    </ToggleSwitch.Name>
+                    <ToggleSwitch.Header>
+                        <Binding Path="Description" Mode="OneWay" />
+                    </ToggleSwitch.Header>
+                    <ToggleSwitch.IsOn>
+                        <Binding Path="Value" Mode="TwoWay" />
+                    </ToggleSwitch.IsOn>
+                    <ToggleSwitch.IsEnabled>
+                        <Binding Path="IsEnabled" />
+                    </ToggleSwitch.IsEnabled>
+                    <ToggleSwitch.Visibility>
+                        <Binding Path="IsApplicable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </ToggleSwitch.Visibility>
+                </ToggleSwitch>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <AutomationIdConverter x:Key="AutomationIdConverter" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid Style="{ThemeResource OOBENetworkGrid}" Margin="10,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock Style="{StaticResource HeaderTextStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="ProfilePropertiesPageTitle" Converter="{StaticResource ResourceFormatStringConverter}" ConverterParameter="NetworkPropertiesTitleTemplate" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <ScrollViewer Row="1" Style="{StaticResource OOBEProfilePropertiesScrollViewerStyle}">
+                    <ScrollViewer.Content>
+                        <StackPanel MaxWidth="448" HorizontalAlignment="Left">
+                            <StackPanel.Children>
+                                <ContentControl ContentTemplate="{StaticResource TitleHeaderToggleSettingTemplate}" Style="{StaticResource ContentControlStyle}">
+                                    <ContentControl.Content>
+                                        <SettingEntry Id="SystemSettings_Connections_Wifi_ConnectAutomatically" />
+                                    </ContentControl.Content>
+                                </ContentControl>
+                                <TextBlock x:Uid="NetworkPropertiesDataUsageSectionTitleTextBlock" Style="{StaticResource SectionTitleTextBlockStyle}" />
+                                <TextBlock x:Uid="NetworkPropertiesDataUsageSectionDescriptionTextBlock" Style="{StaticResource OOBEProfilePropertiesDescriptionTextBlockStyle}" />
+                                <ContentControl ContentTemplate="{StaticResource BooleanSettingTemplate}" Style="{StaticResource ContentControlStyle}">
+                                    <ContentControl.Content>
+                                        <SettingEntry Id="SystemSettings_Connections_Wifi_DataUsage" />
+                                    </ContentControl.Content>
+                                </ContentControl>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+                <Grid Style="{StaticResource FooterStyle}" Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Button Column="1" HorizontalAlignment="Center" Style="{StaticResource OOBENetworkButton}">
+                            <Button.Content>
+                                <TextBlock x:Uid="NetworkPropertiesDoneButtonTextBlock" Style="{StaticResource OOBEButtonTextStyle}" />
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

@@ -1,0 +1,230 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#99000000" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+            <Color x:Key="ForegroundPrimaryRestColor" Value="#FF000000" />
+            <SolidColorBrush x:Key="ForegroundPrimaryRestBrush" Color="{StaticResource ForegroundPrimaryRestColor}" />
+            <Color x:Key="FillTransparentRestColor" Value="#00FFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentRestBrush" Color="{StaticResource FillTransparentRestColor}" />
+            <Color x:Key="FillTransparentPressedColor" Value="#4EFFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentPressedBrush" Color="{StaticResource FillTransparentPressedColor}" />
+            <Color x:Key="FillTransparentHoverColor" Value="#80FFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentHoverBrush" Color="{StaticResource FillTransparentHoverColor}" />
+            <Color x:Key="FillTransparentDisabledColor" Value="#00FFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentDisabledBrush" Color="{StaticResource FillTransparentDisabledColor}" />
+            <Color x:Key="FillNeutralRestColor" Value="#B1FFFFFF" />
+            <SolidColorBrush x:Key="FillNeutralRestBrush" Color="{StaticResource FillNeutralRestColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#C2FFFFFF" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+            <Color x:Key="ForegroundPrimaryRestColor" Value="#FFFFFFFF" />
+            <SolidColorBrush x:Key="ForegroundPrimaryRestBrush" Color="{StaticResource ForegroundPrimaryRestColor}" />
+            <Color x:Key="FillTransparentRestColor" Value="#00FFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentRestBrush" Color="{StaticResource FillTransparentRestColor}" />
+            <Color x:Key="FillTransparentPressedColor" Value="#09FFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentPressedBrush" Color="{StaticResource FillTransparentPressedColor}" />
+            <Color x:Key="FillTransparentHoverColor" Value="#11FFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentHoverBrush" Color="{StaticResource FillTransparentHoverColor}" />
+            <Color x:Key="FillTransparentDisabledColor" Value="#00FFFFFF" />
+            <SolidColorBrush x:Key="FillTransparentDisabledBrush" Color="{StaticResource FillTransparentDisabledColor}" />
+            <Color x:Key="FillNeutralRestColor" Value="#17FFFFFF" />
+            <SolidColorBrush x:Key="FillNeutralRestBrush" Color="{StaticResource FillNeutralRestColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+            <Color x:Key="ForegroundPrimaryRestColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="ForegroundPrimaryRestBrush" Color="{StaticResource ForegroundPrimaryRestColor}" />
+            <Color x:Key="FillTransparentRestColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="FillTransparentRestBrush" Color="{StaticResource FillTransparentRestColor}" />
+            <Color x:Key="FillTransparentPressedColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="FillTransparentPressedBrush" Color="{StaticResource FillTransparentPressedColor}" />
+            <Color x:Key="FillTransparentHoverColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="FillTransparentHoverBrush" Color="{StaticResource FillTransparentHoverColor}" />
+            <Color x:Key="FillTransparentDisabledColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="FillTransparentDisabledBrush" Color="{StaticResource FillTransparentDisabledColor}" />
+            <Color x:Key="FillNeutralRestColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="FillNeutralRestBrush" Color="{StaticResource FillNeutralRestColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="TrackTitleTextBlockStyleTrimmed" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style x:Key="TrackSubtitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style x:Key="TitleTextBlockStyleTrimmed" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style x:Key="MetadataInfoSecondaryTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundSecondaryRestBrush}" />
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="TextAlignment" Value="Left" />
+    </Style>
+    <Style x:Key="MetadataInfoSecondaryTextCompactWidthStyle" TargetType="TextBlock" BasedOn="{StaticResource MetadataInfoSecondaryTextStyle}">
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="20" />
+    </Style>
+    <Style x:Key="MetadataInfoPrimaryTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style x:Key="MediaTransportControlsTransparentButtonStyle" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+        <Setter Property="FocusVisualMargin" Value="0" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <ContentPresenter Background="#00FFFFFF" CornerRadius="{TemplateBinding CornerRadius}" />
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="MediaControlSmallButtonStyle" TargetType="Button" BasedOn="{StaticResource MediaControlButtonStyle}">
+        <Setter Property="FontFamily" Value="/QuickActions/Assets/BrndMDL2.ttf#Brand MDL2 Assets" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+    </Style>
+    <Style x:Key="MediaControlRepeatSmallButtonStyle" TargetType="RepeatButton" BasedOn="{StaticResource MediaControlRepeatButtonStyle}">
+        <Setter Property="FontFamily" Value="/QuickActions/Assets/BrndMDL2.ttf#Brand MDL2 Assets" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+    </Style>
+    <Style x:Key="MediaControlRepeatMediumButtonStyle" TargetType="RepeatButton" BasedOn="{StaticResource MediaControlRepeatButtonStyle}">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="Width" Value="64" />
+        <Setter Property="Height" Value="64" />
+    </Style>
+    <Style x:Key="MediaControlRepeatLargeButtonStyle" TargetType="RepeatButton" BasedOn="{StaticResource MediaControlRepeatButtonStyle}">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="Width" Value="72" />
+        <Setter Property="Height" Value="72" />
+    </Style>
+    <Style x:Key="MediaControlRepeatButtonStyle" TargetType="RepeatButton">
+        <Setter Property="Background" Value="{ThemeResource FillTransparentRestBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundPrimaryRestBrush}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootBorder">
+                            <Grid.Children>
+                                <Ellipse x:Name="Circle" Fill="{ThemeResource FillTransparentRestBrush}" />
+                                <FontIcon x:Name="FontGlyph" Glyph="{TemplateBinding Content}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" />
+                            </Grid.Children>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Circle.Fill" Value="{ThemeResource FillTransparentHoverBrush}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Circle.Fill" Value="{ThemeResource FillTransparentPressedBrush}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Circle.Fill" Value="{ThemeResource FillTransparentDisabledBrush}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="MediaControlMediumButtonStyle" TargetType="Button" BasedOn="{StaticResource MediaControlButtonStyle}">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="Width" Value="64" />
+        <Setter Property="Height" Value="64" />
+    </Style>
+    <Style x:Key="MediaControlLargeButtonStyle" TargetType="Button" BasedOn="{StaticResource MediaControlButtonStyle}">
+        <Setter Property="FontSize" Value="36" />
+        <Setter Property="Width" Value="72" />
+        <Setter Property="Height" Value="72" />
+    </Style>
+    <Style x:Key="MediaControlButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource FillTransparentRestBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundPrimaryRestBrush}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootBorder">
+                            <Grid.Children>
+                                <Ellipse x:Name="Circle" Fill="{ThemeResource FillNeutralRestBrush}" />
+                                <FontIcon x:Name="FontGlyph" Glyph="{TemplateBinding Content}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" />
+                            </Grid.Children>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Circle.Fill" Value="{ThemeResource FillTransparentHoverBrush}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Circle.Fill" Value="{ThemeResource FillTransparentPressedBrush}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Circle.Fill" Value="{ThemeResource FillTransparentDisabledBrush}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="AppNameTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+</ResourceDictionary>

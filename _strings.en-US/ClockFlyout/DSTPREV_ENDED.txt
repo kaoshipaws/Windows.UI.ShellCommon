@@ -1,0 +1,1 @@
+Daylight Saving Time ended on %1!s! at %2!s!.

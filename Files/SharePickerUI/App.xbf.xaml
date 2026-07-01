@@ -1,0 +1,2213 @@
+<Application
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SharePickerUI"
+    xmlns:util="using:SharedUtilities"
+    xmlns:depControls="using:Windows.UI.Xaml.Controls"
+    xmlns:contactList="using:Microsoft.Apps.Shared.ContactList"
+    x:Class="SharePickerUI.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="TextFillColorTertiaryNoOpacityBrush" Color="#FF878787" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryCustomizedBrush" Color="#87FFFFFF" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#87FFFFFF" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrushV2" Color="#87FFFFFF" />
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#C5FFFFFF" />
+                    <SolidColorBrush x:Key="StatusIconAccentForegroundBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+                    <Color x:Key="ShellSubtleItemFillColorTertiary" Value="#0AFFFFFF" />
+                    <SolidColorBrush x:Key="ShellSubtleItemFillColorTertiaryBrush" Color="{StaticResource ShellSubtleItemFillColorTertiary}" />
+                    <Color x:Key="ShellSubtleItemFillColorSecondary" Value="#0FFFFFFF" />
+                    <SolidColorBrush x:Key="ShellSubtleItemFillColorSecondaryBrush" Color="{StaticResource ShellSubtleItemFillColorSecondary}" />
+                    <SolidColorBrush x:Key="ShareTargetsBackgroundBrush" Color="#FFFFFFFF" Opacity="0,0512" />
+                    <SolidColorBrush x:Key="ShareTargetDisabledOverlayBrush" Color="#FF262626" Opacity="0,5" />
+                    <SolidColorBrush x:Key="ShareItemSelectedPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="ShareItemSelectedPointerOverBackgroundBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="ShareItemPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="ShareItemPointerOverForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="ShareItemPointerOverBackgroundBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="ShareItemForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="ShareItemBackgroundBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="ShareFailedErrorForegroundBrush" Color="#FFFF99A4" />
+                    <SolidColorBrush x:Key="SettingsLinkRestForegroundBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="SettingsLinkPointerOverForegroundBrush" Color="#FFFFFFFF" Opacity="0,786" />
+                    <Style x:Key="SearchResultsSecondaryTextBlockStyle" BasedOn="{StaticResource SearchResultsSecondaryTextBlockBaseStyle}" TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Style>
+                    <LinearGradientBrush x:Key="SearchLoaderGradientBrush" StartPoint="0,0" EndPoint="0,1">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Offset="0" Color="#0D000000" />
+                            <GradientStop Offset="0,4167" Color="#07373737" />
+                            <GradientStop Offset="0,4948" Color="#07373737" />
+                            <GradientStop Offset="1" Color="#0D000000" />
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="SearchGylphThemedForegroundBrush" Color="#FFFFFFFF" Opacity="0,786" />
+                    <SolidColorBrush x:Key="SearchGylphForegroundBrush" Color="#FFFFFFFF" Opacity="0,786" />
+                    <SolidColorBrush x:Key="SearchContactsEllipseBorderBrush" Color="#FF000000" Opacity="0,0578" />
+                    <SolidColorBrush x:Key="SearchContactsEllipseBackgroundBrush" Color="#FFEEEEEE" />
+                    <SolidColorBrush x:Key="RemoveButtonPointerOverBrush" Color="#FFFFFFFF" Opacity="0,0605" />
+                    <SolidColorBrush x:Key="RectangleLineSeparatorColor" Color="#FFFFFFFF" Opacity="0,0837" />
+                    <SolidColorBrush x:Key="QRCodeForeGroundColor" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="QRCodeBackGroundColor" Color="#FF2C2C2C" />
+                    <Style x:Key="PromotionalAppTextBoxStyle" TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="12" />
+                        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Setter Property="FontWeight" Value="Normal" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                    <Style x:Key="PromotionalAppIconStyle" TargetType="FontIcon">
+                        <Setter Property="Foreground" Value="#C5FFFFFF" />
+                        <Setter Property="FontSize" Value="9" />
+                        <Setter Property="FontWeight" Value="Normal" />
+                        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                        <Setter Property="Margin" Value="4,0,0,0" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="MirroredWhenRightToLeft" Value="True" />
+                    </Style>
+                    <SolidColorBrush x:Key="PreviewTitleForegroundBrush" Color="#FFFFFFFF" />
+                    <Color x:Key="PreviewThumbnailShimmer" Value="#FFFDD035" />
+                    <SolidColorBrush x:Key="PreviewSizeForegroundBrush" Color="#FFFFFFFF" />
+                    <LinearGradientBrush x:Key="PreviewLoaderGradientBrush" StartPoint="0,0" EndPoint="0,1">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Offset="0" Color="#0D000000" />
+                            <GradientStop Offset="0,4167" Color="#07373737" />
+                            <GradientStop Offset="0,4948" Color="#07373737" />
+                            <GradientStop Offset="1" Color="#0D000000" />
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="PreviewErrorForegroundBrush" Color="#FFFF99A4" />
+                    <SolidColorBrush x:Key="PreviewComponentBorderBrush" Color="#FFFFFFFF" Opacity="0,1" />
+                    <SolidColorBrush x:Key="PreviewComponentBackgroundBrush" Color="#FFFFFFFF" Opacity="0,0512" />
+                    <SolidColorBrush x:Key="PhotoEditActionBackgroundBrush" Color="#FFFFFFFF" Opacity="0" />
+                    <SolidColorBrush x:Key="PersonBadgeBorderBrush" Color="#FF000000" Opacity="0,14" />
+                    <SolidColorBrush x:Key="PersonBadgeBackgroundBrush" Color="#FF454545" />
+                    <SolidColorBrush x:Key="MultiActionBorderBrush" Color="#FFD3D3D3" />
+                    <Color x:Key="LayerOnAcrylicFillColorDefault" Value="#09FFFFFF" />
+                    <SolidColorBrush x:Key="LayerOnAcrylicFillColorDefaultBrush" Color="{StaticResource LayerOnAcrylicFillColorDefault}" />
+                    <SolidColorBrush x:Key="InlineComposeLabelsBrush" Color="#FFFFFFFF" Opacity="0,786" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPressedBorderBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPointerOverBorderBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPointerOverBackgroundBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="HyperlinkRestBackgroundBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="HyperlinkPressedForegroundBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
+                    <SolidColorBrush x:Key="HyperlinkPointerOverForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="HyperlinkPointerOverBorderBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="HyperlinkAccentPressedForegroundBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentPointerOverForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentForegroundBrush" Color="{ThemeResource SystemAccentColorLight3}" />
+                    <SolidColorBrush x:Key="ForegroundTransparentButtonTextBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="FontIconForegroundBrush" Color="#FF1C1C1C" />
+                    <SolidColorBrush x:Key="EmptySectionForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="Custom3PMessageBackGround" Color="#FFFFFFFF" Opacity="0,5" />
+                    <SolidColorBrush x:Key="CopyToClipboardItemBackPlateBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ControlStrokePointerOverBrush" Color="#FFFFFFFF" Opacity="0,093" />
+                    <SolidColorBrush x:Key="ControlStrokeDefaultBrush" Color="#FFFFFFFF" Opacity="0,0698" />
+                    <SolidColorBrush x:Key="ControlOnImageFillColorTertiaryBrush" Color="#FF131313" />
+                    <SolidColorBrush x:Key="ControlOnImageFillColorSecondaryBrush" Color="#FF1A1A1A" />
+                    <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#0BFFFFFF" />
+                    <SolidColorBrush x:Key="CompressActionButtonForeground" Color="{ThemeResource SystemAccentColorLight2}" />
+                    <SolidColorBrush x:Key="BackgroundTransparentHighlightBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="AttachmentPreviewOuterLayerFillColorBrush" Color="#FF131313" />
+                    <SolidColorBrush x:Key="AttachmentPreviewMiddleLayerFillColorBrush" Color="#FF2E2E2E" />
+                    <SolidColorBrush x:Key="AttachmentPreviewInnerLayerFillColorBrush" Color="#FF454545" />
+                    <SolidColorBrush x:Key="AttachmentPreviewBorderBrush" Color="#FFFFFFFF" Opacity="0,3" />
+                    <AcrylicBrush x:Key="AcrylicInAppFillColorBaseBrush" TintColor="#FF202020" TintOpacity="0,5" FallbackColor="#FF1C1C1C" BackgroundSource="Backdrop" />
+                    <Style x:Key="AccessibleAccentColorTextblockStyle" BasedOn="{StaticResource ShareItemTextBlockStyle1Line}" TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{ThemeResource HyperlinkAccentForegroundBrush}" />
+                    </Style>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="TextFillColorTertiaryNoOpacityBrush" Color="#FF8C8C8C" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryCustomizedBrush" Color="#90000000" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#72000000" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrushV2" Color="#FF6F6F6F" />
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#9E000000" />
+                    <SolidColorBrush x:Key="StatusIconAccentForegroundBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+                    <Color x:Key="ShellSubtleItemFillColorTertiary" Value="#80FFFFFF" />
+                    <SolidColorBrush x:Key="ShellSubtleItemFillColorTertiaryBrush" Color="{StaticResource ShellSubtleItemFillColorTertiary}" />
+                    <Color x:Key="ShellSubtleItemFillColorSecondary" Value="#B3FFFFFF" />
+                    <SolidColorBrush x:Key="ShellSubtleItemFillColorSecondaryBrush" Color="{StaticResource ShellSubtleItemFillColorSecondary}" />
+                    <SolidColorBrush x:Key="ShareTargetsBackgroundBrush" Color="#FFFFFFFF" Opacity="0,25" />
+                    <SolidColorBrush x:Key="ShareTargetDisabledOverlayBrush" Color="#FFF3F3F3" Opacity="0,5" />
+                    <SolidColorBrush x:Key="ShareItemSelectedPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="ShareItemSelectedPointerOverBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="ShareItemPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="ShareItemPointerOverForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="ShareItemPointerOverBackgroundBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="ShareItemForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="ShareItemBackgroundBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="ShareFailedErrorForegroundBrush" Color="#FFC42B1C" />
+                    <SolidColorBrush x:Key="SettingsLinkRestForegroundBrush" Color="#FF000000" Opacity="0,8956" />
+                    <SolidColorBrush x:Key="SettingsLinkPointerOverForegroundBrush" Color="#FF000000" Opacity="0,6063" />
+                    <Style x:Key="SearchResultsSecondaryTextBlockStyle" BasedOn="{StaticResource SearchResultsSecondaryTextBlockBaseStyle}" TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Style>
+                    <LinearGradientBrush x:Key="SearchLoaderGradientBrush" StartPoint="0,0" EndPoint="0,1">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Offset="0" Color="#0D000000" />
+                            <GradientStop Offset="0,4167" Color="#07373737" />
+                            <GradientStop Offset="0,4948" Color="#07373737" />
+                            <GradientStop Offset="1" Color="#0D000000" />
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="SearchGylphThemedForegroundBrush" Color="#FF000000" Opacity="0,6333" />
+                    <SolidColorBrush x:Key="SearchGylphForegroundBrush" Color="#FF000000" Opacity="0,6333" />
+                    <SolidColorBrush x:Key="SearchContactsEllipseBorderBrush" Color="#FF000000" Opacity="0,0578" />
+                    <SolidColorBrush x:Key="SearchContactsEllipseBackgroundBrush" Color="#FFEEEEEE" />
+                    <SolidColorBrush x:Key="RemoveButtonPointerOverBrush" Color="#FF000000" Opacity="0,0373" />
+                    <SolidColorBrush x:Key="RectangleLineSeparatorColor" Color="#FF000000" Opacity="0,0803" />
+                    <SolidColorBrush x:Key="QRCodeForeGroundColor" Color="#FF000000" />
+                    <SolidColorBrush x:Key="QRCodeBackGroundColor" Color="#FFFFFFFF" />
+                    <Style x:Key="PromotionalAppTextBoxStyle" TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="12" />
+                        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Setter Property="FontWeight" Value="Normal" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                    <Style x:Key="PromotionalAppIconStyle" TargetType="FontIcon">
+                        <Setter Property="Foreground" Value="#FF323130" />
+                        <Setter Property="FontSize" Value="9" />
+                        <Setter Property="FontWeight" Value="Normal" />
+                        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                        <Setter Property="Margin" Value="4,0,0,0" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="MirroredWhenRightToLeft" Value="True" />
+                    </Style>
+                    <SolidColorBrush x:Key="PreviewTitleForegroundBrush" Color="#FF323130" />
+                    <Color x:Key="PreviewThumbnailShimmer" Value="#FFFDD035" />
+                    <SolidColorBrush x:Key="PreviewSizeForegroundBrush" Color="#FF000000" Opacity="0,6063" />
+                    <LinearGradientBrush x:Key="PreviewLoaderGradientBrush" StartPoint="0,0" EndPoint="0,1">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Offset="0" Color="#0D000000" />
+                            <GradientStop Offset="0,4167" Color="#07373737" />
+                            <GradientStop Offset="0,4948" Color="#07373737" />
+                            <GradientStop Offset="1" Color="#0D000000" />
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="PreviewErrorForegroundBrush" Color="#FFC42B1C" />
+                    <SolidColorBrush x:Key="PreviewComponentBorderBrush" Color="#FF000000" Opacity="0,06" />
+                    <SolidColorBrush x:Key="PreviewComponentBackgroundBrush" Color="#FFFFFFFF" Opacity="0,25" />
+                    <SolidColorBrush x:Key="PhotoEditActionBackgroundBrush" Color="#FFFFFFFF" Opacity="0" />
+                    <SolidColorBrush x:Key="PersonBadgeBorderBrush" Color="#FF000000" Opacity="0,0578" />
+                    <SolidColorBrush x:Key="PersonBadgeBackgroundBrush" Color="#FFEEEEEE" />
+                    <SolidColorBrush x:Key="MultiActionBorderBrush" Color="#FFD3D3D3" />
+                    <Color x:Key="LayerOnAcrylicFillColorDefault" Value="#40FFFFFF" />
+                    <SolidColorBrush x:Key="LayerOnAcrylicFillColorDefaultBrush" Color="{StaticResource LayerOnAcrylicFillColorDefault}" />
+                    <SolidColorBrush x:Key="InlineComposeLabelsBrush" Color="#FF000000" Opacity="0,6063" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPressedBorderBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPointerOverBorderBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPointerOverBackgroundBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="HyperlinkRestBackgroundBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="HyperlinkPressedForegroundBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
+                    <SolidColorBrush x:Key="HyperlinkPointerOverForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="HyperlinkPointerOverBorderBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="HyperlinkAccentPressedForegroundBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentPointerOverForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentForegroundBrush" Color="{ThemeResource SystemAccentColorDark2}" />
+                    <SolidColorBrush x:Key="ForegroundTransparentButtonTextBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="FontIconForegroundBrush" Color="#FFEEEEEE" />
+                    <SolidColorBrush x:Key="EmptySectionForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="Custom3PMessageBackGround" Color="#FF010101" Opacity="0,5" />
+                    <SolidColorBrush x:Key="CopyToClipboardItemBackPlateBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ControlStrokePointerOverBrush" Color="#FF000000" Opacity="0,1622" />
+                    <SolidColorBrush x:Key="ControlStrokeDefaultBrush" Color="#FF000000" Opacity="0,0578" />
+                    <SolidColorBrush x:Key="ControlOnImageFillColorTertiaryBrush" Color="#FFEBEBEB" />
+                    <SolidColorBrush x:Key="ControlOnImageFillColorSecondaryBrush" Color="#FFF3F3F3" />
+                    <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#4DF9F9F9" />
+                    <SolidColorBrush x:Key="CompressActionButtonForeground" Color="{ThemeResource SystemAccentColorDark1}" />
+                    <SolidColorBrush x:Key="BackgroundTransparentHighlightBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="AttachmentPreviewOuterLayerFillColorBrush" Color="#FFC3C6C9" />
+                    <SolidColorBrush x:Key="AttachmentPreviewMiddleLayerFillColorBrush" Color="#FFD9DCDD" />
+                    <SolidColorBrush x:Key="AttachmentPreviewInnerLayerFillColorBrush" Color="#FFF6F7F9" />
+                    <SolidColorBrush x:Key="AttachmentPreviewBorderBrush" Color="#FFCACCCF" />
+                    <AcrylicBrush x:Key="AcrylicInAppFillColorBaseBrush" TintColor="#FFF3F3F3" TintOpacity="0" FallbackColor="#FFEEEEEE" BackgroundSource="Backdrop" />
+                    <Style x:Key="AccessibleAccentColorTextblockStyle" BasedOn="{StaticResource ShareItemTextBlockStyle1Line}" TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{ThemeResource HyperlinkAccentForegroundBrush}" />
+                    </Style>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="TextFillColorTertiaryNoOpacityBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryCustomizedBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrushV2" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="StatusIconAccentForegroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ShellSubtleItemFillColorTertiaryBrush" Color="{StaticResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ShellSubtleItemFillColorSecondaryBrush" Color="{StaticResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="ShareTargetsBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ShareTargetDisabledOverlayBrush" Color="{ThemeResource SystemColorWindowColor}" Opacity="0,5" />
+                    <SolidColorBrush x:Key="ShareItemSelectedPressedBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ShareItemSelectedPointerOverBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ShareItemPressedBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ShareItemPointerOverForegroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ShareItemPointerOverBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ShareItemForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="ShareItemBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ShareFailedErrorForegroundBrush" Color="{StaticResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="SettingsLinkRestForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="SettingsLinkPointerOverForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <Style x:Key="SearchResultsSecondaryTextBlockStyle" BasedOn="{StaticResource SearchResultsSecondaryTextBlockBaseStyle}" TargetType="TextBlock" />
+                    <LinearGradientBrush x:Key="SearchLoaderGradientBrush" StartPoint="0,0" EndPoint="0,1" Opacity="0,3">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Offset="0" Color="{ThemeResource SystemColorHighlightColor}" />
+                            <GradientStop Offset="0,4167" Color="{ThemeResource SystemColorHighlightColor}" />
+                            <GradientStop Offset="0,4948" Color="{ThemeResource SystemColorHighlightColor}" />
+                            <GradientStop Offset="1" Color="{ThemeResource SystemColorHighlightColor}" />
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="SearchGylphThemedForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" Opacity="0,786" />
+                    <SolidColorBrush x:Key="SearchGylphForegroundBrush" Color="#FFFFFFFF" Opacity="0,786" />
+                    <SolidColorBrush x:Key="SearchContactsEllipseBorderBrush" Color="#FF000000" Opacity="0,0578" />
+                    <SolidColorBrush x:Key="SearchContactsEllipseBackgroundBrush" Color="#FFEEEEEE" />
+                    <SolidColorBrush x:Key="RemoveButtonPointerOverBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="RectangleLineSeparatorColor" Color="{StaticResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="QRCodeForeGroundColor" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="QRCodeBackGroundColor" Color="{ThemeResource SystemColorWindowColor}" />
+                    <Style x:Key="PromotionalAppTextBoxStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="12" />
+                        <Setter Property="FontWeight" Value="Normal" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                    <Style x:Key="PromotionalAppIconStyle" TargetType="FontIcon">
+                        <Setter Property="FontSize" Value="9" />
+                        <Setter Property="FontWeight" Value="Normal" />
+                        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                        <Setter Property="Margin" Value="4,0,0,0" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="MirroredWhenRightToLeft" Value="True" />
+                    </Style>
+                    <SolidColorBrush x:Key="PreviewTitleForegroundBrush" Color="{StaticResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="PreviewSizeForegroundBrush" Color="{StaticResource SystemColorWindowTextColor}" />
+                    <LinearGradientBrush x:Key="PreviewLoaderGradientBrush" StartPoint="0,0" EndPoint="0,1">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Offset="0" Color="{ThemeResource SystemColorWindowColor}" />
+                            <GradientStop Offset="0,4167" Color="{ThemeResource SystemColorWindowColor}" />
+                            <GradientStop Offset="0,4948" Color="{ThemeResource SystemColorWindowColor}" />
+                            <GradientStop Offset="1" Color="{ThemeResource SystemColorWindowColor}" />
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="PreviewErrorForegroundBrush" Color="{StaticResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="PreviewComponentBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="PreviewComponentBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PhotoEditActionBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PersonBadgeBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="PersonBadgeBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MultiActionBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="LayerOnAcrylicFillColorDefaultBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="InstallPlaceholderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="InlineComposeLabelsBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPressedBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPressedBackgroundBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPointerOverBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="InfoPanelButtonPointerOverBackgroundBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="HyperlinkRestBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HyperlinkPressedForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="HyperlinkPointerOverForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="HyperlinkPointerOverBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentPressedForegroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentPointerOverForegroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="ForegroundTransparentButtonTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="FontIconForegroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="EmptySectionForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="Custom3PMessageBackGround" Color="{ThemeResource SystemColorWindowColor}" Opacity="0,5" />
+                    <SolidColorBrush x:Key="CopyToClipboardItemBackPlateBrush" Color="{ThemeResource SystemChromeBlackHighColor}" />
+                    <SolidColorBrush x:Key="ControlStrokePointerOverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ControlStrokeDefaultBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="ControlOnImageFillColorTertiaryBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="ControlOnImageFillColorSecondaryBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="CompressActionButtonForeground" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="BackgroundTransparentHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="AttachmentPreviewOuterLayerFillColorBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="AttachmentPreviewMiddleLayerFillColorBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="AttachmentPreviewInnerLayerFillColorBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="AttachmentPreviewBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="AcrylicInAppFillColorBaseBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <Style x:Key="AccessibleAccentColorTextblockStyle" BasedOn="{StaticResource ShareItemTextBlockStyle1Line}" TargetType="TextBlock" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Double x:Key="WebviewPanelHeight" Value="148" />
+            <Double x:Key="WebviewComponentHeight" Value="132" />
+            <Style x:Key="VerticalLineSeparatorStyle" TargetType="Rectangle">
+                <Setter Property="Height" Value="16" />
+                <Setter Property="Width" Value="1" />
+                <Setter Property="Fill" Value="{ThemeResource RectangleLineSeparatorColor}" />
+                <Setter Property="Margin" Value="12,0,12,8" />
+            </Style>
+            <LanguageFontType x:Key="UIText" Value="UIText" />
+            <LanguageFontType x:Key="UINotificationHeading" Value="UINotificationHeading" />
+            <Double x:Key="TurnOnNearbyShareButtonWidth" Value="120" />
+            <Style x:Key="TurnOnNearbyShareButtonStyle" BasedOn="{StaticResource AccentButtonStyle}" TargetType="Button">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MinWidth" Value="{StaticResource TurnOnNearbyShareButtonWidth}" />
+                <Setter Property="MinHeight" Value="{StaticResource ShareInfoPanelButtonHeight}" />
+                <Setter Property="MaxHeight" Value="{StaticResource ShareInfoPanelButtonMaxHeight}" />
+            </Style>
+            <Style x:Key="TurnOnNearbyShareButtonStyleCPS" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MinWidth" Value="{StaticResource TurnOnNearbyShareButtonSV2Width}" />
+                <Setter Property="MinHeight" Value="{StaticResource ShareInfoPanelButtonHeight}" />
+                <Setter Property="MaxHeight" Value="{StaticResource ShareInfoPanelButtonMaxHeight}" />
+            </Style>
+            <Double x:Key="TurnOnNearbyShareButtonSV2Width" Value="76" />
+            <Style x:Key="TransparentButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualMargin" Value="-3" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid Background="{TemplateBinding Background}">
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="ContentPresenter"
+                                            Content="{TemplateBinding Content}"
+                                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                            Margin="{TemplateBinding Padding}"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Double x:Key="SubjectBoxLabelWidth" Value="49" />
+            <Style x:Key="SubjectBoxLabelStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="MinWidth" Value="{StaticResource SubjectBoxLabelWidth}" />
+                <Setter Property="MaxWidth" Value="{StaticResource SubjectBoxLabelWidth}" />
+                <Setter Property="Margin" Value="23,18,0,0" />
+                <Setter Property="Foreground" Value="{StaticResource InlineComposeLabelsBrush}" />
+            </Style>
+            <Style x:Key="SubjectBoxLabelStylePersistent" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="MinWidth" Value="{StaticResource SubjectBoxLabelWidth}" />
+                <Setter Property="MaxWidth" Value="{StaticResource SubjectBoxLabelWidth}" />
+                <Setter Property="Margin" Value="23,18,0,0" />
+                <Setter Property="Foreground" Value="{ThemeResource InlineComposeLabelsBrush}" />
+            </Style>
+            <Style x:Key="StoreShareItemTextBlockStyleLineSecond" BasedOn="{StaticResource StoreShareItemTextBlockStyleBase}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="StoreShareItemTextBlockStyleLineFirst" BasedOn="{StaticResource StoreShareItemTextBlockStyleBase}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+            <Style x:Key="StoreShareItemTextBlockStyleBase" BasedOn="{StaticResource ShareUIRawTextBaseStyle}" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontType" Value="{StaticResource UIText}" />
+                <Setter Property="MaxLines" Value="1" />
+            </Style>
+            <Style x:Key="StatusTextBlockStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="2" />
+                <Setter Property="Margin" Value="64,0" />
+                <Setter Property="Height" Value="не число" />
+            </Style>
+            <Style x:Key="StatusTextBlockStyleNI" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="Margin" Value="64,0" />
+                <Setter Property="Height" Value="не число" />
+            </Style>
+            <Style x:Key="SingleAttachmentBorderStyle" TargetType="Border">
+                <Setter Property="BorderThickness" Value="0,5" />
+                <Setter Property="CornerRadius" Value="2" />
+                <Setter Property="Width" Value="44" />
+                <Setter Property="Height" Value="44" />
+            </Style>
+            <Style x:Key="SingleActionButtonStyle" TargetType="Button">
+                <Setter Property="Padding" Value="12,5,0,5" />
+                <Setter Property="Margin" Value="50,0,10,0" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="CornerRadius" Value="4" />
+            </Style>
+            <Style x:Key="ShowDeviceNameTextStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="LineHeight" Value="16" />
+            </Style>
+            <Style x:Key="ShimmerSeparatorBorderStyle" TargetType="Border">
+                <Setter Property="BorderBrush" Value="#00FFFFFF" />
+                <Setter Property="BorderThickness" Value="0,25" />
+                <Setter Property="CornerRadius" Value="2" />
+            </Style>
+            <Style x:Key="ShareUXStatusIconStyle" TargetType="FontIcon">
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXIconFontFamily}" />
+                <Setter Property="FontSize" Value="45" />
+                <Setter Property="Foreground" Value="{StaticResource TextFillColorTertiaryNoOpacityBrush}" />
+            </Style>
+            <Style x:Key="ShareUXStatusIconStyleNI" TargetType="FontIcon">
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXIconFontFamily}" />
+                <Setter Property="FontSize" Value="56" />
+                <Setter Property="Foreground" Value="{StaticResource TextFillColorTertiaryNoOpacityBrush}" />
+            </Style>
+            <FontFamily x:Key="ShareUXIconFontFamily" Value="Segoe Fluent Icons" />
+            <FontFamily x:Key="ShareUXFontFamily" Value="Segoe UI" />
+            <Style x:Key="ShareUIRawTextBaseStyle" TargetType="TextBlock">
+                <Setter Property="AccessibilityView" Value="Raw" />
+                <Setter Property="TextTrimming" Value="Clip" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="ShareUICaptionTextStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontType" Value="{StaticResource UIText}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextTrimming" Value="Clip" />
+                <Setter Property="TextWrapping" Value="WrapWholeWords" />
+                <Setter Property="MaxLines" Value="2" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+            </Style>
+            <DataTemplate x:Key="ShareToPeopleSuggestionItemTemplateSV">
+                <DataTemplate.Template>
+                    <Grid Style="{StaticResource ShareItemRootGridStyleSV}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <PersonPicture Width="48" Height="48" HorizontalAlignment="Center">
+                                <PersonPicture.Contact>
+                                    <Binding Path="NativeContact" />
+                                </PersonPicture.Contact>
+                            </PersonPicture>
+                            <TwoLinesTextBlock x:Name="LabelText" Row="1">
+                                <TwoLinesTextBlock.Text>
+                                    <Binding Path="DisplayName" />
+                                </TwoLinesTextBlock.Text>
+                            </TwoLinesTextBlock>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <Style x:Key="ShareToDeviceInfoPanelTextStyle" BasedOn="{StaticResource ShareInfoPanelTextStyleSV2}" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrushV2}" />
+            </Style>
+            <Style x:Key="ShareToAppsSwitcher_SearchBox_Style" TargetType="TextBox">
+                <Setter Property="Width" Value="480" />
+                <Setter Property="Padding" Value="43,4,0,0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="WrapWholeWords" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Foreground" Value="{StaticResource TextFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="ShareToAppsSwitcher_NoAppFoundText_Style" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="LineHeight" Value="20" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="1" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+            <Style x:Key="ShareToAppsSwitcher_NoAppFoundSuggestionText_Style" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="LineHeight" Value="20" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="1" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="Foreground" Value="{StaticResource TextFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="ShareToAppsSwitcherResultTextStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="1" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
+            <Double x:Key="ShareToAppsSwitcherL2PreviewComponentWidth" Value="480" />
+            <Style x:Key="ShareTargetsPanelStyle" TargetType="StackPanel">
+                <Setter Property="Margin" Value="0,10,0,0" />
+            </Style>
+            <Style x:Key="ShareTargetsPanelStyleSV" TargetType="StackPanel">
+                <Setter Property="Margin" Value="0" />
+            </Style>
+            <Style x:Key="ShareTargetsPanelStyleCloudFileShare" TargetType="StackPanel">
+                <Setter Property="Background" Value="{StaticResource ShareTargetsBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource PreviewComponentBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
+            <Style x:Key="ShareTargetOverlayStyle" TargetType="Grid">
+                <Setter Property="Background" Value="{ThemeResource ShareTargetDisabledOverlayBrush}" />
+                <Setter Property="Margin" Value="12,0,12,12" />
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
+            <Double x:Key="ShareTargetItemHeightSV" Value="84" />
+            <String x:Key="ShareTapToTurnOnDeviceDiscovery" Value="" />
+            <Double x:Key="ShareSuggestionsItemHeightSV" Value="98" />
+            <Style x:Key="ShareSuggestedContactRootGridStyleSV" TargetType="Grid">
+                <Setter Property="Width" Value="{StaticResource ShareSuggestedContactItemWidthSV}" />
+                <Setter Property="Padding" Value="2,10,2,4" />
+            </Style>
+            <Double x:Key="ShareSuggestedContactItemWidthSV" Value="96" />
+            <Double x:Key="SharePickerWidthSV" Value="402" />
+            <Double x:Key="SharePickerWidthPCToPhone" Value="430" />
+            <Double x:Key="SharePickerWidthPCToPhoneNegative" Value="-430" />
+            <Double x:Key="SharePickerRefactoredWidth" Value="528" />
+            <Double x:Key="SharePickerRefactoredWidthNegative" Value="-528" />
+            <Double x:Key="SharePickerOneDriveDialogHeight" Value="674" />
+            <Double x:Key="SharePickerMinHeight" Value="592" />
+            <Double x:Key="SharePickerMinHeightUXRedesign" Value="705" />
+            <Double x:Key="SharePickerMinHeightPCToPhone" Value="563" />
+            <Double x:Key="SharePickerMaxHeight" Value="629" />
+            <Double x:Key="SharePickerMaxHeightUXRedesign" Value="705" />
+            <Double x:Key="SharePickerMaxHeightSV" Value="678" />
+            <Double x:Key="SharePickerMaxHeightPCToPhone" Value="563" />
+            <Double x:Key="SharePickerMaxHeightForCloudShare" Value="704" />
+            <Double x:Key="SharePickerHeightUXRedesign" Value="705" />
+            <Double x:Key="SharePickerFlyoutMinWidth" Value="531" />
+            <Double x:Key="SharePickerFlyoutHighContrastMinWidth" Value="532" />
+            <Double x:Key="SharePickerDefaultMarginPerControl" Value="20" />
+            <Double x:Key="SharePeopleItemHeightSV" Value="120" />
+            <Style x:Key="ShareListViewItemStyle" TargetType="ListViewItem">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Margin" Value="14,2" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Height" Value="не число" />
+                <Setter Property="MinHeight" Value="55" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListViewItem">
+                            <ControlTemplate.Template>
+                                <ListViewItemPresenter
+                                    Background="{ThemeResource ShareItemBackgroundBrush}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    Foreground="{ThemeResource ShareItemForegroundBrush}"
+                                    PointerOverBackground="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}"
+                                    PointerOverForeground="{ThemeResource ShareItemPointerOverForegroundBrush}"
+                                    PressedBackground="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}"
+                                    SelectedBackground="#00FFFFFF"
+                                    SelectedPointerOverBackground="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}"
+                                    CornerRadius="4" />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ShareL1ButtonStyleRedesigned" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+                <Setter Property="Margin" Value="0,0,12,0" />
+                <Setter Property="Padding" Value="7,2,6,4" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+            </Style>
+            <Double x:Key="ShareItemWidth" Value="80" />
+            <Double x:Key="ShareItemWidthSV" Value="96" />
+            <Style x:Key="ShareItemTextBlockStyleBase" BasedOn="{StaticResource ShareUIRawTextBaseStyle}" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="Margin" Value="0,4,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontType" Value="{StaticResource UIText}" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+            <Style x:Key="ShareItemTextBlockStyleBaseSV" BasedOn="{StaticResource ShareUIRawTextBaseStyle}" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="Margin" Value="0,4,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontType" Value="{StaticResource UIText}" />
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+            <Style x:Key="ShareItemTextBlockStyle2Line" BasedOn="{StaticResource ShareItemTextBlockStyleBase}" TargetType="TextBlock">
+                <Setter Property="MaxLines" Value="2" />
+            </Style>
+            <Style x:Key="ShareItemTextBlockStyle2LineSV" BasedOn="{StaticResource ShareItemTextBlockStyleBaseSV}" TargetType="TextBlock">
+                <Setter Property="MaxLines" Value="2" />
+            </Style>
+            <Style x:Key="ShareItemTextBlockStyle1Line" BasedOn="{StaticResource ShareItemTextBlockStyleBase}" TargetType="TextBlock">
+                <Setter Property="MaxLines" Value="1" />
+            </Style>
+            <Style x:Key="ShareItemTextBlockStyle1LineSV" BasedOn="{StaticResource ShareItemTextBlockStyleBaseSV}" TargetType="TextBlock">
+                <Setter Property="MaxLines" Value="1" />
+            </Style>
+            <Style x:Key="ShareItemRootGridStyle" TargetType="Grid">
+                <Setter Property="Width" Value="{StaticResource ShareItemWidth}" />
+                <Setter Property="Padding" Value="4,12,4,8" />
+            </Style>
+            <Style x:Key="ShareItemRootGridStyleSV" TargetType="Grid">
+                <Setter Property="Width" Value="{StaticResource ShareItemWidthSV}" />
+                <Setter Property="Height" Value="{StaticResource ShareItemHeightSV}" />
+                <Setter Property="Padding" Value="2,18,2,4" />
+            </Style>
+            <Style x:Key="ShareItemRootGridStylePinnedAppsSV" TargetType="Grid">
+                <Setter Property="Width" Value="{StaticResource ShareItemWidthSV}" />
+                <Setter Property="Height" Value="{StaticResource ShareItemHeightSV}" />
+                <Setter Property="Padding" Value="2,0,2,16" />
+            </Style>
+            <Double x:Key="ShareItemPlateWidth" Value="40" />
+            <Double x:Key="ShareItemPlateWidthSV" Value="34" />
+            <Style x:Key="ShareItemPlateStyleSV" TargetType="FrameworkElement">
+                <Setter Property="Width" Value="{StaticResource ShareItemPlateWidthSV}" />
+                <Setter Property="Height" Value="{StaticResource ShareItemPlateHeightSV}" />
+            </Style>
+            <Double x:Key="ShareItemPlateHeight" Value="40" />
+            <Double x:Key="ShareItemPlateHeightSV" Value="34" />
+            <Double x:Key="ShareItemPC_PhoneIconWidthSV" Value="36" />
+            <Style x:Key="ShareItemPC_PhoneIconStyleSV" TargetType="FrameworkElement">
+                <Setter Property="Width" Value="{StaticResource ShareItemPC_PhoneIconWidthSV}" />
+                <Setter Property="Height" Value="{StaticResource ShareItemPC_PhoneIconHeightSV}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Double x:Key="ShareItemPC_PhoneIconHeightSV" Value="36" />
+            <Style x:Key="ShareItemPC_PhoneIconFlavourDStyleSV" TargetType="FrameworkElement">
+                <Setter Property="Width" Value="{StaticResource ShareItemPC_PhoneFlavourDIconWidthSV}" />
+                <Setter Property="Height" Value="{StaticResource ShareItemPC_PhoneFlavourDIconHeightSV}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Double x:Key="ShareItemPC_PhoneFlavourDIconWidthSV" Value="48" />
+            <Double x:Key="ShareItemPC_PhoneFlavourDIconHeightSV" Value="48" />
+            <Double x:Key="ShareItemIconWidth" Value="24" />
+            <Double x:Key="ShareItemIconWidthSV" Value="32" />
+            <Style x:Key="ShareItemIconStyleSV" TargetType="FrameworkElement">
+                <Setter Property="Width" Value="{StaticResource ShareItemIconWidthSV}" />
+                <Setter Property="Height" Value="{StaticResource ShareItemIconHeightSV}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Double x:Key="ShareItemIconHeight" Value="24" />
+            <Double x:Key="ShareItemIconHeightSV" Value="32" />
+            <Double x:Key="ShareItemHeightSV" Value="98" />
+            <Style x:Key="ShareInfoPanelTextStyleSV" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Opacity" Value="0,5783" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="WrapWholeWords" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="MaxLines" Value="2" />
+                <Setter Property="Margin" Value="12,0" />
+                <Setter Property="LineHeight" Value="20" />
+            </Style>
+            <Style x:Key="ShareInfoPanelTextStyleSV3" BasedOn="{StaticResource ShareInfoPanelTextStyleSV}" TargetType="TextBlock">
+                <Setter Property="Opacity" Value="1" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryCustomizedBrush}" />
+            </Style>
+            <Style x:Key="ShareInfoPanelTextStyleSV2" BasedOn="{StaticResource ShareInfoPanelTextStyleSV}" TargetType="TextBlock">
+                <Setter Property="Opacity" Value="1" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+            </Style>
+            <Thickness x:Key="ShareInfoPanelMargin" Value="4,12" />
+            <Style x:Key="ShareInfoPanelHeaderStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="2" />
+                <Setter Property="Margin" Value="0,4,0,0" />
+                <Setter Property="TextAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="ShareInfoPanelHeaderStyleSmaller" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="7" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="2" />
+                <Setter Property="Margin" Value="0,4,0,0" />
+                <Setter Property="TextAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="ShareInfoPanelHeaderStyleSV" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="1" />
+                <Setter Property="Margin" Value="12,0,8,0" />
+                <Setter Property="TextAlignment" Value="Center" />
+            </Style>
+            <Double x:Key="ShareInfoPanelButtonWidth" Value="148" />
+            <Double x:Key="ShareInfoPanelButtonWidthSV" Value="128" />
+            <Style x:Key="ShareInfoPanelButtonTextStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="1" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+            </Style>
+            <Style x:Key="ShareInfoPanelButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderBrush" Value="#00FFFFFF" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="BorderBrush">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource InfoPanelButtonPointerOverBackgroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="BorderBrush">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource InfoPanelButtonPointerOverBorderBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource InfoPanelButtonPressedBackgroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="BorderBrush">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource InfoPanelButtonPressedBorderBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                            <Border.Child>
+                                                <ContentPresenter x:Name="ContentPresenter"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    AccessibilityView="Raw"
+                                                    Content="{TemplateBinding Content}"
+                                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                    ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                            </Border.Child>
+                                        </Border>
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Double x:Key="ShareInfoPanelButtonMaxWidth" Value="160" />
+            <Double x:Key="ShareInfoPanelButtonMaxRefactoredWidth" Value="234" />
+            <Double x:Key="ShareInfoPanelButtonMaxHeight" Value="45" />
+            <Double x:Key="ShareInfoPanelButtonHeight" Value="32" />
+            <Style x:Key="ShareGridViewItemStyleSV" TargetType="GridViewItem">
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridViewItem">
+                            <ControlTemplate.Template>
+                                <ListViewItemPresenter
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Background="{ThemeResource ShareItemBackgroundBrush}"
+                                    ContentMargin="{TemplateBinding Padding}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    Foreground="{ThemeResource ShareItemForegroundBrush}"
+                                    PointerOverBackground="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}"
+                                    PointerOverForeground="{ThemeResource ShareItemPointerOverForegroundBrush}"
+                                    PressedBackground="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}"
+                                    CornerRadius="4" />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <String x:Key="ShareGlyphXboxOneConsole" Value="" />
+            <Style x:Key="ShareGlyphTextBlockStyleSV" BasedOn="{StaticResource ShareUIRawTextBaseStyle}" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}" />
+                <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+                <Setter Property="TextLineBounds" Value="Tight" />
+                <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+                <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+            </Style>
+            <String x:Key="ShareGlyphSurfaceHub" Value="" />
+            <String x:Key="ShareGlyphHoloLens" Value="" />
+            <String x:Key="ShareGlyphDesktop" Value="" />
+            <String x:Key="ShareGlyphChevronDown" Value="" />
+            <String x:Key="ShareGlyphCellPhone" Value="" />
+            <Double x:Key="ShareFooterCancelButtonWidth" Value="234" />
+            <Double x:Key="ShareFooterButtonWidth" Value="172,5" />
+            <Double x:Key="ShareFooterButtonRefactoredWidth" Value="236" />
+            <Double x:Key="ShareFailedControlsWidth" Value="354" />
+            <Style x:Key="ShareErrorTextBlockStyle" BasedOn="{StaticResource ShareItemTextBlockStyleBase}" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+            </Style>
+            <Double x:Key="ShareDeviceItemWidth" Value="96" />
+            <Style x:Key="ShareDeviceItemRootGridStyle" TargetType="Grid">
+                <Setter Property="Width" Value="{StaticResource ShareDeviceItemWidth}" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Height" Value="{StaticResource ShareDeviceItemHeightSV}" />
+            </Style>
+            <Double x:Key="ShareDeviceItemHeight" Value="84" />
+            <Double x:Key="ShareDeviceItemHeightSV" Value="98" />
+            <Double x:Key="ShareComboBoxMinWidth" Value="104" />
+            <Double x:Key="ShareComboBoxMaxWidth" Value="170" />
+            <Style x:Key="SettingsLinkButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource HyperlinkRestBackgroundBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource SettingsLinkRestForegroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource ForegroundTransparentButtonTextBrush}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0,0,12,8" />
+                <Setter Property="MinHeight" Value="16" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SettingsLinkPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BackgroundTransparentHighlightBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SettingsLinkPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <PointerDownThemeAnimation TargetName="RootGrid" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                            <Border.Child>
+                                                <ContentPresenter x:Name="ContentPresenter"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    AccessibilityView="Raw"
+                                                    Content="{TemplateBinding Content}"
+                                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                    ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                            </Border.Child>
+                                        </Border>
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="SendButtonStyle" BasedOn="{StaticResource AccentButtonStyle}" TargetType="Button">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MinWidth" Value="{StaticResource ShareFooterButtonWidth}" />
+                <Setter Property="MinHeight" Value="{StaticResource ShareInfoPanelButtonHeight}" />
+                <Setter Property="MaxHeight" Value="{StaticResource ShareInfoPanelButtonMaxHeight}" />
+            </Style>
+            <Style x:Key="SendButtonStyleRefactored" BasedOn="{StaticResource AccentButtonStyle}" TargetType="Button">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Width" Value="{StaticResource ShareFooterButtonRefactoredWidth}" />
+                <Setter Property="MinHeight" Value="{StaticResource ShareInfoPanelButtonHeight}" />
+                <Setter Property="MaxHeight" Value="{StaticResource ShareInfoPanelButtonMaxHeight}" />
+            </Style>
+            <Style x:Key="SearchTargetResultsHeaderTextBlockStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="MinHeight" Value="29" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="LineHeight" Value="20" />
+                <Setter Property="Foreground" Value="{StaticResource TextFillColorTertiaryBrush}" />
+            </Style>
+            <Style x:Key="SearchResultsTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+            <Style x:Key="SearchResultsSecondaryTextBlockStyle" BasedOn="{StaticResource SearchResultsTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Margin" Value="0,0,29,12" />
+                <Setter Property="MinHeight" Value="16" />
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+            <Style x:Key="SearchResultsSecondaryTextBlockBaseStyle" BasedOn="{StaticResource SearchResultsTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,29,12" />
+                <Setter Property="MinHeight" Value="16" />
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+            <Style x:Key="SearchResultsL1StatusTextStyle" TargetType="TextBlock">
+                <Setter Property="Width" Value="300" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="0,35,12,0" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="SearchResultsL1PersonBadgeEllipseStyle" TargetType="Ellipse">
+                <Setter Property="Width" Value="23" />
+                <Setter Property="Height" Value="23" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Fill" Value="{ThemeResource SearchContactsEllipseBackgroundBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="Stroke" Value="{ThemeResource SearchContactsEllipseBorderBrush}" />
+            </Style>
+            <Style x:Key="SearchResultsL1HeaderTextStyle" TargetType="TextBlock">
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="Margin" Value="0,19,0,10" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+            </Style>
+            <Style x:Key="SearchResultsL1HeaderCustomizedTextStyle" TargetType="TextBlock">
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="Margin" Value="0,19,0,10" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryCustomizedBrush}" />
+            </Style>
+            <Style x:Key="SearchResultsL1AppBadgeStyle" TargetType="Image">
+                <Setter Property="Width" Value="14" />
+                <Setter Property="Height" Value="14" />
+                <Setter Property="Stretch" Value="Uniform" />
+                <Setter Property="Margin" Value="0,0,4,4" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+            </Style>
+            <Style x:Key="SearchRectangleLoaderStyle" TargetType="Rectangle">
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="Height" Value="54" />
+                <Setter Property="Margin" Value="0,5" />
+                <Setter Property="RadiusX" Value="4" />
+                <Setter Property="RadiusY" Value="4" />
+                <Setter Property="Fill" Value="{ThemeResource SearchLoaderGradientBrush}" />
+            </Style>
+            <Style x:Key="SearchPanelL1Style" TargetType="Grid">
+                <Setter Property="Margin" Value="12,0,0,12" />
+            </Style>
+            <Style x:Key="SearchPanelL1StyleSV" TargetType="Grid">
+                <Setter Property="Margin" Value="12,0,0,8" />
+            </Style>
+            <Style x:Key="SearchPageHeaderTextBlockStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="MinHeight" Value="29" />
+                <Setter Property="Margin" Value="24,0,0,0" />
+                <Setter Property="Foreground" Value="{StaticResource InlineComposeLabelsBrush}" />
+            </Style>
+            <Style x:Key="SearchPageHeaderTextBlockStylePersistent" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="MinHeight" Value="29" />
+                <Setter Property="Margin" Value="24,0,0,0" />
+                <Setter Property="Foreground" Value="{ThemeResource InlineComposeLabelsBrush}" />
+            </Style>
+            <Double x:Key="SearchL1ControlsWidth" Value="354" />
+            <Double x:Key="SearchL1ControlsWidthSV" Value="480" />
+            <Style x:Key="SearchGridItemStyle" TargetType="GridViewItem">
+                <Setter Property="FocusVisualMargin" Value="0,0,0,8" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridViewItem">
+                            <ControlTemplate.Template>
+                                <ListViewItemPresenter
+                                    Width="348"
+                                    MinHeight="69"
+                                    CornerRadius="4"
+                                    RevealBorderBrush="{ThemeResource ShareItemBackgroundBrush}"
+                                    RevealBorderThickness="0"
+                                    RevealBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedPointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    PointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    PointerOverForeground="{ThemeResource ShareItemPointerOverForegroundBrush}"
+                                    BackgroundSizing="InnerBorderEdge" />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="SearchGridItemRefactoredStyle" TargetType="GridViewItem">
+                <Setter Property="FocusVisualMargin" Value="0,0,0,8" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridViewItem">
+                            <ControlTemplate.Template>
+                                <ListViewItemPresenter
+                                    Width="472"
+                                    MinHeight="69"
+                                    CornerRadius="4"
+                                    RevealBorderBrush="{ThemeResource ShareItemBackgroundBrush}"
+                                    RevealBorderThickness="0"
+                                    RevealBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedPointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    PointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    PointerOverForeground="{ThemeResource ShareItemPointerOverForegroundBrush}"
+                                    BackgroundSizing="InnerBorderEdge" />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="SearchBoxGridItemStyle" TargetType="GridViewItem">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="5,5,5,-5" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="MinHeight" Value="26" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridViewItem">
+                            <ControlTemplate.Template>
+                                <ListViewItemPresenter
+                                    Width="не число"
+                                    MinWidth="48"
+                                    RevealBorderBrush="{ThemeResource ShareItemBackgroundBrush}"
+                                    RevealBorderThickness="0"
+                                    RevealBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedPointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    PointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    BackgroundSizing="InnerBorderEdge"
+                                    VerticalContentAlignment="Center"
+                                    HorizontalContentAlignment="Stretch" />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="SearchAutoSuggestTextBoxStyle" BasedOn="{StaticResource AutoSuggestBoxTextBoxStyle}" TargetType="TextBox">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="23,18,23,0" />
+                <Setter Property="Padding" Value="6" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="LocalizedControlType" Value="AutoSuggestBox" />
+            </Style>
+            <Style x:Key="SearchAutoSuggestTextBoxStyleL1" BasedOn="{StaticResource AutoSuggestBoxTextBoxStyle}" TargetType="TextBox">
+                <Setter Property="Padding" Value="42,6,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="LocalizedControlType" Value="AutoSuggestBox" />
+            </Style>
+            <Style x:Key="ScanQRCodeHeaderStyleSV" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MaxLines" Value="1" />
+                <Setter Property="TextAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="RemoveContactButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="Padding" Value="2,0,0,0" />
+                <Setter Property="Margin" Value="0,0,1,0" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Height" Value="24" />
+                <Setter Property="CornerRadius" Value="100" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <ContentPresenter x:Name="ContentPresenter"
+                                    AccessibilityView="Raw"
+                                    BackgroundSizing="{TemplateBinding BackgroundSizing}"
+                                    Background="{TemplateBinding Background}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Content="{TemplateBinding Content}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    Padding="{TemplateBinding Padding}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
+                                    <ContentPresenter.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <PointerUpThemeAnimation TargetName="ContentPresenter" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource RemoveButtonPointerOverBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonForegroundPointerOver}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <PointerUpThemeAnimation TargetName="ContentPresenter" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBackgroundPressed}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonForegroundPressed}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <PointerDownThemeAnimation TargetName="ContentPresenter" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBackgroundDisabled}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonForegroundDisabled}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </ContentPresenter.VisualStateGroups>
+                                </ContentPresenter>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="RectangleLineSeparatorStyle" TargetType="Rectangle">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="Height" Value="1" />
+                <Setter Property="Fill" Value="{ThemeResource RectangleLineSeparatorColor}" />
+                <Setter Property="Margin" Value="0,18,0,0" />
+            </Style>
+            <Style x:Key="RectangleLineSeparatorStyleSV" TargetType="Rectangle">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="Height" Value="1" />
+                <Setter Property="Fill" Value="{ThemeResource RectangleLineSeparatorColor}" />
+                <Setter Property="Margin" Value="0,22" />
+            </Style>
+            <ThemeShadow x:Key="RecommendationsIconShadow" />
+            <Style x:Key="PreviewTitleTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="LineHeight" Value="16" />
+                <Setter Property="Foreground" Value="{ThemeResource PreviewTitleForegroundBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
+            <Style x:Key="PreviewThumbnailButtonStyle" TargetType="Button">
+                <Setter Property="Margin" Value="4,25" />
+                <Setter Property="Height" Value="44" />
+                <Setter Property="Width" Value="44" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="CornerRadius" Value="2" />
+                <Setter Property="Background" Value="{ThemeResource AttachmentPreviewBorderBrush}" />
+                <Setter Property="BorderBrush" Value="#00FFFFFF" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style x:Key="PreviewSizeTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="LineHeight" Value="16" />
+                <Setter Property="Foreground" Value="{ThemeResource PreviewSizeForegroundBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
+            <Style x:Key="PreviewLoaderStyle" TargetType="Grid">
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeDefaultBrush}" />
+                <Setter Property="Background" Value="{ThemeResource PreviewLoaderGradientBrush}" />
+            </Style>
+            <Style x:Key="PreviewComponentSharingModeMenu" BasedOn="{StaticResource DefaultComboBoxStyle}" TargetType="ComboBox">
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="Width" Value="не число" />
+                <Setter Property="MinWidth" Value="{StaticResource ShareInfoPanelButtonWidth}" />
+                <Setter Property="MaxWidth" Value="{StaticResource ShareInfoPanelButtonWidth}" />
+                <Setter Property="MinHeight" Value="{StaticResource ShareInfoPanelButtonHeight}" />
+                <Setter Property="MaxHeight" Value="{StaticResource ShareInfoPanelButtonMaxHeight}" />
+                <Setter Property="Padding" Value="11,4,0,6" />
+                <Setter Property="Margin" Value="0,0,12,0" />
+            </Style>
+            <Style x:Key="PinButtonHoverBackgroundStyle" TargetType="Button">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource RemoveButtonPointerOverBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource RemoveButtonPointerOverBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Focused">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource RemoveButtonPointerOverBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="OverflowButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="36" />
+                <Setter Property="Width" Value="36" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="BorderBrush" Value="{ThemeResource ShareItemBackgroundBrush}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF" CornerRadius="3">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="ContentPresenter"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Content="{TemplateBinding Content}"
+                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                            Foreground="{TemplateBinding Foreground}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="MultipleAttachmentsBorderStyle" TargetType="Border">
+                <Setter Property="BorderThickness" Value="0,5" />
+                <Setter Property="CornerRadius" Value="2" />
+                <Setter Property="Width" Value="38" />
+                <Setter Property="Height" Value="38" />
+            </Style>
+            <Style x:Key="MultiCustomActionBorderStyle" TargetType="Rectangle">
+                <Setter Property="Margin" Value="0,-10,-18,-10" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Width" Value="1" />
+                <Setter Property="Fill" Value="{ThemeResource MultiActionBorderBrush}" />
+            </Style>
+            <Style x:Key="MultiActionButtonStyle" TargetType="SplitButton">
+                <Setter Property="Margin" Value="20,0,10,0" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="CornerRadius" Value="4" />
+            </Style>
+            <Style x:Key="LinkButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource HyperlinkRestBackgroundBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource HyperlinkAccentForegroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource ForegroundTransparentButtonTextBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="8,5,8,7" />
+                <Setter Property="Margin" Value="4,0,0,0" />
+                <Setter Property="Height" Value="44" />
+                <Setter Property="FocusVisualMargin" Value="2" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperlinkPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BackgroundTransparentHighlightBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="BorderBrush">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperlinkPointerOverBorderBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperlinkPressedForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <PointerDownThemeAnimation TargetName="RootGrid" />
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BackgroundTransparentHighlightBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="BorderBrush">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperlinkPointerOverBorderBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                            <Border.Child>
+                                                <ContentPresenter x:Name="ContentPresenter"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    AccessibilityView="Raw"
+                                                    Content="{TemplateBinding Content}"
+                                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                    ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                            </Border.Child>
+                                        </Border>
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="LabelTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Width" Value="50" />
+                <Setter Property="Margin" Value="23,18,0,0" />
+                <Setter Property="Foreground" Value="{StaticResource InlineComposeLabelsBrush}" />
+            </Style>
+            <Style x:Key="L1SearchListItemStyle" TargetType="ListViewItem">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListViewItem">
+                            <ControlTemplate.Template>
+                                <ListViewItemPresenter
+                                    CornerRadius="4"
+                                    Height="64"
+                                    Margin="0"
+                                    RevealBorderBrush="{ThemeResource ShareItemBackgroundBrush}"
+                                    RevealBorderThickness="0"
+                                    RevealBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    SelectedPointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    PointerOverBackground="{ThemeResource ShareItemBackgroundBrush}"
+                                    PointerOverForeground="{ThemeResource ShareItemPointerOverForegroundBrush}"
+                                    BackgroundSizing="InnerBorderEdge" />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <InvertBooleanToVisibilityConverter x:Key="InvertBooleanToVisibilityConverter" />
+            <InvertAndVisibilityConverter x:Key="InvertAndVisibilityConverter" />
+            <Double x:Key="InlineComposeTextBoxWidth" Value="289" />
+            <Style x:Key="InlineComposeTextBoxStyle" BasedOn="{StaticResource DefaultTextBoxStyle}" TargetType="TextBox">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Width" Value="{StaticResource InlineComposeTextBoxWidth}" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="12,16,23,0" />
+            </Style>
+            <Style x:Key="InlineComposeTextBoxStyleRefactored" BasedOn="{StaticResource DefaultTextBoxStyle}" TargetType="TextBox">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="MinWidth" Value="419" />
+                <Setter Property="MaxWidth" Value="{StaticResource InlineComposeControlsRefactoredWidth}" />
+                <Setter Property="MinHeight" Value="36" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="10,16,23,0" />
+            </Style>
+            <Double x:Key="InlineComposeTextBoxRefactoredWidth" Value="415" />
+            <Double x:Key="InlineComposeSubjectBoxWidth" Value="417" />
+            <Double x:Key="InlineComposeSearchContactsRefactoredWidth" Value="505" />
+            <Style x:Key="InlineComposeMessageBoxStyle" BasedOn="{StaticResource DefaultRichEditBoxStyle}" TargetType="RichEditBox">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Width" Value="{StaticResource InlineComposeControlsWidth}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="23,16,23,24" />
+            </Style>
+            <Style x:Key="InlineComposeMessageBoxStyleRefactored" BasedOn="{StaticResource DefaultRichEditBoxStyle}" TargetType="RichEditBox">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Width" Value="{StaticResource InlineComposeControlsRefactoredWidth}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="23,16,23,24" />
+            </Style>
+            <Style x:Key="InlineComposeLineSeparatorStyle" TargetType="Rectangle">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="Height" Value="1" />
+                <Setter Property="Fill" Value="{ThemeResource RectangleLineSeparatorColor}" />
+                <Setter Property="Margin" Value="0,16,0,0" />
+            </Style>
+            <Double x:Key="InlineComposeControlsWidth" Value="354" />
+            <Double x:Key="InlineComposeControlsRefactoredWidth" Value="478" />
+            <InfoBarSeverityConverter x:Key="InfoBarSeverityConverter" />
+            <Style x:Key="ExpandListButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MinWidth" Value="74" />
+                <Setter Property="MaxWidth" Value="300" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="MaxHeight" Value="45" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" CornerRadius="4">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal" />
+                                                <VisualState x:Name="Disabled">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="FontGlyph.Glyph" Value="" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="RootGrid.Background" Value="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}" />
+                                                        <Setter Target="MoreAppsLabel.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                        <Setter Target="FontGlyph.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="RootGrid.Background" Value="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}" />
+                                                        <Setter Target="MoreAppsLabel.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                        <Setter Target="FontGlyph.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="MoreAppsLabel" x:Uid="More"
+                                            FontSize="14"
+                                            Style="{ThemeResource CaptionTextBlockStyle}"
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Center"
+                                            MaxLines="1"
+                                            FontWeight="Normal" />
+                                        <FontIcon x:Name="FontGlyph"
+                                            Column="1"
+                                            Glyph=""
+                                            FontSize="12"
+                                            Margin="6,0,13,0"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Foreground="{TemplateBinding Foreground}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Double x:Key="DevicesSectionVerticalSeperatorHeight" Value="95" />
+            <Style x:Key="DeviceSectionTurnOnNearbyTextStyle" BasedOn="{StaticResource ShareItemTextBlockStyleBaseSV}" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Left" />
+            </Style>
+            <Style x:Key="DefaultTooltipStyle" TargetType="ToolTip">
+                <Setter Property="VerticalOffset" Value="7" />
+                <Setter Property="HorizontalOffset" Value="5" />
+                <Setter Property="Placement" Value="Mouse" />
+            </Style>
+            <Style x:Key="CompressOptionContentStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontFamily" Value="Segoe UI Variable" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+            </Style>
+            <Style x:Key="CompressBlurrScreenStyle" TargetType="Grid">
+                <Setter Property="Margin" Value="0,48,0,0" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Opacity" Value="1" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Background" Value="{ThemeResource PreviewComponentBackgroundBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+            </Style>
+            <Style x:Key="CollapseListButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="MinWidth" Value="74" />
+                <Setter Property="MaxWidth" Value="300" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="MaxHeight" Value="45" />
+                <Setter Property="Margin" Value="0,5" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" CornerRadius="4">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal" />
+                                                <VisualState x:Name="Disabled">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="FontGlyph.Glyph" Value="" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="RootGrid.Background" Value="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}" />
+                                                        <Setter Target="LessAppsLabel.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                        <Setter Target="FontGlyph.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="RootGrid.Background" Value="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}" />
+                                                        <Setter Target="LessAppsLabel.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                        <Setter Target="FontGlyph.Foreground" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="LessAppsLabel" x:Uid="Less"
+                                            FontSize="14"
+                                            Style="{ThemeResource CaptionTextBlockStyle}"
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Center"
+                                            MaxLines="1"
+                                            FontWeight="Normal" />
+                                        <FontIcon x:Name="FontGlyph"
+                                            Column="1"
+                                            Glyph=""
+                                            FontSize="12"
+                                            Margin="6,0,13,0"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Foreground="{TemplateBinding Foreground}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CloseButtonStyle" TargetType="Button">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF" CornerRadius="3">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="CloseButtonGlyph" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="CloseButtonGlyph" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="CloseButtonGlyph"
+                                            Padding="9,11"
+                                            Margin="5,0"
+                                            Text=""
+                                            Style="{StaticResource ShareGlyphTextBlockStyleSV}"
+                                            FontSize="16" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <BooleanInverter x:Key="BooleanInverter" />
+            <Style x:Key="BackplateShadowBorder" TargetType="Border">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="-2,-2,1,-5" />
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderBrush" Value="#00FFFFFF" />
+                <Setter Property="CornerRadius" Value="11" />
+            </Style>
+            <Style x:Key="BackButtonStyle" TargetType="Button">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF" CornerRadius="3">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="BackButtonGlyph" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="BackButtonGlyph" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="BackButtonGlyph" Padding="7" Text="" Style="{StaticResource ShareGlyphTextBlockStyleSV}" FontSize="16" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="BackButtonStyleSmaller" TargetType="Button">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid x:Name="RootGrid" Background="#00FFFFFF" CornerRadius="3">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorSecondaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="BackButtonGlyph" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShellSubtleItemFillColorTertiaryBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="BackButtonGlyph" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ShareItemPointerOverForegroundBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="BackButtonGlyph" Padding="6" Text="" Style="{StaticResource ShareGlyphTextBlockStyleSV}" FontSize="16" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="AutoSuggestBoxL1SearchGlyphThemedStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontStyle" Value="Normal" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Width" Value="32" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Foreground" Value="{ThemeResource SearchGylphThemedForegroundBrush}" />
+            </Style>
+            <Style x:Key="AutoSuggestBoxL1SearchGlyphStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontStyle" Value="Normal" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Width" Value="32" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Foreground" Value="{ThemeResource SearchGylphForegroundBrush}" />
+            </Style>
+            <String x:Key="AppName" Value="SharePickerUI" />
+            <Style x:Key="AddressBoxLabelStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="MinWidth" Value="18,05" />
+                <Setter Property="MaxWidth" Value="18,05" />
+                <Setter Property="Margin" Value="23,18,27,0" />
+                <Setter Property="Foreground" Value="{StaticResource InlineComposeLabelsBrush}" />
+            </Style>
+            <Style x:Key="AddressBoxLabelStylePersistent" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource ShareUXFontFamily}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="MinHeight" Value="20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="MinWidth" Value="18,05" />
+                <Setter Property="MaxWidth" Value="18,05" />
+                <Setter Property="Margin" Value="23,18,27,0" />
+                <Setter Property="Foreground" Value="{ThemeResource InlineComposeLabelsBrush}" />
+            </Style>
+            <Style x:Key="ActionButtonIconStlye" TargetType="BitmapIcon">
+                <Setter Property="Margin" Value="0,0,6,0" />
+                <Setter Property="Width" Value="16" />
+                <Setter Property="Height" Value="16" />
+                <Setter Property="Foreground" Value="{ThemeResource PreviewComponentBorderBrush}" />
+            </Style>
+            <Style TargetType="GridView">
+                <Setter Property="ItemContainerTransitions">
+                    <Setter.Value>
+                        <TransitionCollection>
+                            <AddDeleteThemeTransition />
+                            <ContentThemeTransition />
+                            <ReorderThemeTransition />
+                            <EntranceThemeTransition FromVerticalOffset="0" FromHorizontalOffset="0" IsStaggeringEnabled="False" />
+                        </TransitionCollection>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="ShimmerControl">
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="MinWidth" Value="40" />
+                <Setter Property="MinHeight" Value="8" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ShimmerControl">
+                            <ControlTemplate.Template>
+                                <Border x:Name="Shape" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

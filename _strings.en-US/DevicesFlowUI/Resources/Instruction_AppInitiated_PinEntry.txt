@@ -1,0 +1,1 @@
+%2!s! would like to pair to the device "%1!s!." Enter a PIN to pair.

@@ -1,0 +1,375 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SharePickerUI"
+    xmlns:viewModels="using:SharePickerUI.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tc="using:TileControl"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    x:Class="SharePickerUI.ShareToApps">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ThirdPartyAppTemplate">
+            <DataTemplate.Template>
+                <StackPanel AccessibilityView="Raw">
+                    <StackPanel.Children>
+                        <TileCustomControl x:Name="TileControl" IsTabStop="False">
+                            <TileCustomControl.Template>
+                                <ControlTemplate>
+                                    <ControlTemplate.Template>
+                                        <ShareItem />
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                            </TileCustomControl.Template>
+                        </TileCustomControl>
+                        <TwoLinesTextBlock x:Name="TwoLineWrappedAppLabelName" Margin="0,-40,0,0" />
+                        <Grid x:Name="ThirdPartyNonScalableGrid">
+                            <Grid.Children>
+                                <TextBlock x:Name="OneLineWrappedAppLabelName"
+                                    Style="{StaticResource ShareItemTextBlockStyleBaseSV}"
+                                    Margin="0,-36,0,0"
+                                    Width="84"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="1" />
+                                <StackPanel x:Name="InstallPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-25,0,0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="InstallLabel" x:Uid="ThirdPartyApps_Install" Style="{ThemeResource PromotionalAppTextBoxStyle}" />
+                                        <FontIcon x:Name="DownloadIcon" Glyph="" Style="{ThemeResource PromotionalAppIconStyle}" />
+                                        <FontIcon x:Name="ExternalLinkIcon" Glyph="" FontFamily="Segoe Fluent Icons" Style="{ThemeResource PromotionalAppIconStyle}" FontSize="11" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel x:Name="RetryPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-25,0,0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="RetryLabel" x:Uid="ThirdPartyApps_Retry" Style="{ThemeResource PromotionalAppTextBoxStyle}" />
+                                        <FontIcon x:Name="RetryIcon" Glyph="" Style="{ThemeResource PromotionalAppIconStyle}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <ProgressBar x:Name="InstallProgressBar" x:Uid="ThirdPartyApps_ProgressBar"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,-25,0,0"
+                                    VerticalAlignment="Center"
+                                    Height="5"
+                                    CornerRadius="4"
+                                    BorderThickness="1"
+                                    BorderBrush="#FFD3D3D3"
+                                    MaxWidth="50" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="ThirdPartyScalableGrid" Margin="0,-36,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="ScalableOneLineWrappedAppLabelName"
+                                    Row="0"
+                                    Style="{StaticResource ShareItemTextBlockStyleBaseSV}"
+                                    Width="84"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="1" />
+                                <StackPanel x:Name="ScalableInstallPanel"
+                                    Row="1"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Margin="0,-4,0,0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="ScalableInstallLabel" x:Uid="ThirdPartyApps_Install" Style="{ThemeResource PromotionalAppTextBoxStyle}" />
+                                        <FontIcon x:Name="ScalableDownloadIcon" Glyph="" Style="{ThemeResource PromotionalAppIconStyle}" />
+                                        <FontIcon x:Name="ScalabaleExternalLinkIcon" Glyph="" FontFamily="Segoe Fluent Icons" Style="{ThemeResource PromotionalAppIconStyle}" FontSize="11" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel x:Name="ScalableRetryPanel"
+                                    Row="1"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Margin="0,-4,0,0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="ScalableRetryLabel" x:Uid="ThirdPartyApps_Retry" Style="{ThemeResource PromotionalAppTextBoxStyle}" />
+                                        <FontIcon x:Name="ScalableRetryIcon" Glyph="" Style="{ThemeResource PromotionalAppIconStyle}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <ProgressBar x:Name="ScalableInstallProgressBar" x:Uid="ThirdPartyApps_ProgressBar"
+                                    Row="1"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,4,0,0"
+                                    VerticalAlignment="Center"
+                                    Height="5"
+                                    CornerRadius="4"
+                                    BorderThickness="1"
+                                    BorderBrush="#FFD3D3D3"
+                                    MaxWidth="50" />
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <TargetAppTemplateSelector x:Key="TargetAppTemplateSelector" ClipboardItem="{StaticResource ClipboardItemTemplate}" InstalledApp="{StaticResource InstalledAppTemplate}" ThirdPartyApp="{StaticResource ThirdPartyAppTemplate}" PromotedApp="{StaticResource PromotedAppTemplate}" />
+        <TargetAppTemplateSelector x:Key="TargetAppTemplateSelectorWithShimmer"
+            ClipboardItem="{StaticResource ClipboardItemTemplate}"
+            InstalledApp="{StaticResource InstalledAppTemplate}"
+            ThirdPartyApp="{StaticResource ThirdPartyAppTemplate}"
+            PromotedApp="{StaticResource PromotedAppTemplate}"
+            ShimmerItem="{StaticResource ShimmerItemTemplate}" />
+        <DataTemplate x:Key="ShimmerItemTemplate">
+            <DataTemplate.Template>
+                <ShareShimmerItem />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="PromotedAppTemplate">
+            <DataTemplate.Template>
+                <SharePromotedItem />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="InstalledAppTemplate">
+            <DataTemplate.Template>
+                <TileCustomControl x:Name="TileControl" IsTabStop="False" AccessibilityView="Control">
+                    <TileCustomControl.Template>
+                        <ControlTemplate>
+                            <ControlTemplate.Template>
+                                <ShareItem />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </TileCustomControl.Template>
+                </TileCustomControl>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="ClipboardItemTemplate">
+            <DataTemplate.Template>
+                <CopyToClipboardItem />
+            </DataTemplate.Template>
+        </DataTemplate>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="RootGrid" Background="#00FFFFFF">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ShareToAppsStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Loading">
+                            <VisualState.Setters>
+                                <Setter Target="ShimmerGrid.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Loaded">
+                            <VisualState.Setters>
+                                <Setter Target="ShareTargets.Visibility" />
+                                <Setter Target="ShareTargetsWithShimmer.Visibility" />
+                                <Setter Target="ShimmerGrid.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareToAppsSwitcherButton.Visibility" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Error">
+                            <VisualState.Setters>
+                                <Setter Target="ErrorText.Visibility" Value="Visible" />
+                                <Setter Target="ErrorText.Margin" Value="11,0,0,14" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="MoreAppsStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Collapsed" />
+                        <VisualState x:Name="ShowMore">
+                            <VisualState.Setters>
+                                <Setter Target="MoreExpanderButton.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargets.Margin" Value="12,0,0,0" />
+                                <Setter Target="ShareTargetsWithShimmer.Margin" Value="12,0,0,0" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="L2MoreAppsState" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <DeferredElement>
+                    <GridView x:Name="ShareTargets" x:Uid="ShareTargetsGridViewRedesign"
+                        Row="1"
+                        Margin="12,0"
+                        Visibility="Collapsed"
+                        Padding="0"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch"
+                        IsItemClickEnabled="True"
+                        ItemContainerStyle="{StaticResource ShareGridViewItemStyleSV}"
+                        ItemTemplateSelector="{StaticResource TargetAppTemplateSelector}"
+                        SelectionMode="None"
+                        HorizontalScrollMode="Disabled"
+                        VerticalScrollMode="Disabled"
+                        TabIndex="2">
+                        <GridView.ItemsSource>
+                            <Binding>
+                                <Binding.Source>
+                                    <CollectionViewSource IsSourceGrouped="True" />
+                                </Binding.Source>
+                            </Binding>
+                        </GridView.ItemsSource>
+                    </GridView>
+                </DeferredElement>
+                <DeferredElement>
+                    <GridView x:Name="ShareTargetsWithShimmer" x:Uid="ShareTargetsGridViewRedesign"
+                        Row="1"
+                        Margin="12,0"
+                        Visibility="Collapsed"
+                        Padding="0"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch"
+                        IsItemClickEnabled="True"
+                        ItemContainerStyle="{StaticResource ShareGridViewItemStyleSV}"
+                        ItemTemplateSelector="{StaticResource TargetAppTemplateSelectorWithShimmer}"
+                        SelectionMode="None"
+                        HorizontalScrollMode="Disabled"
+                        VerticalScrollMode="Disabled"
+                        TabIndex="2">
+                        <GridView.ItemsSource>
+                            <Binding>
+                                <Binding.Source>
+                                    <CollectionViewSource IsSourceGrouped="True" />
+                                </Binding.Source>
+                            </Binding>
+                        </GridView.ItemsSource>
+                    </GridView>
+                </DeferredElement>
+                <Grid x:Name="ShimmerGrid" Margin="12,8,12,32" Row="1" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <StackPanel Orientation="Vertical" Column="0">
+                            <StackPanel.Children>
+                                <ShimmerControl Width="32" Height="32" />
+                                <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Column="1">
+                            <StackPanel.Children>
+                                <ShimmerControl Width="32" Height="32" />
+                                <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Column="2">
+                            <StackPanel.Children>
+                                <ShimmerControl Width="32" Height="32" />
+                                <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Column="3">
+                            <StackPanel.Children>
+                                <ShimmerControl Width="32" Height="32" />
+                                <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Column="4">
+                            <StackPanel.Children>
+                                <ShimmerControl Width="32" Height="32" />
+                                <ShimmerControl Width="45" Height="7" Margin="0,9,0,0" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="TitleGrid" Height="не число">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="ShareWithAppTitle" x:Uid="ShareWithApp_Section_TitleRedesign"
+                            Column="0"
+                            AccessibilityView="Control"
+                            HeadingLevel="Level2"
+                            Style="{StaticResource ShareInfoPanelHeaderStyleSV}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Margin="12,0,8,6" />
+                        <DeferredElement>
+                            <Button x:Name="ShareToAppsSwitcherButton" x:Uid="ShareToAppsSwitcher_FindMoreAppsButton"
+                                Column="1"
+                                Style="{StaticResource ShareL1ButtonStyleRedesigned}"
+                                VerticalContentAlignment="Center"
+                                TabIndex="1"
+                                Visibility="Collapsed"
+                                IsTabStop="True">
+                                <Button.Content>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.Children>
+                                            <TextBlock x:Name="ShareToAppSwitcherButtonText" x:Uid="ShareToAppSwitcher_FindMoreApps"
+                                                FontSize="14"
+                                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                                MaxLines="1"
+                                                Column="1"
+                                                Margin="0,0,6,0" />
+                                            <FontIcon x:Name="ShareToAppSwitcher_FontGlyph"
+                                                Column="0"
+                                                Glyph=""
+                                                FontSize="14"
+                                                Margin="5,2,7,0"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Center" />
+                                        </Grid.Children>
+                                    </Grid>
+                                </Button.Content>
+                            </Button>
+                        </DeferredElement>
+                        <Button x:Name="MoreExpanderButton" x:Uid="ShareToApps_AllAppsSV"
+                            Column="1"
+                            Style="{StaticResource ShareL1ButtonStyleRedesigned}"
+                            VerticalContentAlignment="Center"
+                            Visibility="Collapsed"
+                            TabIndex="1">
+                            <Button.Content>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="FindMoreAppsButtonText" x:Uid="ShareToApps_AllApps" FontSize="14" Style="{ThemeResource CaptionTextBlockStyle}" MaxLines="1" />
+                                        <FontIcon x:Name="FontGlyph"
+                                            Column="1"
+                                            Glyph=""
+                                            FontSize="12"
+                                            Margin="8,2,0,0"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+                <Grid VerticalAlignment="Center" Row="1" Height="80">
+                    <Grid.Children>
+                        <DeferredElement>
+                            <TextBlock x:Name="ErrorText" VerticalAlignment="Center" Visibility="Collapsed" Style="{StaticResource ShareInfoPanelTextStyleSV2}" />
+                        </DeferredElement>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,251 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="using:NetworkUX.View" xmlns:local="using:NetworkUX">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="SystemControlErrorTextForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="NetworkButtonBackgroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="HyperlinkTextForegroundBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="ForegroundBaseMediumBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="ForegroundBaseLowBrush" Color="#FFFFFFFF" />
+            <Style x:Key="ButtonHyperlinkTextBlockStyle" TargetType="TextBlock" />
+            <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="BackgroundListMediumBrush" Color="#FF000000" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SystemControlErrorTextForegroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#FFA5A5A5" />
+            <SolidColorBrush x:Key="NetworkButtonBackgroundBrush" Color="#FFA5A5A5" />
+            <SolidColorBrush x:Key="HyperlinkTextForegroundBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="ForegroundBaseMediumBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="ForegroundBaseLowBrush" Color="#FF000000" />
+            <Style x:Key="ButtonHyperlinkTextBlockStyle" TargetType="TextBlock" />
+            <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="BackgroundListMediumBrush" Color="#FFA5A5A5" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SystemControlErrorTextForegroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="OOBENetworkGridBackgroundBrush" Color="#FFA5A5A5" />
+            <SolidColorBrush x:Key="NetworkButtonBackgroundBrush" Color="#FFA5A5A5" />
+            <SolidColorBrush x:Key="HyperlinkTextForegroundBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="ForegroundBaseMediumBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="ForegroundBaseLowBrush" Color="#FF000000" />
+            <Style x:Key="ButtonHyperlinkTextBlockStyle" TargetType="TextBlock" />
+            <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="BackgroundListMediumBrush" Color="#FFA5A5A5" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="SkipNetworkHyperlinkStyle" TargetType="HyperlinkButton">
+        <Setter Property="Foreground" Value="{ThemeResource HyperlinkTextForegroundBrush}" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HyperlinkButton">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="MouseOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="UnderlineTextBlock" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Visible" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="UnderlineTextBlock" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Visible" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="DisabledOverlay" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Visible" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="FocusVisualElement" TargetProperty="Opacity" Duration="0" To="1" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <TextBlock x:Name="UnderlineTextBlock"
+                                    Text="{TemplateBinding Content}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Margin="{TemplateBinding Padding}"
+                                    Visibility="Collapsed" />
+                                <TextBlock x:Name="DisabledOverlay"
+                                    ZIndex="1"
+                                    Text="{TemplateBinding Content}"
+                                    Foreground="#FFAAAAAA"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Margin="{TemplateBinding Padding}"
+                                    Visibility="Collapsed" />
+                                <ContentPresenter x:Name="contentPresenter"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    Margin="{TemplateBinding Padding}" />
+                                <Rectangle x:Name="FocusVisualElement" Stroke="#FF6DBDD1" StrokeThickness="1" Opacity="0" IsHitTestVisible="False" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="SectionTitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+        <Setter Property="Margin" Value="0,13,0,15" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="OOBEProfilePropertiesToggleSwitchStyle" TargetType="ToggleSwitch">
+        <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+    <Style x:Key="OOBEProfilePropertiesScrollViewerStyle" TargetType="ScrollViewer">
+        <Setter Property="Margin" Value="30,0,0,0" />
+    </Style>
+    <Style x:Key="OOBEProfilePropertiesDescriptionTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,0,0,15" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="OOBENetworkGrid" TargetType="Grid">
+        <Setter Property="MinWidth" Value="900" />
+        <Setter Property="Width" Value="960" />
+        <Setter Property="Background" Value="{ThemeResource OOBENetworkGridBackgroundBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="OOBENetworkButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource NetworkButtonBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="#FF0078D7" />
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="Margin" Value="0,5,0,0" />
+        <Setter Property="Width" Value="1080" />
+        <Setter Property="Height" Value="100" />
+        <Setter Property="Visibility" Value="Collapsed" />
+    </Style>
+    <Style x:Key="OOBEMainScrollViewerStyle" TargetType="ScrollViewer" BasedOn="{StaticResource MainScrollViewerStyle}">
+        <Setter Property="Width" Value="900" />
+        <Setter Property="Margin" Value="20,0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="OOBEMainPageTopLevelScrollViewerStyle" TargetType="ScrollViewer" BasedOn="{StaticResource OOBEMainScrollViewerStyle}">
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="Padding" Value="0,0,19,0" />
+    </Style>
+    <Style x:Key="OOBEButtonTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource ButtonForegroundBrush}" />
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="TextLineBounds" Value="Tight" />
+        <Setter Property="Margin" Value="0,5,0,0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="NetworkListItem" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style x:Key="MultivariantMessageTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,0,0,15" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="MultivariantLabelTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelTextBlockStyle}" />
+    <Style x:Key="MessageTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="AutoTooltip" Value="True" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="FontFamily">
+            <Setter.Value>
+                <CustomResource ResourceKey="ParagraphTextBlockStyle_FontFamily" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="TextTrimming" Value="Clip" />
+        <Setter Property="TextWrapping" Value="WrapWholeWords" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="18" />
+    </Style>
+    <Style x:Key="MessageGridStyle" TargetType="Grid">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#FF0078D7" />
+        <Setter Property="FontSize" Value="46" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="LineHeight" Value="56" />
+        <Setter Property="TextLineBounds" Value="Tight" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Margin" Value="10,50,0,0" />
+    </Style>
+    <Style x:Key="FooterStyle" TargetType="Grid">
+        <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style x:Key="DiscoveryLabelTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelTextBlockStyle}">
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style x:Key="CompactMessageGridStyle" TargetType="Grid" BasedOn="{StaticResource MessageGridStyle}" />
+    <Style x:Key="CompactHeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource HeaderTextStyle}">
+        <Setter Property="FontSize" Value="46" />
+        <Setter Property="LineHeight" Value="56" />
+        <Setter Property="Margin" Value="10,50,0,0" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="CompactFooterStyle" TargetType="Grid">
+        <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style x:Key="ButtonHyperlinkStyle" TargetType="Button" />
+</ResourceDictionary>

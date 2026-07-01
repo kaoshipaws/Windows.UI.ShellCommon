@@ -1,0 +1,1 @@
+Bluetooth and WLAN must be on to use nearby sharing. When you turn on nearby sharing, Bluetooth and WLAN will be turned on automatically.

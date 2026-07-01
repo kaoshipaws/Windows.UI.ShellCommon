@@ -1,0 +1,62 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:JumpViewUI"
+    x:Class="JumpViewUI.JumpListControl">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CommonStyles.xaml" />
+                <ResourceDictionary Source="RefreshedStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="JumpListSeparatorDataTemplate">
+                <DataTemplate.Template>
+                    <Grid x:Name="LayoutRoot" Background="#00FFFFFF" IsHitTestVisible="True">
+                        <Grid.Children>
+                            <Rectangle
+                                Stroke="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                                StrokeThickness="0,5"
+                                Height="{ThemeResource MenuFlyoutSeparatorThemeHeight}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Stretch"
+                                Margin="{ThemeResource MenuFlyoutSeparatorThemePadding}" />
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <JumpListItemTemplateSelector x:Key="JumpListItemTemplateSelector" Item="{StaticResource JumpListItemDataTemplate}" Separator="{StaticResource JumpListSeparatorDataTemplate}" />
+            <DataTemplate x:Key="JumpListItemDataTemplate">
+                <DataTemplate.Template>
+                    <JumpListItemControl />
+                </DataTemplate.Template>
+            </DataTemplate>
+            <CollectionViewSource x:Name="JumpListCollectionView" x:Key="JumpListCollectionView" ItemsPath="Items" IsSourceGrouped="True" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <JumpListListView x:Name="ItemList" x:Uid="ItemList"
+            AllowDrop="True"
+            AutomationId="ItemList"
+            CanDragItems="False"
+            CanReorderItems="False"
+            ItemContainerStyle="{StaticResource JumpListItemContainerStyle}"
+            ItemTemplateSelector="{StaticResource JumpListItemTemplateSelector}">
+            <JumpListListView.ItemsSource>
+                <Binding Source="{StaticResource JumpListCollectionView}" Mode="OneWay" />
+            </JumpListListView.ItemsSource>
+            <JumpListListView.GroupStyle>
+                <GroupStyle HeaderContainerStyle="{StaticResource JumpListHeaderContainerStyle}">
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <JumpListCategoryHeaderControl />
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </JumpListListView.GroupStyle>
+        </JumpListListView>
+    </UserControl.Content>
+</UserControl>

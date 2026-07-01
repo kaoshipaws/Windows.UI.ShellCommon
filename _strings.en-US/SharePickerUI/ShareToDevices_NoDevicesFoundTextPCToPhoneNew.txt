@@ -1,0 +1,1 @@
+To share with someone on a Windows PC, ask them to open Settings and turn on nearby sharing. To share to a mobile phone, turn on Bluetooth and make it discoverable on mobile.

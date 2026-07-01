@@ -1,0 +1,1866 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    xmlns:ccp="using:QuickActions.ControlCenter.Panels"
+    xmlns:qa="using:QuickActions"
+    xmlns:v="using:QuickActions.View"
+    xmlns:vm="using:QuickActions.ViewModel"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:devicesflowui="using:DevicesFlowUI"
+    x:Class="QuickActions.ControlCenter.ControlCenterTemplates">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="..\QuickActionTemplates.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <QA_Wifi x:Key="WifiIcon" />
+    <DataTemplate x:Key="VolumeSliderWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <EditModeContainer UnpinButtonMargin="0,0,12,0" IsUnpinButtonEnabled="False">
+                <EditModeContainer.QuickActionContent>
+                    <Grid>
+                        <Grid.Resources>
+                            <ResourceDictionary>
+                                <ResourceDictionary.ThemeDictionaries>
+                                    <ResourceDictionary x:Key="Default">
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                                    </ResourceDictionary>
+                                    <ResourceDictionary x:Key="HighContrast">
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                                    </ResourceDictionary>
+                                    <ResourceDictionary x:Key="Light">
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                                    </ResourceDictionary>
+                                </ResourceDictionary.ThemeDictionaries>
+                            </ResourceDictionary>
+                        </Grid.Resources>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button Column="0" Style="{StaticResource IconButtonVolumeWinuiFluentStyle}">
+                                <Button.Name>
+                                    <Binding Path="CheckboxAccName" />
+                                </Button.Name>
+                                <Button.ItemStatus>
+                                    <Binding Path="IsChecked" Converter="{StaticResource OnOffMessageConverter}" />
+                                </Button.ItemStatus>
+                                <Button.ToolTip>
+                                    <Binding Path="CheckboxAccName" />
+                                </Button.ToolTip>
+                                <Button.Content>
+                                    <AnimatedIcon
+                                        AccessibilityView="Raw"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        MirroredWhenRightToLeft="False"
+                                        MaxHeight="40"
+                                        MaxWidth="40">
+                                        <AnimatedIcon.Source>
+                                            <Binding Path="LottieIconSource" />
+                                        </AnimatedIcon.Source>
+                                        <AnimatedIcon.Height>
+                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Height>
+                                        <AnimatedIcon.Width>
+                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Width>
+                                        <AnimatedIcon.State>
+                                            <Binding Path="IconState" Mode="TwoWay" />
+                                        </AnimatedIcon.State>
+                                    </AnimatedIcon>
+                                </Button.Content>
+                            </Button>
+                            <AsyncVolumeSlider
+                                Column="1"
+                                Style="{StaticResource SliderWithHeaderIconWinuiFluentStyle}"
+                                Height="40"
+                                Width="не число"
+                                Padding="0"
+                                Margin="4,0"
+                                IsThumbToolTipEnabled="True"
+                                IgnoreUpDownArrowKeys="True">
+                                <AsyncVolumeSlider.Name>
+                                    <Binding Path="QuickActionTitle" />
+                                </AsyncVolumeSlider.Name>
+                                <AsyncVolumeSlider.Maximum>
+                                    <Binding Path="MaxValue" />
+                                </AsyncVolumeSlider.Maximum>
+                                <AsyncVolumeSlider.Minimum>
+                                    <Binding Path="MinValue" />
+                                </AsyncVolumeSlider.Minimum>
+                                <AsyncVolumeSlider.AsyncValue>
+                                    <Binding Path="SliderValue" Mode="TwoWay" />
+                                </AsyncVolumeSlider.AsyncValue>
+                                <AsyncVolumeSlider.IsEnabled>
+                                    <Binding Path="VolumeSliderEnabled" />
+                                </AsyncVolumeSlider.IsEnabled>
+                            </AsyncVolumeSlider>
+                            <Button x:Name="VolumeL2Button"
+                                Column="2"
+                                Command="{StaticResource AddAdvancedPageCommand}"
+                                Style="{StaticResource IconButtonWinuiFluentStyle}"
+                                Padding="0"
+                                Margin="0"
+                                Width="40">
+                                <Button.Content>
+                                    <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                                        <StackPanel.Children>
+                                            <FontIcon AccessibilityView="Raw">
+                                                <FontIcon.Visibility>
+                                                    <Binding Path="DeviceIcon" Converter="{StaticResource VolumeIconVisibilityConverter}" Mode="OneWay" />
+                                                </FontIcon.Visibility>
+                                                <FontIcon.FontSize>
+                                                    <Binding Path="VolumeDeviceIconSize" Source="{StaticResource LayoutSettings}" />
+                                                </FontIcon.FontSize>
+                                                <FontIcon.Glyph>
+                                                    <Binding Path="DeviceIcon" />
+                                                </FontIcon.Glyph>
+                                                <FontIcon.Margin>
+                                                    <Binding Path="VolumeDeviceIconSize" Converter="{StaticResource MarginScalingConverter}" Source="{StaticResource LayoutSettings}" />
+                                                </FontIcon.Margin>
+                                            </FontIcon>
+                                            <FontIcon Glyph="" MirroredWhenRightToLeft="True" AccessibilityView="Raw">
+                                                <FontIcon.FontSize>
+                                                    <Binding Path="VolumeChevronSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </FontIcon.FontSize>
+                                            </FontIcon>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Button.Content>
+                                <Button.CommandParameter>
+                                    <AdvancedPageInfo x:Uid="VolumePageInfo">
+                                        <AdvancedPageInfo.ParentQuickActionViewModel>
+                                            <Binding />
+                                        </AdvancedPageInfo.ParentQuickActionViewModel>
+                                    </AdvancedPageInfo>
+                                </Button.CommandParameter>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </EditModeContainer.QuickActionContent>
+            </EditModeContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="VolumeSliderWinuiFluentTemplate2">
+        <DataTemplate.Template>
+            <EditModeContainer UnpinButtonMargin="0,0,12,0" IsUnpinButtonEnabled="False">
+                <EditModeContainer.QuickActionContent>
+                    <Grid>
+                        <Grid.Resources>
+                            <ResourceDictionary>
+                                <ResourceDictionary.ThemeDictionaries>
+                                    <ResourceDictionary x:Key="Default">
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                                    </ResourceDictionary>
+                                    <ResourceDictionary x:Key="HighContrast">
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                                    </ResourceDictionary>
+                                    <ResourceDictionary x:Key="Light">
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                                    </ResourceDictionary>
+                                </ResourceDictionary.ThemeDictionaries>
+                            </ResourceDictionary>
+                        </Grid.Resources>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button Column="0" Style="{StaticResource IconButtonVolumeWinuiFluentStyle}">
+                                <Button.Name>
+                                    <Binding Path="CheckboxAccName" />
+                                </Button.Name>
+                                <Button.ItemStatus>
+                                    <Binding Path="IsChecked" Converter="{StaticResource OnOffMessageConverter}" />
+                                </Button.ItemStatus>
+                                <Button.ToolTip>
+                                    <Binding Path="CheckboxAccName" />
+                                </Button.ToolTip>
+                                <Button.Content>
+                                    <AnimatedIcon
+                                        AccessibilityView="Raw"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        MirroredWhenRightToLeft="False"
+                                        MaxHeight="40"
+                                        MaxWidth="40">
+                                        <AnimatedIcon.Source>
+                                            <Binding Path="LottieIconSource" />
+                                        </AnimatedIcon.Source>
+                                        <AnimatedIcon.Height>
+                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Height>
+                                        <AnimatedIcon.Width>
+                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Width>
+                                        <AnimatedIcon.State>
+                                            <Binding Path="IconState" Mode="TwoWay" />
+                                        </AnimatedIcon.State>
+                                    </AnimatedIcon>
+                                </Button.Content>
+                            </Button>
+                            <AsyncVolumeSlider
+                                Column="1"
+                                Style="{StaticResource SliderWithHeaderIconWinuiFluentStyle}"
+                                Height="40"
+                                Width="не число"
+                                Padding="0"
+                                Margin="4,0"
+                                IsThumbToolTipEnabled="True"
+                                IgnoreUpDownArrowKeys="True">
+                                <AsyncVolumeSlider.Name>
+                                    <Binding Path="QuickActionTitle" />
+                                </AsyncVolumeSlider.Name>
+                                <AsyncVolumeSlider.Maximum>
+                                    <Binding Path="MaxValue" />
+                                </AsyncVolumeSlider.Maximum>
+                                <AsyncVolumeSlider.Minimum>
+                                    <Binding Path="MinValue" />
+                                </AsyncVolumeSlider.Minimum>
+                                <AsyncVolumeSlider.AsyncValue>
+                                    <Binding Path="SliderValue" Mode="TwoWay" />
+                                </AsyncVolumeSlider.AsyncValue>
+                                <AsyncVolumeSlider.IsEnabled>
+                                    <Binding Path="VolumeSliderEnabled" />
+                                </AsyncVolumeSlider.IsEnabled>
+                            </AsyncVolumeSlider>
+                            <Button x:Name="VolumeL2Button"
+                                Column="2"
+                                Command="{StaticResource AddAdvancedPageCommand}"
+                                Style="{StaticResource IconButtonWinuiFluentStyle}"
+                                Padding="0"
+                                Margin="0"
+                                Width="40">
+                                <Button.Content>
+                                    <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                                        <StackPanel.Children>
+                                            <FontIcon AccessibilityView="Raw">
+                                                <FontIcon.Visibility>
+                                                    <Binding Path="DeviceIcon" Converter="{StaticResource VolumeIconVisibilityConverter}" Mode="OneWay" />
+                                                </FontIcon.Visibility>
+                                                <FontIcon.FontSize>
+                                                    <Binding Path="VolumeDeviceIconSize" Source="{StaticResource LayoutSettings}" />
+                                                </FontIcon.FontSize>
+                                                <FontIcon.Glyph>
+                                                    <Binding Path="DeviceIcon" />
+                                                </FontIcon.Glyph>
+                                                <FontIcon.Margin>
+                                                    <Binding Path="VolumeDeviceIconSize" Converter="{StaticResource MarginScalingConverter}" Source="{StaticResource LayoutSettings}" />
+                                                </FontIcon.Margin>
+                                            </FontIcon>
+                                            <FontIcon Glyph="" MirroredWhenRightToLeft="True" AccessibilityView="Raw">
+                                                <FontIcon.FontSize>
+                                                    <Binding Path="VolumeChevronSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </FontIcon.FontSize>
+                                            </FontIcon>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Button.Content>
+                                <Button.CommandParameter>
+                                    <AdvancedPageInfo>
+                                        <AdvancedPageInfo.ParentQuickActionViewModel>
+                                            <Binding />
+                                        </AdvancedPageInfo.ParentQuickActionViewModel>
+                                    </AdvancedPageInfo>
+                                </Button.CommandParameter>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </EditModeContainer.QuickActionContent>
+            </EditModeContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="VolumeSliderPaginatedTemplate">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.ThemeDictionaries>
+                            <ResourceDictionary x:Key="Default">
+                                <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                            </ResourceDictionary>
+                            <ResourceDictionary x:Key="HighContrast">
+                                <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                            </ResourceDictionary>
+                            <ResourceDictionary x:Key="Light">
+                                <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemControlTransparentBrush" />
+                            </ResourceDictionary>
+                        </ResourceDictionary.ThemeDictionaries>
+                    </ResourceDictionary>
+                </Grid.Resources>
+                <Grid.ContextFlyout>
+                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource EditMenuFlyoutPresenterStyle}">
+                        <MenuFlyout.Items>
+                            <MenuFlyoutItem />
+                        </MenuFlyout.Items>
+                    </MenuFlyout>
+                </Grid.ContextFlyout>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.Children>
+                    <Button Column="0" Style="{StaticResource IconButtonVolumeWinuiFluentStyle}">
+                        <Button.Name>
+                            <Binding Path="CheckboxAccName" />
+                        </Button.Name>
+                        <Button.ItemStatus>
+                            <Binding Path="IsChecked" Converter="{StaticResource OnOffMessageConverter}" />
+                        </Button.ItemStatus>
+                        <Button.ToolTip>
+                            <Binding Path="CheckboxAccName" />
+                        </Button.ToolTip>
+                        <Button.Content>
+                            <AnimatedIcon
+                                AccessibilityView="Raw"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                MirroredWhenRightToLeft="False"
+                                MaxHeight="40"
+                                MaxWidth="40">
+                                <AnimatedIcon.Height>
+                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                </AnimatedIcon.Height>
+                                <AnimatedIcon.Width>
+                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                </AnimatedIcon.Width>
+                                <AnimatedIcon.State>
+                                    <Binding Path="IconState" Mode="TwoWay" />
+                                </AnimatedIcon.State>
+                            </AnimatedIcon>
+                        </Button.Content>
+                    </Button>
+                    <AsyncVolumeSlider
+                        Column="1"
+                        Style="{StaticResource SliderWithHeaderIconWinuiFluentStyle}"
+                        Height="40"
+                        Width="не число"
+                        Padding="0"
+                        Margin="4,0"
+                        IsThumbToolTipEnabled="True"
+                        IgnoreUpDownArrowKeys="True">
+                        <AsyncVolumeSlider.Maximum>
+                            <Binding Path="MaxValue" />
+                        </AsyncVolumeSlider.Maximum>
+                        <AsyncVolumeSlider.Minimum>
+                            <Binding Path="MinValue" />
+                        </AsyncVolumeSlider.Minimum>
+                        <AsyncVolumeSlider.AsyncValue>
+                            <Binding Path="SliderValue" Mode="TwoWay" />
+                        </AsyncVolumeSlider.AsyncValue>
+                        <AsyncVolumeSlider.IsEnabled>
+                            <Binding Path="VolumeSliderEnabled" />
+                        </AsyncVolumeSlider.IsEnabled>
+                    </AsyncVolumeSlider>
+                    <Button x:Name="VolumeL2Button"
+                        Column="2"
+                        Command="{StaticResource AddAdvancedPageCommand}"
+                        Style="{StaticResource IconButtonWinuiFluentStyle}"
+                        Padding="0"
+                        Margin="0"
+                        Width="40">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                                <StackPanel.Children>
+                                    <FontIcon AccessibilityView="Raw">
+                                        <FontIcon.Visibility>
+                                            <Binding Path="DeviceIcon" Converter="{StaticResource VolumeIconVisibilityConverter}" Mode="OneWay" />
+                                        </FontIcon.Visibility>
+                                        <FontIcon.FontSize>
+                                            <Binding Path="VolumeDeviceIconSize" Source="{StaticResource LayoutSettings}" />
+                                        </FontIcon.FontSize>
+                                        <FontIcon.Glyph>
+                                            <Binding Path="DeviceIcon" />
+                                        </FontIcon.Glyph>
+                                        <FontIcon.Margin>
+                                            <Binding Path="VolumeDeviceIconSize" Converter="{StaticResource MarginScalingConverter}" Source="{StaticResource LayoutSettings}" />
+                                        </FontIcon.Margin>
+                                    </FontIcon>
+                                    <FontIcon Glyph="" MirroredWhenRightToLeft="True" AccessibilityView="Raw">
+                                        <FontIcon.FontSize>
+                                            <Binding Path="VolumeChevronSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </FontIcon.FontSize>
+                                    </FontIcon>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Button.Content>
+                        <Button.CommandParameter>
+                            <AdvancedPageInfo>
+                                <AdvancedPageInfo.ParentQuickActionViewModel>
+                                    <Binding />
+                                </AdvancedPageInfo.ParentQuickActionViewModel>
+                            </AdvancedPageInfo>
+                        </Button.CommandParameter>
+                    </Button>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="VolumeMixerTemplate">
+        <DataTemplate.Template>
+            <VolumeMixer />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_Volume x:Key="VolumeIcon" />
+    <VolumeIconVisibilityConverter x:Key="VolumeIconVisibilityConverter" />
+    <DataTemplate x:Key="VolumeEndpointWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <VolumeEndpointListWinuiFluent />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="VerticalGroupWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <GridView
+                VerticalAlignment="Top"
+                Padding="0,0,0,12"
+                SelectionMode="None"
+                IsTabStop="False"
+                VerticalScrollBarVisibility="Auto"
+                VerticalScrollMode="Disabled"
+                AccessibilityView="Raw"
+                ItemTemplate="{StaticResource QuickActionTemplate}">
+                <GridView.Visibility>
+                    <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </GridView.Visibility>
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsStackPanel />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.ItemContainerStyle>
+                    <Style TargetType="GridViewItem" BasedOn="{StaticResource GridViewItemNonRevealStyle}">
+                        <Setter Property="Margin" Value="0,0,0,8" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="IsTabStop" Value="False" />
+                        <Setter Property="AccessibilityView" Value="Raw" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </GridView.ItemContainerStyle>
+            </GridView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="VPNQuickActionButtonTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <ContentControl HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource L2PageButtonWinuiFluentTemplate}" IsTabStop="False">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                        <ContentControl.Visibility>
+                            <Binding Path="QuickActionIsToggleTemplateVisible" Mode="OneWay" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                        </ContentControl.Visibility>
+                    </ContentControl>
+                    <ContentControl HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource SplitToggleWinuiFluentTemplate}" IsTabStop="False">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                        <ContentControl.Visibility>
+                            <Binding Path="QuickActionIsToggleTemplateVisible" Mode="OneWay" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </ContentControl.Visibility>
+                    </ContentControl>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_VPN x:Key="VPNIcon" />
+    <DataTemplate x:Key="ToggleButtonWithChevronTemplate">
+        <DataTemplate.Template>
+            <EditModeContainer>
+                <EditModeContainer.QuickActionContent>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <Grid Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <AccessibleToggleButton x:Name="ToggleButton" Height="{StaticResource ToggleWinuiFluentSize}" Column="0" IsTogglingAllowed="False" Style="{StaticResource ToggleButtonWinuiFluentStyle}">
+                                        <AccessibleToggleButton.IsChecked>
+                                            <Binding Path="QuickActionIsActive" Mode="TwoWay" />
+                                        </AccessibleToggleButton.IsChecked>
+                                        <AccessibleToggleButton.Content>
+                                            <Grid x:Name="ToggleButtonContent">
+                                                <Grid.Children>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <StackPanel.Visibility>
+                                                            <Binding Path="EnableLottieAnimation" Converter="{StaticResource BooleanToVisibilityConverter}" Mode="OneWay" />
+                                                        </StackPanel.Visibility>
+                                                        <StackPanel.Children>
+                                                            <AnimatedIcon
+                                                                AccessibilityView="Raw"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                MirroredWhenRightToLeft="False"
+                                                                Margin="0,0,4,0"
+                                                                Column="0">
+                                                                <AnimatedIcon.Source>
+                                                                    <Binding Path="LottieIconSource" />
+                                                                </AnimatedIcon.Source>
+                                                                <AnimatedIcon.Height>
+                                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                                </AnimatedIcon.Height>
+                                                                <AnimatedIcon.Width>
+                                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                                </AnimatedIcon.Width>
+                                                                <AnimatedIcon.State>
+                                                                    <Binding ElementName="ToggleButton" Path="(muxc:AnimatedIcon.State)" />
+                                                                </AnimatedIcon.State>
+                                                                <AnimatedIcon.FallbackIconSource>
+                                                                    <FontIconSource x:Name="FallbackIcon" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                                                                </AnimatedIcon.FallbackIconSource>
+                                                            </AnimatedIcon>
+                                                            <FontIcon
+                                                                Column="1"
+                                                                HorizontalAlignment="Left"
+                                                                VerticalAlignment="Center"
+                                                                FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                                Glyph=""
+                                                                MirroredWhenRightToLeft="True"
+                                                                AccessibilityView="Raw">
+                                                                <FontIcon.FontSize>
+                                                                    <Binding Path="ChevronSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                                </FontIcon.FontSize>
+                                                            </FontIcon>
+                                                        </StackPanel.Children>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <StackPanel.Visibility>
+                                                            <Binding Path="EnableLottieAnimation" Converter="{StaticResource BooleanNegationConverter}" Mode="OneWay" />
+                                                        </StackPanel.Visibility>
+                                                        <StackPanel.Children>
+                                                            <FontIcon MirroredWhenRightToLeft="True" AccessibilityView="Raw">
+                                                                <FontIcon.FontSize>
+                                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                                </FontIcon.FontSize>
+                                                            </FontIcon>
+                                                            <FontIcon Glyph="" MirroredWhenRightToLeft="True" AccessibilityView="Raw">
+                                                                <FontIcon.FontSize>
+                                                                    <Binding Path="ChevronSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                                </FontIcon.FontSize>
+                                                            </FontIcon>
+                                                        </StackPanel.Children>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="On" x:Uid="QuickActionOnMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                                    <TextBlock x:Name="Off" x:Uid="QuickActionOffMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                                </Grid.Children>
+                                            </Grid>
+                                        </AccessibleToggleButton.Content>
+                                    </AccessibleToggleButton>
+                                </Grid.Children>
+                            </Grid>
+                            <Button
+                                Row="1"
+                                IsTabStop="False"
+                                Style="{StaticResource TransparentButtonWinuiFluentStyle}"
+                                IsTextScaleFactorEnabled="False"
+                                AccessibilityView="Raw">
+                                <Button.Content>
+                                    <StackPanel Margin="0,8,0,0">
+                                        <StackPanel.Children>
+                                            <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                            <TextBlock x:Name="StatusText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </EditModeContainer.QuickActionContent>
+            </EditModeContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ToggleButtonWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <EditModeContainer>
+                <EditModeContainer.QuickActionContent>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <Grid Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <AccessibleToggleButton x:Name="ToggleButton" Height="{StaticResource ToggleWinuiFluentSize}" Column="0" Style="{StaticResource ToggleButtonWinuiFluentStyle}">
+                                        <AccessibleToggleButton.IsTogglingAllowed>
+                                            <Binding Path="IsToggleable" />
+                                        </AccessibleToggleButton.IsTogglingAllowed>
+                                        <AccessibleToggleButton.IsChecked>
+                                            <Binding Path="QuickActionIsActive" Mode="TwoWay" />
+                                        </AccessibleToggleButton.IsChecked>
+                                        <AccessibleToggleButton.Content>
+                                            <Grid x:Name="ToggleButtonContent">
+                                                <Grid.Children>
+                                                    <AnimatedIcon AccessibilityView="Raw" HorizontalAlignment="Center" VerticalAlignment="Center" MirroredWhenRightToLeft="False">
+                                                        <AnimatedIcon.Source>
+                                                            <Binding Path="LottieIconSource" />
+                                                        </AnimatedIcon.Source>
+                                                        <AnimatedIcon.Height>
+                                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                        </AnimatedIcon.Height>
+                                                        <AnimatedIcon.Width>
+                                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                        </AnimatedIcon.Width>
+                                                        <AnimatedIcon.State>
+                                                            <Binding ElementName="ToggleButton" Path="(muxc:AnimatedIcon.State)" />
+                                                        </AnimatedIcon.State>
+                                                        <AnimatedIcon.FallbackIconSource>
+                                                            <FontIconSource x:Name="FallbackIcon" IsTextScaleFactorEnabled="True" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                                                        </AnimatedIcon.FallbackIconSource>
+                                                    </AnimatedIcon>
+                                                    <TextBlock x:Name="On" x:Uid="QuickActionOnMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                                    <TextBlock x:Name="Off" x:Uid="QuickActionOffMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                                </Grid.Children>
+                                            </Grid>
+                                        </AccessibleToggleButton.Content>
+                                    </AccessibleToggleButton>
+                                </Grid.Children>
+                            </Grid>
+                            <Button
+                                Row="1"
+                                IsTabStop="False"
+                                Style="{StaticResource TransparentButtonWinuiFluentStyle}"
+                                IsTextScaleFactorEnabled="False"
+                                AccessibilityView="Raw">
+                                <Button.Content>
+                                    <StackPanel Margin="0,8,0,0">
+                                        <StackPanel.Children>
+                                            <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                            <TextBlock x:Name="StatusText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </EditModeContainer.QuickActionContent>
+            </EditModeContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ToggleButtonPaginatedTemplate">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ContextFlyout>
+                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource EditMenuFlyoutPresenterStyle}">
+                        <MenuFlyout.Items>
+                            <MenuFlyoutItem />
+                        </MenuFlyout.Items>
+                    </MenuFlyout>
+                </Grid.ContextFlyout>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <Grid Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <PaginatedToggleButton x:Name="ToggleButton" Height="{StaticResource ToggleWinuiFluentSize}" Column="0" Style="{StaticResource ToggleButtonPaginatedStyle}">
+                                <PaginatedToggleButton.Content>
+                                    <Grid x:Name="ToggleButtonContent">
+                                        <Grid.Children>
+                                            <AnimatedIcon AccessibilityView="Raw" HorizontalAlignment="Center" VerticalAlignment="Center" MirroredWhenRightToLeft="False">
+                                                <AnimatedIcon.Height>
+                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </AnimatedIcon.Height>
+                                                <AnimatedIcon.Width>
+                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </AnimatedIcon.Width>
+                                                <AnimatedIcon.State>
+                                                    <Binding ElementName="ToggleButton" Path="(muxc:AnimatedIcon.State)" />
+                                                </AnimatedIcon.State>
+                                                <AnimatedIcon.FallbackIconSource>
+                                                    <FontIconSource x:Name="FallbackIcon" IsTextScaleFactorEnabled="True" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                                                </AnimatedIcon.FallbackIconSource>
+                                            </AnimatedIcon>
+                                            <TextBlock x:Name="On" x:Uid="QuickActionOnMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                            <TextBlock x:Name="Off" x:Uid="QuickActionOffMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                        </Grid.Children>
+                                    </Grid>
+                                </PaginatedToggleButton.Content>
+                            </PaginatedToggleButton>
+                        </Grid.Children>
+                    </Grid>
+                    <Button
+                        Row="1"
+                        IsTabStop="False"
+                        Style="{StaticResource TransparentButtonWinuiFluentStyle}"
+                        IsTextScaleFactorEnabled="False"
+                        AccessibilityView="Raw">
+                        <Button.Content>
+                            <StackPanel Margin="0,8,0,0">
+                                <StackPanel.Children>
+                                    <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                        <TextBlock.ToolTip>
+                                            <ToolTip />
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
+                                    <TextBlock x:Name="StatusText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                        <TextBlock.ToolTip>
+                                            <ToolTip />
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="StudioEffectsNavigationViewTemplate">
+        <DataTemplate.Template>
+            <StudioEffectsNavigationControl />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_StudioEffects x:Key="StudioEffectsIcon" />
+    <DataTemplate x:Key="SplitToggleWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <EditModeContainer>
+                <EditModeContainer.QuickActionContent>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <Grid Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <AccessibleToggleButton x:Name="ToggleButton"
+                                        Width="{StaticResource ToggleWinuiFluentSize}"
+                                        Height="{StaticResource ToggleWinuiFluentSize}"
+                                        Column="0"
+                                        Style="{StaticResource SplitToggleWinuiFluentStyle}"
+                                        CornerRadius="4,0,0,4">
+                                        <AccessibleToggleButton.IsTogglingAllowed>
+                                            <Binding Path="IsToggleable" />
+                                        </AccessibleToggleButton.IsTogglingAllowed>
+                                        <AccessibleToggleButton.IsChecked>
+                                            <Binding Path="QuickActionIsActive" Mode="TwoWay" />
+                                        </AccessibleToggleButton.IsChecked>
+                                        <AccessibleToggleButton.Content>
+                                            <Grid x:Name="SplitToggleContent">
+                                                <Grid.Children>
+                                                    <AnimatedIcon AccessibilityView="Raw" HorizontalAlignment="Center" VerticalAlignment="Center" MirroredWhenRightToLeft="False">
+                                                        <AnimatedIcon.Source>
+                                                            <Binding Path="LottieIconSource" />
+                                                        </AnimatedIcon.Source>
+                                                        <AnimatedIcon.Height>
+                                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                        </AnimatedIcon.Height>
+                                                        <AnimatedIcon.Width>
+                                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                        </AnimatedIcon.Width>
+                                                        <AnimatedIcon.State>
+                                                            <Binding ElementName="ToggleButton" Path="(muxc:AnimatedIcon.State)" />
+                                                        </AnimatedIcon.State>
+                                                        <AnimatedIcon.FallbackIconSource>
+                                                            <FontIconSource x:Name="FallbackIcon" IsTextScaleFactorEnabled="True" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                                                        </AnimatedIcon.FallbackIconSource>
+                                                    </AnimatedIcon>
+                                                    <TextBlock x:Name="On" x:Uid="QuickActionOnMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                                    <TextBlock x:Name="Off" x:Uid="QuickActionOffMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                                </Grid.Children>
+                                            </Grid>
+                                        </AccessibleToggleButton.Content>
+                                    </AccessibleToggleButton>
+                                    <AccessibleToggleButton x:Name="SplitL2Button"
+                                        Column="1"
+                                        Width="{StaticResource SplitToggleSecondaryWinuiFluentWidth}"
+                                        Height="{StaticResource ToggleWinuiFluentSize}"
+                                        Style="{StaticResource SplitToggleWinuiFluentStyle}"
+                                        CornerRadius="0,4,4,0"
+                                        Margin="{ThemeResource SplitToggleSecondaryWinuiFluentMargin}"
+                                        Command="{StaticResource AddAdvancedPageCommand}"
+                                        IsTogglingAllowed="False">
+                                        <AccessibleToggleButton.IsChecked>
+                                            <Binding Path="QuickActionIsActive" Mode="TwoWay" />
+                                        </AccessibleToggleButton.IsChecked>
+                                        <AccessibleToggleButton.Content>
+                                            <FontIcon
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                Glyph=""
+                                                MirroredWhenRightToLeft="True"
+                                                AccessibilityView="Raw">
+                                                <FontIcon.FontSize>
+                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </FontIcon.FontSize>
+                                            </FontIcon>
+                                        </AccessibleToggleButton.Content>
+                                        <AccessibleToggleButton.CommandParameter>
+                                            <AdvancedPageInfo>
+                                                <AdvancedPageInfo.ParentQuickActionViewModel>
+                                                    <Binding />
+                                                </AdvancedPageInfo.ParentQuickActionViewModel>
+                                            </AdvancedPageInfo>
+                                        </AccessibleToggleButton.CommandParameter>
+                                    </AccessibleToggleButton>
+                                </Grid.Children>
+                            </Grid>
+                            <Button
+                                Row="1"
+                                IsTabStop="False"
+                                Style="{StaticResource TransparentButtonWinuiFluentStyle}"
+                                IsTextScaleFactorEnabled="False"
+                                AccessibilityView="Raw">
+                                <Button.Content>
+                                    <StackPanel Margin="0,8,0,0">
+                                        <StackPanel.Children>
+                                            <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                            <TextBlock x:Name="StatusText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </EditModeContainer.QuickActionContent>
+            </EditModeContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SplitTogglePaginatedTemplate">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ContextFlyout>
+                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource EditMenuFlyoutPresenterStyle}">
+                        <MenuFlyout.Items>
+                            <MenuFlyoutItem />
+                        </MenuFlyout.Items>
+                    </MenuFlyout>
+                </Grid.ContextFlyout>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <Grid Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <PaginatedToggleButton x:Name="ToggleButton"
+                                Width="{StaticResource ToggleWinuiFluentSize}"
+                                Height="{StaticResource ToggleWinuiFluentSize}"
+                                Column="0"
+                                Style="{StaticResource SplitTogglePaginatedStyle}"
+                                CornerRadius="4,0,0,4">
+                                <PaginatedToggleButton.Content>
+                                    <Grid x:Name="SplitToggleContent">
+                                        <Grid.Children>
+                                            <AnimatedIcon AccessibilityView="Raw" HorizontalAlignment="Center" VerticalAlignment="Center" MirroredWhenRightToLeft="False">
+                                                <AnimatedIcon.Height>
+                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </AnimatedIcon.Height>
+                                                <AnimatedIcon.Width>
+                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </AnimatedIcon.Width>
+                                                <AnimatedIcon.State>
+                                                    <Binding ElementName="ToggleButton" Path="(muxc:AnimatedIcon.State)" />
+                                                </AnimatedIcon.State>
+                                                <AnimatedIcon.FallbackIconSource>
+                                                    <FontIconSource x:Name="FallbackIcon" IsTextScaleFactorEnabled="True" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                                                </AnimatedIcon.FallbackIconSource>
+                                            </AnimatedIcon>
+                                            <TextBlock x:Name="On" x:Uid="QuickActionOnMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                            <TextBlock x:Name="Off" x:Uid="QuickActionOffMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                                        </Grid.Children>
+                                    </Grid>
+                                </PaginatedToggleButton.Content>
+                            </PaginatedToggleButton>
+                            <PaginatedToggleButton x:Name="SplitL2Button"
+                                Column="1"
+                                Width="{StaticResource SplitToggleSecondaryWinuiFluentWidth}"
+                                Height="{StaticResource ToggleWinuiFluentSize}"
+                                Style="{StaticResource SplitTogglePaginatedStyle}"
+                                CornerRadius="0,4,4,0"
+                                Margin="{ThemeResource SplitToggleSecondaryWinuiFluentMargin}"
+                                Command="{StaticResource AddAdvancedPageCommand}"
+                                IsAdvancedCommand="True"
+                                IsTogglingAllowed="False">
+                                <PaginatedToggleButton.Content>
+                                    <FontIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                        Glyph=""
+                                        MirroredWhenRightToLeft="True"
+                                        AccessibilityView="Raw">
+                                        <FontIcon.FontSize>
+                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </FontIcon.FontSize>
+                                    </FontIcon>
+                                </PaginatedToggleButton.Content>
+                            </PaginatedToggleButton>
+                        </Grid.Children>
+                    </Grid>
+                    <Button
+                        Row="1"
+                        IsTabStop="False"
+                        Style="{StaticResource TransparentButtonWinuiFluentStyle}"
+                        IsTextScaleFactorEnabled="False"
+                        AccessibilityView="Raw">
+                        <Button.Content>
+                            <StackPanel Margin="0,8,0,0">
+                                <StackPanel.Children>
+                                    <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                        <TextBlock.ToolTip>
+                                            <ToolTip />
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
+                                    <TextBlock x:Name="StatusText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                        <TextBlock.ToolTip>
+                                            <ToolTip />
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SpatialFormatTemplate">
+        <DataTemplate.Template>
+            <SpatialFormat />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_SoftwareKeyboard x:Key="SoftwareKeyboardIcon" />
+    <DataTemplate x:Key="SliderWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <EditModeContainer UnpinButtonMargin="0,0,12,0" IsUnpinButtonEnabled="False">
+                <EditModeContainer.QuickActionContent>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <Button Column="0" IsTabStop="False" AccessibilityView="Raw" Style="{StaticResource IconButtonBrightnessWinuiFluentStyle}">
+                                <Button.Content>
+                                    <AnimatedIcon x:Name="BrightnessPlayer"
+                                        AccessibilityView="Raw"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        MirroredWhenRightToLeft="False"
+                                        MaxHeight="40"
+                                        MaxWidth="40">
+                                        <AnimatedIcon.Source>
+                                            <Binding Path="LottieIconSource" />
+                                        </AnimatedIcon.Source>
+                                        <AnimatedIcon.Height>
+                                            <Binding Path="BrightnessIconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Height>
+                                        <AnimatedIcon.Width>
+                                            <Binding Path="BrightnessIconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Width>
+                                        <AnimatedIcon.ToolTip>
+                                            <Binding Path="QuickActionTitle" />
+                                        </AnimatedIcon.ToolTip>
+                                    </AnimatedIcon>
+                                </Button.Content>
+                            </Button>
+                            <AsyncSlider
+                                Style="{StaticResource SliderWithHeaderIconWinuiFluentStyle}"
+                                Height="40"
+                                Width="не число"
+                                Column="1"
+                                Padding="0"
+                                Margin="4,0,44,0"
+                                IsThumbToolTipEnabled="True"
+                                IgnoreUpDownArrowKeys="True">
+                                <AsyncSlider.Name>
+                                    <Binding Path="QuickActionTitle" />
+                                </AsyncSlider.Name>
+                                <AsyncSlider.Maximum>
+                                    <Binding Path="MaxValue" />
+                                </AsyncSlider.Maximum>
+                                <AsyncSlider.Minimum>
+                                    <Binding Path="MinValue" />
+                                </AsyncSlider.Minimum>
+                                <AsyncSlider.AsyncValue>
+                                    <Binding Path="Value" Mode="TwoWay" />
+                                </AsyncSlider.AsyncValue>
+                            </AsyncSlider>
+                        </Grid.Children>
+                    </Grid>
+                </EditModeContainer.QuickActionContent>
+            </EditModeContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SliderPaginatedTemplate">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ContextFlyout>
+                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource EditMenuFlyoutPresenterStyle}">
+                        <MenuFlyout.Items>
+                            <MenuFlyoutItem />
+                        </MenuFlyout.Items>
+                    </MenuFlyout>
+                </Grid.ContextFlyout>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.Children>
+                    <Button Column="0" IsTabStop="False" AccessibilityView="Raw" Style="{StaticResource IconButtonBrightnessWinuiFluentStyle}">
+                        <Button.Content>
+                            <AnimatedIcon x:Name="BrightnessPlayer"
+                                AccessibilityView="Raw"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                MirroredWhenRightToLeft="False"
+                                MaxHeight="40"
+                                MaxWidth="40">
+                                <AnimatedIcon.Height>
+                                    <Binding Path="BrightnessIconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                </AnimatedIcon.Height>
+                                <AnimatedIcon.Width>
+                                    <Binding Path="BrightnessIconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                </AnimatedIcon.Width>
+                            </AnimatedIcon>
+                        </Button.Content>
+                    </Button>
+                    <AsyncSlider
+                        Style="{StaticResource SliderWithHeaderIconWinuiFluentStyle}"
+                        Height="40"
+                        Width="не число"
+                        Column="1"
+                        Padding="0"
+                        Margin="4,0,44,0"
+                        IsThumbToolTipEnabled="True"
+                        IgnoreUpDownArrowKeys="True">
+                        <AsyncSlider.Maximum>
+                            <Binding Path="MaxValue" />
+                        </AsyncSlider.Maximum>
+                        <AsyncSlider.Minimum>
+                            <Binding Path="MinValue" />
+                        </AsyncSlider.Minimum>
+                        <AsyncSlider.AsyncValue>
+                            <Binding Path="Value" Mode="TwoWay" />
+                        </AsyncSlider.AsyncValue>
+                    </AsyncSlider>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SliderGroupDesktopWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <GridView
+                VerticalAlignment="Top"
+                MinWidth="{StaticResource GroupTemplateMinWidth}"
+                Margin="16,8,4,-8"
+                SelectionMode="None"
+                IsTabStop="False"
+                VerticalScrollMode="Disabled"
+                AccessibilityView="Raw"
+                ItemTemplate="{StaticResource QuickActionTemplate}">
+                <GridView.Visibility>
+                    <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </GridView.Visibility>
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsStackPanel />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.ItemContainerStyle>
+                    <Style TargetType="GridViewItem" BasedOn="{StaticResource GridViewItemNonRevealStyle}">
+                        <Setter Property="Margin" Value="0,0,0,16" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="IsTabStop" Value="False" />
+                        <Setter Property="AccessibilityView" Value="Raw" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </GridView.ItemContainerStyle>
+                <GridView.ItemContainerTransitions>
+                    <TransitionCollection>
+                        <ReorderThemeTransition />
+                    </TransitionCollection>
+                </GridView.ItemContainerTransitions>
+            </GridView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="SingleItemGroupTemplateWinuiFluent">
+        <DataTemplate.Template>
+            <ContentControl
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                IsTabStop="False"
+                AccessibilityView="Raw"
+                ContentTemplate="{StaticResource QuickActionTemplate}">
+                <ContentControl.Visibility>
+                    <Binding Path="DisplayedQuickActions[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                </ContentControl.Visibility>
+            </ContentControl>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_RotationLock x:Key="RotationLockIcon" />
+    <DataTemplate x:Key="RightFooterDesktopWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <ItemsControl HorizontalAlignment="Right" ItemTemplate="{StaticResource QuickActionTemplate}" Margin="2,2,6,3" IsTabStop="False">
+                <ItemsControl.Visibility>
+                    <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </ItemsControl.Visibility>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ProjectListTemplate">
+        <DataTemplate.Template>
+            <ConnectableDevicesControl ShowLaunchSettingsLink="False" DeviceType="Project2" />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_Project x:Key="ProjectIcon" />
+    <DataTemplate x:Key="PaginatedSliderGroupDesktopTemplate">
+        <DataTemplate.Template>
+            <GridView
+                VerticalAlignment="Top"
+                CanDragItems="True"
+                AllowDrop="True"
+                CanReorderItems="True"
+                MinWidth="{StaticResource GroupTemplateMinWidth}"
+                Margin="20,12,0,-2"
+                SelectionMode="None"
+                IsTabStop="False"
+                VerticalScrollMode="Disabled"
+                AccessibilityView="Raw"
+                ItemTemplate="{StaticResource QuickActionTemplate}">
+                <GridView.Visibility>
+                    <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </GridView.Visibility>
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsStackPanel />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.ItemContainerStyle>
+                    <Style TargetType="GridViewItem" BasedOn="{StaticResource GridViewItemNonRevealStyle}">
+                        <Setter Property="Margin" Value="0,4" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="IsTabStop" Value="False" />
+                        <Setter Property="AccessibilityView" Value="Raw" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </GridView.ItemContainerStyle>
+                <GridView.ItemContainerTransitions>
+                    <TransitionCollection>
+                        <ReorderThemeTransition />
+                    </TransitionCollection>
+                </GridView.ItemContainerTransitions>
+            </GridView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="PaginatedGridViewGroupTemplate">
+        <DataTemplate.Template>
+            <PaginatedGridView />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_Nightlight x:Key="NightlightIcon" />
+    <QA_NearbySharing x:Key="NearbySharingIcon" />
+    <DataTemplate x:Key="NearShareQuickActionButtonTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <ContentControl HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource L2PageButtonWinuiFluentTemplate}" IsTabStop="False">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                        <ContentControl.Visibility>
+                            <Binding Path="QuickActionIsL2TemplateVisible" Mode="OneWay" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </ContentControl.Visibility>
+                    </ContentControl>
+                    <ContentControl HorizontalContentAlignment="Stretch" ContentTemplate="{StaticResource ToggleButtonWinuiFluentTemplate}" IsTabStop="False">
+                        <ContentControl.Content>
+                            <Binding />
+                        </ContentControl.Content>
+                        <ContentControl.Visibility>
+                            <Binding Path="QuickActionIsL2TemplateVisible" Mode="OneWay" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                        </ContentControl.Visibility>
+                    </ContentControl>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="NearSharePageTemplate">
+        <DataTemplate.Template>
+            <Grid Margin="16,48,16,0">
+                <Grid.Children>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="QuickActionIsActive" Converter="{StaticResource BooleanToVisibilityConverter}" Mode="OneWay" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="NearShareL2PageTurnOnTextHeader" Style="{StaticResource NearbyShareL2PageHeaderText}" />
+                            <TextBlock x:Uid="NearShareL2PageTurnOnTextBody" Style="{StaticResource NearbyShareL2PageBodyText}" />
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="QuickActionIsActive" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" Mode="OneWay" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <TextBlock x:Uid="NearShareL2PageTurnOffTextHeader" Style="{StaticResource NearbyShareL2PageHeaderText}" />
+                            <TextBlock x:Uid="NearShareL2PageTurnOffTextBody" Style="{StaticResource NearbyShareL2PageBodyText}" />
+                        </StackPanel.Children>
+                    </StackPanel>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_MobileHotspot x:Key="MobileHotspotIcon" />
+    <MarginScalingConverter x:Key="MarginScalingConverter" />
+    <DataTemplate x:Key="LeftFooterDesktopWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <ItemsControl HorizontalAlignment="Left" ItemTemplate="{StaticResource QuickActionTemplate}" Margin="4,2,2,3" IsTabStop="False">
+                <ItemsControl.Visibility>
+                    <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </ItemsControl.Visibility>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="L2WinuiFluentFooterLink">
+        <DataTemplate.Template>
+            <Button
+                Style="{StaticResource LinkButtonWinuiFluentStyle}"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Margin="4,2,0,0"
+                Height="40">
+                <Button.Content>
+                    <TextBlock FontSize="12" TextLineBounds="Tight" />
+                </Button.Content>
+            </Button>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="L2PageSubtitleWithModifier">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Children>
+                    <Border
+                        BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1"
+                        Margin="8,2,4,2"
+                        Height="16"
+                        MinWidth="16"
+                        CornerRadius="2"
+                        HorizontalAlignment="Left">
+                        <Border.Child>
+                            <FontIcon
+                                FontFamily="/QuickActions/Assets/AXPIcons.ttf#AXP Fluent Icons"
+                                Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"
+                                Margin="0,0,2,3"
+                                FontSize="11"
+                                Glyph=""
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                FlowDirection="LeftToRight" />
+                        </Border.Child>
+                    </Border>
+                    <Border
+                        BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1"
+                        Margin="0,2,4,2"
+                        Height="16"
+                        MinWidth="16"
+                        CornerRadius="2">
+                        <Border.Child>
+                            <TextBlock x:Uid="QuickActionVolumeHotkeyModifier"
+                                FontSize="11"
+                                IsTextScaleFactorEnabled="False"
+                                Margin="2,0,3,1"
+                                Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                TextLineBounds="Tight"
+                                FlowDirection="LeftToRight"
+                                MaxLines="1" />
+                        </Border.Child>
+                    </Border>
+                    <Border
+                        BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1"
+                        Height="16"
+                        MinWidth="16"
+                        CornerRadius="2">
+                        <Border.Child>
+                            <TextBlock
+                                FontSize="11"
+                                IsTextScaleFactorEnabled="False"
+                                Margin="2,0,3,1"
+                                Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                TextLineBounds="Tight"
+                                FlowDirection="LeftToRight"
+                                MaxLines="1" />
+                        </Border.Child>
+                    </Border>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="L2PageSubtitleWinuiFluent">
+        <DataTemplate.Template>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Children>
+                    <Border
+                        BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1"
+                        Margin="8,2,4,2"
+                        Height="16"
+                        MinWidth="16"
+                        CornerRadius="2"
+                        HorizontalAlignment="Left">
+                        <Border.Child>
+                            <FontIcon
+                                FontFamily="/QuickActions/Assets/AXPIcons.ttf#AXP Fluent Icons"
+                                Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"
+                                Margin="0,0,2,3"
+                                FontSize="11"
+                                Glyph=""
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                FlowDirection="LeftToRight" />
+                        </Border.Child>
+                    </Border>
+                    <Border
+                        BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1"
+                        Height="16"
+                        MinWidth="16"
+                        CornerRadius="2">
+                        <Border.Child>
+                            <TextBlock
+                                FontSize="11"
+                                IsTextScaleFactorEnabled="False"
+                                Margin="2,0,3,1"
+                                Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                TextLineBounds="Tight"
+                                FlowDirection="LeftToRight"
+                                MaxLines="1" />
+                        </Border.Child>
+                    </Border>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="L2PageButtonWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <EditModeContainer>
+                <EditModeContainer.QuickActionContent>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <AccessibleToggleButton x:Name="ToggleButton"
+                                Row="0"
+                                Height="{StaticResource ToggleWinuiFluentSize}"
+                                Command="{StaticResource AddAdvancedPageCommand}"
+                                IsTogglingAllowed="False"
+                                Style="{StaticResource ToggleButtonWinuiFluentStyle}">
+                                <AccessibleToggleButton.IsChecked>
+                                    <Binding Path="QuickActionIsActive" Mode="TwoWay" />
+                                </AccessibleToggleButton.IsChecked>
+                                <AccessibleToggleButton.Content>
+                                    <Grid HorizontalAlignment="Center">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.Children>
+                                            <AnimatedIcon
+                                                AccessibilityView="Raw"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                MirroredWhenRightToLeft="False"
+                                                Margin="0,0,4,0"
+                                                Column="0">
+                                                <AnimatedIcon.Source>
+                                                    <Binding Path="LottieIconSource" />
+                                                </AnimatedIcon.Source>
+                                                <AnimatedIcon.Height>
+                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </AnimatedIcon.Height>
+                                                <AnimatedIcon.Width>
+                                                    <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </AnimatedIcon.Width>
+                                                <AnimatedIcon.State>
+                                                    <Binding ElementName="ToggleButton" Path="(muxc:AnimatedIcon.State)" />
+                                                </AnimatedIcon.State>
+                                                <AnimatedIcon.FallbackIconSource>
+                                                    <FontIconSource x:Name="FallbackIcon" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                                                </AnimatedIcon.FallbackIconSource>
+                                            </AnimatedIcon>
+                                            <FontIcon
+                                                Column="1"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center"
+                                                FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                Glyph=""
+                                                MirroredWhenRightToLeft="True"
+                                                AccessibilityView="Raw">
+                                                <FontIcon.FontSize>
+                                                    <Binding Path="ChevronSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                                </FontIcon.FontSize>
+                                            </FontIcon>
+                                        </Grid.Children>
+                                    </Grid>
+                                </AccessibleToggleButton.Content>
+                                <AccessibleToggleButton.CommandParameter>
+                                    <AdvancedPageInfo>
+                                        <AdvancedPageInfo.ParentQuickActionViewModel>
+                                            <Binding />
+                                        </AdvancedPageInfo.ParentQuickActionViewModel>
+                                    </AdvancedPageInfo>
+                                </AccessibleToggleButton.CommandParameter>
+                            </AccessibleToggleButton>
+                            <Button
+                                Row="1"
+                                IsTabStop="False"
+                                Style="{StaticResource TransparentButtonWinuiFluentStyle}"
+                                IsTextScaleFactorEnabled="False"
+                                AccessibilityView="Raw">
+                                <Button.Content>
+                                    <StackPanel Margin="0,8,0,0">
+                                        <StackPanel.Children>
+                                            <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                            <TextBlock x:Name="StatusText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                                <TextBlock.ToolTip>
+                                                    <ToolTip />
+                                                </TextBlock.ToolTip>
+                                            </TextBlock>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </EditModeContainer.QuickActionContent>
+            </EditModeContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="L2PageButtonPaginatedTemplate">
+        <DataTemplate.Template>
+            <Grid>
+                <Grid.ContextFlyout>
+                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource EditMenuFlyoutPresenterStyle}">
+                        <MenuFlyout.Items>
+                            <MenuFlyoutItem />
+                        </MenuFlyout.Items>
+                    </MenuFlyout>
+                </Grid.ContextFlyout>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.Children>
+                    <PaginatedToggleButton x:Name="ToggleButton"
+                        Row="0"
+                        Height="{StaticResource ToggleWinuiFluentSize}"
+                        Style="{StaticResource ToggleButtonPaginatedStyle}"
+                        Command="{StaticResource AddAdvancedPageCommand}"
+                        IsAdvancedCommand="True"
+                        IsTogglingAllowed="False">
+                        <PaginatedToggleButton.Content>
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <AnimatedIcon
+                                        AccessibilityView="Raw"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        MirroredWhenRightToLeft="False"
+                                        Margin="0,0,4,0"
+                                        Column="0">
+                                        <AnimatedIcon.Height>
+                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Height>
+                                        <AnimatedIcon.Width>
+                                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </AnimatedIcon.Width>
+                                        <AnimatedIcon.State>
+                                            <Binding ElementName="ToggleButton" Path="(muxc:AnimatedIcon.State)" />
+                                        </AnimatedIcon.State>
+                                        <AnimatedIcon.FallbackIconSource>
+                                            <FontIconSource x:Name="FallbackIcon" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                                        </AnimatedIcon.FallbackIconSource>
+                                    </AnimatedIcon>
+                                    <FontIcon
+                                        Column="1"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                        Glyph=""
+                                        MirroredWhenRightToLeft="True"
+                                        AccessibilityView="Raw">
+                                        <FontIcon.FontSize>
+                                            <Binding Path="ChevronSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                                        </FontIcon.FontSize>
+                                    </FontIcon>
+                                </Grid.Children>
+                            </Grid>
+                        </PaginatedToggleButton.Content>
+                    </PaginatedToggleButton>
+                    <Button
+                        Row="1"
+                        IsTabStop="False"
+                        Style="{StaticResource TransparentButtonWinuiFluentStyle}"
+                        IsTextScaleFactorEnabled="False"
+                        AccessibilityView="Raw">
+                        <Button.Content>
+                            <StackPanel Margin="0,8,0,0">
+                                <StackPanel.Children>
+                                    <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                        <TextBlock.ToolTip>
+                                            <ToolTip />
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
+                                    <TextBlock x:Name="StatusText" Style="{StaticResource TitleTextWinuiFluentStyle}">
+                                        <TextBlock.ToolTip>
+                                            <ToolTip />
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="L2FooterWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <Border BorderThickness="0,1,0,0" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" MinHeight="{StaticResource ToggleWinuiFluentSize}">
+                <Border.Child>
+                    <ItemsControl ItemTemplate="{StaticResource QuickActionTemplate}" IsTabStop="False">
+                        <ItemsControl.Visibility>
+                            <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </ItemsControl.Visibility>
+                    </ItemsControl>
+                </Border.Child>
+            </Border>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="L2FooterWinuiFluentBorderlessTemplate">
+        <DataTemplate.Template>
+            <ItemsControl ItemTemplate="{StaticResource QuickActionTemplate}" IsTabStop="False">
+                <ItemsControl.Visibility>
+                    <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </ItemsControl.Visibility>
+            </ItemsControl>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="InstalledInputProfilesCollectionTemplateWinuiFluent">
+        <DataTemplate.Template>
+            <InputSwitcherListWinuiFluent />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="HeaderToggleWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <ToggleSwitch x:Name="HeaderToggleSwitch"
+                AllowFocusWhenDisabled="True"
+                OffContent=""
+                OnContent=""
+                MinWidth="44"
+                FocusVisualMargin="-6,-4,0,-4"
+                Margin="8,0,-4,0">
+                <ToggleSwitch.IsOn>
+                    <Binding Path="Value" Mode="TwoWay" />
+                </ToggleSwitch.IsOn>
+                <ToggleSwitch.IsEnabled>
+                    <Binding Path="IsEnabled" Mode="OneWay" />
+                </ToggleSwitch.IsEnabled>
+            </ToggleSwitch>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="HeaderGroupTemplateWinuiFluent">
+        <DataTemplate.Template>
+            <ContentControl
+                IsTabStop="False"
+                Padding="0,0,8,0"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                ContentTemplate="{StaticResource QuickActionTemplate}">
+                <ContentControl.Visibility>
+                    <Binding Path="Content" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </ContentControl.Visibility>
+            </ContentControl>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="GridViewGroupDesktopWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <GridView
+                VerticalAlignment="Top"
+                Padding="0"
+                MinWidth="{StaticResource GroupTemplateMinWidth}"
+                Margin="24,24,4,-2"
+                SelectionMode="None"
+                IsTabStop="False"
+                VerticalScrollMode="Auto"
+                VerticalScrollBarVisibility="Auto"
+                AccessibilityView="Raw"
+                ItemTemplate="{StaticResource QuickActionTemplate}">
+                <GridView.Visibility>
+                    <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                        <Binding.RelativeSource>
+                            <RelativeSource Mode="Self" />
+                        </Binding.RelativeSource>
+                    </Binding>
+                </GridView.Visibility>
+                <GridView.ItemContainerStyle>
+                    <Style TargetType="GridViewItem" BasedOn="{StaticResource GridViewItemQuickActionStyle}" />
+                </GridView.ItemContainerStyle>
+                <GridView.ItemContainerTransitions>
+                    <TransitionCollection>
+                        <ReorderThemeTransition />
+                    </TransitionCollection>
+                </GridView.ItemContainerTransitions>
+            </GridView>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="FooterButtonWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <Button x:Name="FooterButton" Style="{StaticResource FooterIconButtonWinuiFluentStyle}" Background="#00FFFFFF" IsTextScaleFactorEnabled="True">
+                <Button.Content>
+                    <AnimatedIcon x:Name="FooterButtonIcon"
+                        AccessibilityView="Raw"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        MaxHeight="40"
+                        MaxWidth="40"
+                        MirroredWhenRightToLeft="False">
+                        <AnimatedIcon.Height>
+                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                        </AnimatedIcon.Height>
+                        <AnimatedIcon.Width>
+                            <Binding Path="IconSize" Source="{StaticResource LayoutSettings}" Mode="OneWay" />
+                        </AnimatedIcon.Width>
+                        <AnimatedIcon.State>
+                            <Binding ElementName="FooterButton" Path="(muxc:AnimatedIcon.State)" />
+                        </AnimatedIcon.State>
+                        <AnimatedIcon.FallbackIconSource>
+                            <FontIconSource x:Name="FallbackIcon" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="16" />
+                        </AnimatedIcon.FallbackIconSource>
+                    </AnimatedIcon>
+                </Button.Content>
+            </Button>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_FocusAssist x:Key="FocusAssistIcon" />
+    <QA_Edit x:Key="EditModeIcon" />
+    <DataTemplate x:Key="EaseOfAccessWinuiFluentSettingTile">
+        <DataTemplate.Template>
+            <AccessibleGroupItemContainer>
+                <AccessibleGroupItemContainer.QuickActionContent>
+                    <Grid MinHeight="24" Padding="16,12,0,-24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <TextBlock x:Name="Icon"
+                                Column="0"
+                                FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                FontSize="16"
+                                Margin="0,3,12,0"
+                                AccessibilityView="Raw" />
+                            <StackPanel Column="1">
+                                <StackPanel.Children>
+                                    <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="QuickActionTitle" Mode="OneWay" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" Margin="0,4,0,16">
+                                        <TextBlock.Text>
+                                            <Binding Path="QuickActionStatus" Mode="OneWay" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                            <ToggleSwitch
+                                Column="2"
+                                Style="{StaticResource RightAlignedCompactToggleSwitchStyle}"
+                                VerticalAlignment="Top"
+                                HorizontalContentAlignment="Left"
+                                MinWidth="56"
+                                Margin="12,-10,5,16,0">
+                                <ToggleSwitch.IsOn>
+                                    <Binding Path="Value" Mode="TwoWay" />
+                                </ToggleSwitch.IsOn>
+                                <ToggleSwitch.IsEnabled>
+                                    <Binding Path="IsEnabled" Mode="OneWay" />
+                                </ToggleSwitch.IsEnabled>
+                            </ToggleSwitch>
+                        </Grid.Children>
+                    </Grid>
+                </AccessibleGroupItemContainer.QuickActionContent>
+            </AccessibleGroupItemContainer>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_ColorProfile x:Key="ColorProfileIcon" />
+    <QA_CellularData x:Key="CellularIcon" />
+    <DataTemplate x:Key="CastListTemplate">
+        <DataTemplate.Template>
+            <ConnectableDevicesControl ShowLaunchSettingsLink="False" DeviceType="Cast" />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_Cast x:Key="CastIcon" />
+    <DataTemplate x:Key="CastFooterControl">
+        <DataTemplate.Template>
+            <DisconnectConnectedDeviceControl />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_Brightness x:Key="BrightnessIcon" />
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    <BooleanNegationConverter x:Key="BooleanNegationConverter" />
+    <DataTemplate x:Key="BluetoothListTemplate">
+        <DataTemplate.Template>
+            <ConnectableDevicesControl ShowLaunchSettingsLink="False" DeviceType="Bluetooth" />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_Bluetooth x:Key="BluetoothIcon" />
+    <DataTemplate x:Key="BatteryWinuiFluentTemplate">
+        <DataTemplate.Template>
+            <Button Style="{StaticResource IconButtonWinuiFluentStyle}">
+                <Button.ToolTip>
+                    <Binding Path="QuickActionStatus" />
+                </Button.ToolTip>
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Children>
+                            <TextBlock x:Name="Icon" Margin="0,0,4,0" VerticalAlignment="Center" FontFamily="{ThemeResource SymbolThemeFontFamily}" AccessibilityView="Raw">
+                                <TextBlock.Text>
+                                    <Binding Path="ActiveBaseGlyph2" Mode="OneWay" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <TextBlock FontSize="12" FontFamily="{ThemeResource ContentControlThemeFontFamily}" AccessibilityView="Raw">
+                                <TextBlock.Text>
+                                    <Binding Path="RemainingChargeValue" Converter="{StaticResource FormatResourceStringConverter}" ConverterParameter="PercentFormat" Mode="OneWay" />
+                                </TextBlock.Text>
+                                <TextBlock.Visibility>
+                                    <Binding Path="ShowPercentage" Converter="{StaticResource BooleanToVisibilityConverter}" Mode="OneWay" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <QA_BatterySaver x:Key="BatterySaverIcon" />
+    <QA_All_Settings x:Key="AllSettingsIcon" />
+    <QA_AirplaneMode x:Key="AirplaneModeIcon" />
+    <QA_Accessibility x:Key="AccessibilityIcon" />
+</ResourceDictionary>

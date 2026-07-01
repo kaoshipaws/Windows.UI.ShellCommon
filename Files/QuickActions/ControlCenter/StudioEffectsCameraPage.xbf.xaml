@@ -1,0 +1,80 @@
+<Page x:Name="StudioEffectsCameraPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:qa="using:QuickActions"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    x:Class="QuickActions.ControlCenter.StudioEffectsCameraPage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceStringConverter x:Key="ResourceStringConverter" />
+            <CameraAppTextConverter x:Key="CameraAppTextConverter" />
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ScrollViewer.Content>
+                <Grid MinWidth="358">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid Row="0" HorizontalAlignment="Center" Margin="0,4,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="CameraAppText"
+                                    Column="0"
+                                    LiveSetting="Polite"
+                                    TextAlignment="Center"
+                                    Foreground="{ThemeResource LinkForegroundBrush}"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                                    <TextBlock.HelpText>
+                                        <Binding Path="QuickActionCameraAppUseInfoBubbleHelpText" Converter="{StaticResource ResourceStringConverter}" />
+                                    </TextBlock.HelpText>
+                                    <TextBlock.Text>
+                                        <Binding Path="CameraInUseAppName" Converter="{StaticResource CameraAppTextConverter}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock x:Uid="QuickAction_CameraAppUse_InfoBubble"
+                                    Column="1"
+                                    Text=""
+                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                    AccessibilityView="Raw"
+                                    FontSize="16"
+                                    VerticalAlignment="Center"
+                                    Margin="8,2,0,0">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsMepCameraInUse" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                            </Grid.Children>
+                        </Grid>
+                        <StudioEffectsCameraPreviewMediaPlayer
+                            Row="1"
+                            FriendlyName="Microsoft.QuickAction.CameraPreview"
+                            Height="192"
+                            Width="328"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <StudioEffectsCameraPreviewMediaPlayer.VideoDeviceId>
+                                <Binding Path="VideoDeviceId" />
+                            </StudioEffectsCameraPreviewMediaPlayer.VideoDeviceId>
+                        </StudioEffectsCameraPreviewMediaPlayer>
+                        <StudioEffectsDropdown x:Uid="QuickAction_BackgroundBlur_Description" Row="2" FriendlyName="Microsoft.QuickAction.BackgroundBlur" VerticalAlignment="Top" Margin="0,8,0,4" />
+                        <StudioEffectsDropdown x:Uid="QuickAction_EyeGazeCorrection_Description" Row="3" FriendlyName="Microsoft.QuickAction.EyeGazeCorrection" VerticalAlignment="Top" />
+                        <StudioEffectsToggle x:Uid="QuickAction_AutomaticFraming_Description" Row="4" FriendlyName="Microsoft.QuickAction.AutomaticFraming" VerticalAlignment="Top" Margin="0,0,0,12" />
+                    </Grid.Children>
+                </Grid>
+            </ScrollViewer.Content>
+        </ScrollViewer>
+    </Page.Content>
+</Page>

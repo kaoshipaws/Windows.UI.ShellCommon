@@ -1,0 +1,1 @@
+Select and drag on image to add an ink stroke. Select this button again to change ink properties.

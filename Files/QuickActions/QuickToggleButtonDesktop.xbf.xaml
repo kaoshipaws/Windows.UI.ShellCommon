@@ -1,0 +1,159 @@
+<UserControl x:Name="QuickActionUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuickActions"
+    xmlns:vm="using:QuickActions.ViewModel"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="QuickActions.QuickToggleButtonDesktop"
+    Background="#00FFFFFF">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <Thickness x:Key="ToggleButtonRevealBorderThemeThickness" Value="1" />
+                    <SolidColorBrush x:Key="ToggleButtonRevealBackgroundCheckedDisabled" Color="{ThemeResource SystemListAccentLowColor}" />
+                    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedDisabled" Color="{ThemeResource SystemAltMediumLowColor}" />
+                    <Thickness x:Key="QuickActionTogglePadding" Value="3,7,0,3" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <Thickness x:Key="ToggleButtonRevealBorderThemeThickness" Value="1" />
+                    <Thickness x:Key="QuickActionTogglePadding" Value="3,7,0,3" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <Thickness x:Key="ToggleButtonRevealBorderThemeThickness" Value="2" />
+                    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedDisabled" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <Thickness x:Key="QuickActionTogglePadding" Value="2,6,0,2" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <VisibleWhenEmptyStringConverter x:Key="VisibleWhenEmptyStringConverter" />
+            <Storyboard x:Name="UncheckStoryboard" x:Key="UncheckStoryboard">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Off">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="0,083" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,5" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+            <Storyboard x:Name="UncheckStoryboardNoAnimations" x:Key="UncheckStoryboardNoAnimations">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Off">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+            <Style x:Key="QuickActionToggleStyle" TargetType="ToggleButton" BasedOn="{StaticResource ToggleButtonRevealStyle}">
+                <Setter Property="Padding" Value="{ThemeResource QuickActionTogglePadding}" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+            </Style>
+            <CollapsedWhenEmptyStringConverter x:Key="CollapsedWhenEmptyStringConverter" />
+            <Storyboard x:Name="CheckStoryboard" x:Key="CheckStoryboard">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="On">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="0,083" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,5" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+            <Storyboard x:Name="CheckStoryboardNoAnimations" x:Key="CheckStoryboardNoAnimations">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="On">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <AccessibleToggleButton x:Name="ToggleButton" Style="{StaticResource QuickActionToggleStyle}">
+            <AccessibleToggleButton.IsTogglingAllowed>
+                <Binding Path="IsToggleable" />
+            </AccessibleToggleButton.IsTogglingAllowed>
+            <AccessibleToggleButton.IsChecked>
+                <Binding Path="QuickActionIsActive" Mode="TwoWay" />
+            </AccessibleToggleButton.IsChecked>
+            <AccessibleToggleButton.AccessibilityView>
+                <Binding Path="(AutomationProperties.AccessibilityView)" ElementName="QuickActionUserControl" />
+            </AccessibleToggleButton.AccessibilityView>
+            <AccessibleToggleButton.Content>
+                <Grid>
+                    <Grid.Children>
+                        <TextBlock x:Name="Icon" FontFamily="Segoe MDL2 Assets" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        <TextBlock x:Name="On" x:Uid="QuickActionOnMessage" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0" Style="{StaticResource CaptionTextBlockStyle}" />
+                        <TextBlock x:Name="Off" x:Uid="QuickActionOffMessage" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0" Style="{StaticResource CaptionTextBlockStyle}" />
+                        <TextBlock x:Name="TitleText"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            MaxLines="2"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextTrimming="Clip"
+                            IsTextScaleFactorEnabled="False">
+                            <TextBlock.Text>
+                                <Binding Path="QuickActionTitle" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="QuickActionStatus" Converter="{StaticResource VisibleWhenEmptyStringConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock x:Name="StatusText"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            MaxLines="2"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextTrimming="Clip"
+                            IsTextScaleFactorEnabled="False">
+                            <TextBlock.Text>
+                                <Binding Path="QuickActionStatus" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="QuickActionStatus" Converter="{StaticResource CollapsedWhenEmptyStringConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </AccessibleToggleButton.Content>
+        </AccessibleToggleButton>
+    </UserControl.Content>
+</UserControl>

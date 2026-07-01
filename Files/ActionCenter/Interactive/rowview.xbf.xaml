@@ -1,0 +1,150 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="ActionCenter.RowView">
+    <UserControl.Resources>
+        <NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid VerticalAlignment="Top" HorizontalAlignment="Stretch">
+            <Grid.Visibility>
+                <Binding Path="BaseProperties.Visible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+            </Grid.Visibility>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <StackPanel HorizontalAlignment="Stretch">
+                    <StackPanel.Children>
+                        <TextBlock x:Name="Label" Foreground="{ThemeResource ForegroundBaseHighBrush}" Style="{StaticResource LocBodyTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="Label" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="Label" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="EditPanel" Row="1">
+                    <StackPanel.Visibility>
+                        <Binding Path="Edit" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <EditView>
+                            <EditView.DataContext>
+                                <Binding Path="Edit" />
+                            </EditView.DataContext>
+                        </EditView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="TreePanel" Row="1">
+                    <StackPanel.Visibility>
+                        <Binding Path="Tree" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TreeView>
+                            <TreeView.DataContext>
+                                <Binding Path="Tree" />
+                            </TreeView.DataContext>
+                        </TreeView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="PickerPanel" Row="1">
+                    <StackPanel.Visibility>
+                        <Binding Path="Picker" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <PickerView>
+                            <PickerView.DataContext>
+                                <Binding Path="Picker" />
+                            </PickerView.DataContext>
+                        </PickerView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="ImagePanel" Row="1">
+                    <StackPanel.Visibility>
+                        <Binding Path="Image" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <ImageView>
+                            <ImageView.DataContext>
+                                <Binding Path="Image" />
+                            </ImageView.DataContext>
+                        </ImageView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="VerbPanel" Row="1" HorizontalAlignment="Stretch">
+                    <StackPanel.Visibility>
+                        <Binding Path="Verbs" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <VerbRowView>
+                            <VerbRowView.DataContext>
+                                <Binding Path="Verbs" />
+                            </VerbRowView.DataContext>
+                        </VerbRowView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="RatingPanel" Row="1">
+                    <StackPanel.Visibility>
+                        <Binding Path="Rating" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <RatingView>
+                            <RatingView.DataContext>
+                                <Binding Path="Rating" />
+                            </RatingView.DataContext>
+                        </RatingView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="ProgressPanel" Row="1">
+                    <StackPanel.Visibility>
+                        <Binding Path="Progress" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <ProgressView>
+                            <ProgressView.DataContext>
+                                <Binding Path="Progress" />
+                            </ProgressView.DataContext>
+                        </ProgressView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="CardPanel" Row="1">
+                    <StackPanel.Visibility>
+                        <Binding Path="Card" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <CardView>
+                            <CardView.DataContext>
+                                <Binding Path="Card" />
+                            </CardView.DataContext>
+                        </CardView>
+                    </StackPanel.Children>
+                </StackPanel>
+                <DeferredElement>
+                    <StackPanel x:Name="CameraPanel" Row="1">
+                        <StackPanel.Visibility>
+                            <Binding Path="CameraPreview" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <CameraPreviewView>
+                                <CameraPreviewView.DataContext>
+                                    <Binding Path="CameraPreview" />
+                                </CameraPreviewView.DataContext>
+                            </CameraPreviewView>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </DeferredElement>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

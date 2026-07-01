@@ -1,0 +1,465 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="ActionCenter.ToastView"
+    UseSystemFocusVisuals="True"
+    IsTabStop="True">
+    <UserControl.Resources>
+        <FontIconSource x:Key="SwipeItemTurnOffIcon" Glyph="" />
+        <FontIconSource x:Key="SwipeItemManageIcon" Glyph="" />
+        <FontIconSource x:Key="SwipeItemClearIcon" Glyph="" />
+        <ControlTemplate x:Key="SwipeControlControlTemplate" TargetType="ContentControl">
+            <ControlTemplate.Template>
+                <ListViewItem
+                    MinHeight="0"
+                    MinWidth="0"
+                    Padding="0"
+                    Background="#00FFFFFF"
+                    BorderBrush="#00FFFFFF"
+                    BorderThickness="0"
+                    IsTabStop="False"
+                    AccessibilityView="Raw">
+                    <ListViewItem.Resources>
+                        <Boolean x:Key="ListViewItemSelectionCheckMarkVisualEnabled" Value="False" />
+                        <Double x:Key="ListViewItemRevealBorderThemeThickness" Value="0" />
+                        <SolidColorBrush x:Key="ListViewItemRevealBorderBrush" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemRevealBackground" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemPlaceholderBackground" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemForeground" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemForegroundPressed" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemFocusVisualSecondaryBrush" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemFocusVisualPrimaryBrush" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemFocusSecondaryBorderBrush" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemFocusBorderBrush" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemDragForeground" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemDragBackground" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemCheckBrush" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemCheckBoxBrush" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemBackground" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#00FFFFFF" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#00FFFFFF" />
+                    </ListViewItem.Resources>
+                    <ListViewItem.Content>
+                        <Border Background="{TemplateBinding Background}">
+                            <Border.Child>
+                                <SwipeControl x:Name="ContentSwipeControl" LeftItems="{StaticResource NotificationSwipeItemsLeft}">
+                                    <SwipeControl.Content>
+                                        <ContentPresenter />
+                                    </SwipeControl.Content>
+                                </SwipeControl>
+                            </Border.Child>
+                        </Border>
+                    </ListViewItem.Content>
+                </ListViewItem>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <SwipeItems x:Key="NotificationSwipeItemsRight" Mode="Reveal">
+            <SwipeItem x:Uid="NotificationSwipeItemManage" IconSource="{StaticResource SwipeItemManageIcon}" />
+            <SwipeItem x:Uid="NotificationSwipeItemTurnOff" IconSource="{StaticResource SwipeItemTurnOffIcon}" />
+        </SwipeItems>
+        <SwipeItems x:Key="NotificationSwipeItemsLeft" Mode="Execute">
+            <SwipeItem x:Uid="NotificationSwipeItemDismiss" IconSource="{StaticResource SwipeItemClearIcon}" />
+        </SwipeItems>
+        <NonemptyStringToVisibilityConverter x:Key="NonemptyStringToVisibilityConverter" />
+        <NonemptyStringToAccessibilityViewConverter x:Key="NonemptyStringToAccessibilityViewConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <BooleanToUniformThicknessConverter x:Key="BooleanToUniformThicknessConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="MainGrid" MinHeight="52" RenderTransformOrigin="0.5,0.5">
+            <Grid.Projection>
+                <PlaneProjection />
+            </Grid.Projection>
+            <Grid.RenderTransform>
+                <CompositeTransform />
+            </Grid.RenderTransform>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="StateMachine">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="Activated" />
+                        <VisualTransition To="ActivatedInteractive" />
+                        <VisualTransition To="ActivatedInteractive_Dismiss" />
+                        <VisualTransition To="ActivatedInteractive_Delete" />
+                        <VisualTransition To="ActivatedInteractive_Favorite" />
+                        <VisualTransition To="Dismissed" />
+                        <VisualTransition To="Decayed" />
+                        <VisualTransition To="CancelingDrag" />
+                        <VisualTransition From="CancelingDrag" />
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Focused">
+                            <VisualState.Setters>
+                                <Setter Target="SettingsButton.Opacity" Value="1.0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Visible" />
+                        <VisualState x:Name="Pressed" />
+                        <VisualState x:Name="Activated" />
+                        <VisualState x:Name="StickyActivated" />
+                        <VisualState x:Name="StickyActivatedInteractive" />
+                        <VisualState x:Name="ActivatedInteractive" />
+                        <VisualState x:Name="ActivatedInteractive_Dismiss" />
+                        <VisualState x:Name="ActivatedInteractive_Delete" />
+                        <VisualState x:Name="ActivatedInteractive_Favorite" />
+                        <VisualState x:Name="Decayed" />
+                        <VisualState x:Name="Dragging" />
+                        <VisualState x:Name="CancelingDrag" />
+                        <VisualState x:Name="Dismissed" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="AcrylicStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="RevealGrid.Background" Value="Transparent" />
+                                <Setter Target="MainGridContent.Background" Value="Transparent" />
+                                <Setter Target="MessageText.Foreground" Value="{ThemeResource ForegroundBaseHighBrush}" />
+                                <Setter Target="AttributionText.Foreground" Value="{ThemeResource ForegroundBaseHighBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="RevealGrid.Background" Value="{ThemeResource SystemControlAcrylicElementBrush}" />
+                                <Setter Target="MainGridContent.Background" Value="{ThemeResource SystemControlAcrylicElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="RevealGrid.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                                <Setter Target="MainGridContent.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="SubgroupTitleTextColorStateGroup">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="SubgroupTitleTextNormal" />
+                        <VisualState x:Name="SubgroupTitleTextAccentColored">
+                            <VisualState.StateTriggers>
+                                <StateTrigger>
+                                    <StateTrigger.IsActive>
+                                        <Binding Path="SubgroupTitleAccentColored" />
+                                    </StateTrigger.IsActive>
+                                </StateTrigger>
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="SubgroupTitleText.Style" Value="{StaticResource LocSubtitleTextBlockStyle}" />
+                                <Setter Target="SubgroupTitleText.Foreground" Value="{ThemeResource ForegroundAccentBrush}" />
+                                <Setter Target="SubgroupTitleText.Margin" Value="0, 0, 0, 16" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="TitleTextColorStateGroup">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="TitleTextNormal" />
+                        <VisualState x:Name="TitleTextAccentColored">
+                            <VisualState.StateTriggers>
+                                <StateTrigger>
+                                    <StateTrigger.IsActive>
+                                        <Binding Path="TitleAccentColored" />
+                                    </StateTrigger.IsActive>
+                                </StateTrigger>
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="TitleText.Style" Value="{StaticResource LocSubtitleTextBlockStyle}" />
+                                <Setter Target="TitleText.Foreground" Value="{ThemeResource ForegroundAccentBrush}" />
+                                <Setter Target="TitleText.Margin" Value="0, -4, 0, 0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="ContentLayoutGroup">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="DefaultLayout" />
+                        <VisualState x:Name="SubgroupTitleVisibleLayout">
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="SubgroupTitleText.(Grid.ColumnSpan)" Value="2" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="SubgroupTitleWithAppLogoLayout">
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="SubgroupTitleText.(Grid.Column)" Value="1" />
+                                <Setter Target="ImageGrid.(Grid.Row)" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <OpenTemplateContentControl x:Name="MainGridContent" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False" AccessibilityView="Raw">
+                    <OpenTemplateContentControl.AutomationId>
+                        <NullExtension />
+                    </OpenTemplateContentControl.AutomationId>
+                    <OpenTemplateContentControl.Content>
+                        <Grid x:Name="RevealGrid" VerticalAlignment="Stretch">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" MaxHeight="275" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Border x:Name="ToastBorder" RowSpan="3" BorderBrush="{ThemeResource ForegroundTransparentButtonTextBrush}" BorderThickness="1" />
+                                <Border RowSpan="3" BorderBrush="{ThemeResource NotificationRevealBorderBrush}" BorderThickness="{ThemeResource ListViewItemRevealBorderThemeThickness}" />
+                                <Grid x:Name="ToastGrid" Padding="16" VerticalAlignment="Top" Background="#00FFFFFF">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Image x:Name="StandardHeroImage"
+                                            ColumnSpan="2"
+                                            Stretch="UniformToFill"
+                                            FlowDirection="LeftToRight"
+                                            MaxHeight="180"
+                                            Margin="-15,-15,-15,15" />
+                                        <Grid x:Name="ToastTitleBar" Row="1" Column="0" ColumnSpan="2" Padding="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Border x:Name="AppLogoBorder" Column="0" Width="16" Height="16" BorderThickness="{ThemeResource BorderImageThickness}">
+                                                    <Border.Padding>
+                                                        <Binding Path="ShowImageBackground" Converter="{StaticResource BooleanToUniformThicknessConverter}" ConverterParameter="{StaticResource PlatedAppLogoPadding}" />
+                                                    </Border.Padding>
+                                                    <Border.Background>
+                                                        <Binding Path="ImageBackgroundBrush" />
+                                                    </Border.Background>
+                                                    <Border.Child>
+                                                        <Image x:Name="AppLogo" Stretch="UniformToFill" />
+                                                    </Border.Child>
+                                                </Border>
+                                                <TextBlock x:Name="SenderName"
+                                                    Margin="8,0,0,4"
+                                                    Column="1"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource LocCaptionTextBlockStyle}"
+                                                    TextWrapping="NoWrap"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <Grid x:Name="AuxAreaPanel" Column="2" IsHitTestVisible="True">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <Button x:Name="SettingsButton" x:Uid="AC_NotificationCenter_Item_Settings" Column="0" Opacity="0" Style="{StaticResource HorizontalGlyphButtonStyle}">
+                                                            <Button.Content>
+                                                                <TextBlock Style="{StaticResource GlyphTextBlockStyle}" Text="" />
+                                                            </Button.Content>
+                                                        </Button>
+                                                        <Button x:Name="DismissButton" x:Uid="AC_ToastCenter_Toast_Decay" Column="1" Style="{StaticResource HorizontalGlyphButtonStyle}">
+                                                            <Button.Content>
+                                                                <TextBlock x:Name="DismissTextBlock" Style="{StaticResource GlyphTextBlockStyle}" Text="" />
+                                                            </Button.Content>
+                                                        </Button>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <TextBlock x:Name="SubgroupTitleText"
+                                            Column="0"
+                                            Row="2"
+                                            Style="{StaticResource LocBaseTextBlockStyle}"
+                                            Margin="0,4,0,16"
+                                            Foreground="{ThemeResource ForegroundBaseHighBrush}"
+                                            MaxLines="3"
+                                            TextTrimming="Clip"
+                                            TextWrapping="Wrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="SubgroupTitle" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Name>
+                                                <Binding Path="SubgroupTitle" />
+                                            </TextBlock.Name>
+                                            <TextBlock.Visibility>
+                                                <Binding Path="SubgroupTitle" Converter="{StaticResource NonemptyStringToVisibilityConverter}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                        <Grid x:Name="ImageGrid" Column="0" Row="3">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition MaxHeight="76" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <Border x:Name="StandardImageBorder"
+                                                    Width="60"
+                                                    Height="60"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    BorderThickness="{ThemeResource BorderImageThickness}"
+                                                    Margin="0,0,16,0"
+                                                    BorderBrush="{ThemeResource ForegroundTransparentButtonTextBrush}">
+                                                    <Border.Visibility>
+                                                        <Binding Path="StandardImageVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </Border.Visibility>
+                                                    <Border.Child>
+                                                        <Image x:Name="StandardImage" Stretch="UniformToFill">
+                                                            <Image.Name>
+                                                                <Binding Path="ImageAlt" />
+                                                            </Image.Name>
+                                                            <Image.AccessibilityView>
+                                                                <Binding Path="ImageAlt" Converter="{StaticResource NonemptyStringToAccessibilityViewConverter}" />
+                                                            </Image.AccessibilityView>
+                                                            <Image.Source>
+                                                                <Binding Path="Image" />
+                                                            </Image.Source>
+                                                            <Image.Visibility>
+                                                                <Binding Path="StandardImageVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </Image.Visibility>
+                                                        </Image>
+                                                    </Border.Child>
+                                                </Border>
+                                                <Ellipse x:Name="PersonableImageBorder"
+                                                    Width="60"
+                                                    Height="60"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,12,16,0"
+                                                    FlowDirection="LeftToRight"
+                                                    Fill="{ThemeResource AppLogoOverrideBackgroundBrush}">
+                                                    <Ellipse.Visibility>
+                                                        <Binding Path="PersonableImageVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </Ellipse.Visibility>
+                                                </Ellipse>
+                                                <Ellipse x:Name="PersonableImage"
+                                                    Width="60"
+                                                    Height="60"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,16,0"
+                                                    FlowDirection="LeftToRight"
+                                                    StrokeThickness="{ThemeResource EllipseImageStokeThickness}"
+                                                    Stroke="{ThemeResource ForegroundTransparentButtonTextBrush}">
+                                                    <Ellipse.Name>
+                                                        <Binding Path="ImageAlt" />
+                                                    </Ellipse.Name>
+                                                    <Ellipse.Visibility>
+                                                        <Binding Path="PersonableImageVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </Ellipse.Visibility>
+                                                    <Ellipse.Fill>
+                                                        <ImageBrush Stretch="UniformToFill">
+                                                            <ImageBrush.ImageSource>
+                                                                <Binding Path="Image" />
+                                                            </ImageBrush.ImageSource>
+                                                        </ImageBrush>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <StackPanel x:Name="MainContent" Column="1" Row="3" VerticalAlignment="Top" Margin="0,4,0,5">
+                                            <StackPanel.Children>
+                                                <TextBlock x:Name="TitleText" Style="{StaticResource LocBaseTextBlockStyle}" Foreground="{ThemeResource ForegroundBaseHighBrush}" TextTrimming="Clip" TextWrapping="Wrap">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="Title" />
+                                                    </TextBlock.Text>
+                                                    <TextBlock.Name>
+                                                        <Binding Path="Title" />
+                                                    </TextBlock.Name>
+                                                    <TextBlock.MaxLines>
+                                                        <Binding Path="TitleMaxLinesExpanded" />
+                                                    </TextBlock.MaxLines>
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="Title" Converter="{StaticResource NonemptyStringToVisibilityConverter}" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <TextBlock x:Name="MessageText" Style="{StaticResource LocBodyTextBlockStyle}" Foreground="{ThemeResource ForegroundBaseMediumBrush}" TextTrimming="Clip" TextWrapping="Wrap">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="Content" />
+                                                    </TextBlock.Text>
+                                                    <TextBlock.Name>
+                                                        <Binding Path="Content" />
+                                                    </TextBlock.Name>
+                                                    <TextBlock.MaxLines>
+                                                        <Binding Path="ContentMaxLinesExpanded" />
+                                                    </TextBlock.MaxLines>
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="MessageTextVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <TextBlock x:Name="AttributionText"
+                                                    Style="{StaticResource LocCaptionTextBlockStyle}"
+                                                    Margin="0,3,0,0"
+                                                    Foreground="{ThemeResource ForegroundBaseMediumBrush}"
+                                                    TextTrimming="Clip"
+                                                    TextWrapping="Wrap">
+                                                    <TextBlock.MaxLines>
+                                                        <Binding Path="AttributionMaxLinesExpanded" />
+                                                    </TextBlock.MaxLines>
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="Attribution" Converter="{StaticResource NonemptyStringToVisibilityConverter}" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="HeaderInteractiveGrid" Margin="16,0" Row="1" VerticalAlignment="Top">
+                                    <Grid.Children>
+                                        <InteractiveView x:Name="HeaderInteractiveView" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="InteractiveGrid" Margin="16,0" Row="2" VerticalAlignment="Top">
+                                    <Grid.Visibility>
+                                        <Binding Path="Expanded" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <InteractiveView x:Name="InteractiveView" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </OpenTemplateContentControl.Content>
+                </OpenTemplateContentControl>
+                <DeferredElement>
+                    <MediaElement x:Name="ToastAudioElement" Visibility="Collapsed">
+                        <MediaElement.AudioCategory>
+                            <Binding Path="XamlAudioClassification" />
+                        </MediaElement.AudioCategory>
+                        <MediaElement.IsLooping>
+                            <Binding Path="LoopAudio" />
+                        </MediaElement.IsLooping>
+                        <MediaElement.Volume>
+                            <Binding Path="AudioVolume" />
+                        </MediaElement.Volume>
+                    </MediaElement>
+                </DeferredElement>
+            </Grid.Children>
+            <Grid.AttachedFlyout>
+                <DeferredElement>
+                    <MenuFlyout x:Name="NotificationMenuFlyout">
+                        <MenuFlyout.MenuFlyoutPresenterStyle>
+                            <Style TargetType="MenuFlyoutPresenter">
+                                <Setter Property="MaxWidth" Value="1000" />
+                            </Style>
+                        </MenuFlyout.MenuFlyoutPresenterStyle>
+                        <MenuFlyout.Items>
+                            <MenuFlyoutItem x:Name="GoToNotificationSettingsMenuItem" x:Uid="GoToNotificationSettings" />
+                            <MenuFlyoutItem x:Name="TurnOffNotificationsMenuItem" />
+                        </MenuFlyout.Items>
+                    </MenuFlyout>
+                </DeferredElement>
+            </Grid.AttachedFlyout>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

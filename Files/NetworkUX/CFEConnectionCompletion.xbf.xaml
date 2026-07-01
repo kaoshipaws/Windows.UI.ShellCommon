@@ -1,0 +1,37 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEConnectionCompletion">
+    <UserControl.Content>
+        <StackPanel Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Visibility>
+                <Binding Path="ConnectionCompletion.HasError" Converter="{StaticResource BooleanToVisibilityConverter}" />
+            </StackPanel.Visibility>
+            <StackPanel.Children>
+                <TextBlock x:Name="ErrorMessageLabel" VerticalAlignment="Center" Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="ConnectionCompletion.ErrorMessage" Converter="{StaticResource ResourceLoaderConverter}" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="ConnectionCompletion.HasError" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock VerticalAlignment="Center" Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="ConnectionCompletion.CustomErrorText" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="ConnectionCompletion.HasCustomError" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <Button x:Name="CloseButton" x:Uid="CloseButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                    <Button.Command>
+                        <Binding Path="ConnectionCompletion.Action" />
+                    </Button.Command>
+                </Button>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

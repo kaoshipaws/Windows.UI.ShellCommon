@@ -1,0 +1,1 @@
+Can’t pair with your device over Bluetooth. Try pairing again.

@@ -1,0 +1,16 @@
+<QuickActionLayout xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:cc="using:QuickActions.ControlCenter" xmlns:qa="using:QuickActions.ViewModel">
+    <QuickActionLayout.Groups>
+        <QuickActionGroup Name="BluetoothPairing" CustomTemplateKey="SingleItemGroupTemplateLite">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Bluetooth" CustomTemplateKey="BluetoothPairingLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Groups>
+    <QuickActionLayout.Footer>
+        <QuickActionGroup Name="MoreSettings" CustomTemplateKey="L2FooterTemplateLite">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel x:Uid="MoreSettingsLinkBluetooth" FriendlyName="Microsoft.QuickAction.Bluetooth" CustomTemplateKey="L2FooterLinkLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Footer>
+</QuickActionLayout>

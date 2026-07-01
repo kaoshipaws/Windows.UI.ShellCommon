@@ -1,0 +1,696 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:util="using:SharedUtilities" xmlns:v="using:MtcUvc.View">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <Double x:Key="VolumeControl_Opacity_Disabled" Value="0,15" />
+            <Double x:Key="UnmutedGlyphBarsPressedOpacity" Value="0,3" />
+            <Double x:Key="UnmutedGlyphBarsNormalOpacity" Value="0,24" />
+            <Double x:Key="UnmutedGlyphBarsHoverOpacity" Value="0,27" />
+            <Double x:Key="MutedGlyphHoverOpacity" Value="0,9" />
+            <SolidColorBrush x:Key="Brush_VolumeSlider_Fill_Disabled" Color="{StaticResource SystemChromeBlackHighColor}" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_Rest" Color="{StaticResource SystemChromeBlackHighColor}" Opacity="{StaticResource UnmutedGlyphBarsNormalOpacity}" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_Pressed" Color="{StaticResource SystemChromeBlackHighColor}" Opacity="{StaticResource UnmutedGlyphBarsPressedOpacity}" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_PointerOver" Color="{StaticResource SystemChromeBlackHighColor}" Opacity="{StaticResource UnmutedGlyphBarsHoverOpacity}" />
+            <SolidColorBrush x:Key="Brush_UIBorder" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Foreground_Selected" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Foreground_PointerOver" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_Selected" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_Pressed" Color="{ThemeResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_PointerOver" Color="{ThemeResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_Rest" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_Pressed" Color="{StaticResource SystemAltMediumLowColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_PointerOver" Color="{StaticResource SystemAltMediumColor}" />
+            <SolidColorBrush x:Key="Brush_ScrollBar_Track_Fill" Color="{StaticResource SystemAltLowColor}" />
+            <SolidColorBrush x:Key="Brush_MuteGlyph_Foreground_Rest" Color="{StaticResource SystemBaseMediumHighColor}" />
+            <SolidColorBrush x:Key="Brush_MuteGlyph_Foreground_PointerOver" Color="{StaticResource SystemChromeBlackHighColor}" Opacity="{StaticResource MutedGlyphHoverOpacity}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <Double x:Key="VolumeControl_Opacity_Disabled" Value="0,15" />
+            <Double x:Key="UnmutedGlyphBarsPressedOpacity" Value="0,3" />
+            <Double x:Key="UnmutedGlyphBarsNormalOpacity" Value="0,24" />
+            <Double x:Key="UnmutedGlyphBarsHoverOpacity" Value="0,27" />
+            <Double x:Key="MutedGlyphHoverOpacity" Value="0,9" />
+            <SolidColorBrush x:Key="Brush_VolumeSlider_Fill_Disabled" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_Rest" Color="{StaticResource SystemChromeWhiteColor}" Opacity="{StaticResource UnmutedGlyphBarsNormalOpacity}" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_Pressed" Color="{StaticResource SystemChromeWhiteColor}" Opacity="{StaticResource UnmutedGlyphBarsPressedOpacity}" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_PointerOver" Color="{StaticResource SystemChromeWhiteColor}" Opacity="{StaticResource UnmutedGlyphBarsHoverOpacity}" />
+            <SolidColorBrush x:Key="Brush_UIBorder" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Foreground_Selected" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Foreground_PointerOver" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_Selected" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_Pressed" Color="{ThemeResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_PointerOver" Color="{ThemeResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_Rest" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_Pressed" Color="{StaticResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_PointerOver" Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="Brush_ScrollBar_Track_Fill" Color="{StaticResource SystemAltLowColor}" />
+            <SolidColorBrush x:Key="Brush_MuteGlyph_Foreground_Rest" Color="{StaticResource SystemBaseMediumHighColor}" />
+            <SolidColorBrush x:Key="Brush_MuteGlyph_Foreground_PointerOver" Color="{StaticResource SystemChromeWhiteColor}" Opacity="{StaticResource MutedGlyphHoverOpacity}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <Double x:Key="VolumeControl_Opacity_Disabled" Value="1" />
+            <SolidColorBrush x:Key="Brush_VolumeSlider_Fill_Disabled" Color="{StaticResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_Rest" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_Pressed" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="Brush_UnmutedGlyphBars_Foreground_PointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="Brush_UIBorder" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Foreground_Selected" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Foreground_PointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_Selected" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_Pressed" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_ViewItem_Background_PointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_Rest" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_Pressed" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Brush_SpeakerList_Background_PointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Brush_ScrollBar_Track_Fill" Color="{StaticResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="Brush_MuteGlyph_Foreground_Rest" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="Brush_MuteGlyph_Foreground_Pressed" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Brush_MuteGlyph_Foreground_PointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="VolumeSlider" TargetType="Slider">
+        <Setter Property="Background" Value="{ThemeResource SystemControlForegroundBaseMediumLowBrush}" />
+        <Setter Property="IsThumbToolTipEnabled" Value="False" />
+        <Setter Property="Foreground" Value="{ThemeResource LinkBrush}" />
+        <Setter Property="Width" Value="232" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <ControlTemplate.Template>
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.Resources>
+                                <Style x:Key="SliderThumbStyle" TargetType="Thumb">
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Background" Value="{ThemeResource SystemControlForegroundAccentBrush}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <ControlTemplate.Template>
+                                                    <Border Background="{TemplateBinding Background}" CornerRadius="4" />
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="HorizontalThumb.Background" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="HorizontalThumb.Background" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="HorizontalDecreaseRect.Fill" Value="{ThemeResource Brush_VolumeSlider_Fill_Disabled}" />
+                                                <Setter Target="HorizontalTrackRect.Fill" Value="{ThemeResource Brush_VolumeSlider_Fill_Disabled}" />
+                                                <Setter Target="HorizontalThumb.Background" Value="{ThemeResource Brush_VolumeSlider_Fill_Disabled}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid x:Name="SliderContainer" Background="#00FFFFFF" Row="1" IsTemplateFocusTarget="True">
+                                    <Grid.Children>
+                                        <Grid x:Name="HorizontalTemplate" MinHeight="44">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="18" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="18" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="HorizontalTrackRect" Fill="{TemplateBinding Background}" Height="{ThemeResource SliderTrackThemeHeight}" Row="1" ColumnSpan="3" />
+                                                <Rectangle x:Name="HorizontalDecreaseRect" Fill="{TemplateBinding Foreground}" Row="1" />
+                                                <Thumb x:Name="HorizontalThumb"
+                                                    Background="{ThemeResource SystemControlForegroundAccentBrush}"
+                                                    Style="{StaticResource SliderThumbStyle}"
+                                                    DataContext="{TemplateBinding Value}"
+                                                    Height="24"
+                                                    Width="8"
+                                                    Row="0"
+                                                    RowSpan="3"
+                                                    Column="1"
+                                                    AccessibilityView="Raw" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="VolumeLevelLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource LocTitleTextBlockStyle}">
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundBaseHighBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="NumeralAlignment" Value="Tabular" />
+        <Setter Property="TextTrimming" Value="Clip" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="LineStackingStrategy" Value="MaxHeight" />
+    </Style>
+    <FontFamily x:Key="TypeRampFontFamily" Value="Segoe UI" />
+    <Style x:Key="TitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontWeight" Value="{StaticResource TitleFontWeight}" />
+        <Setter Property="FontSize" Value="{StaticResource TitleFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource TitleLineHeight}" />
+        <Setter Property="Padding" Value="0,3,0,1" />
+    </Style>
+    <Double x:Key="TitleLineHeight" Value="28" />
+    <FontWeight x:Key="TitleFontWeight" Value="SemiLight" />
+    <Double x:Key="TitleFontSize" Value="24" />
+    <Style x:Key="SubtitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontWeight" Value="{StaticResource SubtitleFontWeight}" />
+        <Setter Property="FontSize" Value="{StaticResource SubtitleFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource SubtitleLineHeight}" />
+        <Setter Property="Padding" Value="0,3,0,0" />
+    </Style>
+    <Double x:Key="SubtitleLineHeight" Value="24" />
+    <FontWeight x:Key="SubtitleFontWeight" Value="Normal" />
+    <Double x:Key="SubtitleFontSize" Value="20" />
+    <Style x:Key="SubheaderTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource SubheaderFontSize}" />
+        <Setter Property="FontWeight" Value="{StaticResource SubheaderFontWeight}" />
+        <Setter Property="LineHeight" Value="{StaticResource SubheaderLineHeight}" />
+        <Setter Property="Padding" Value="0,5,0,1" />
+    </Style>
+    <Double x:Key="SubheaderLineHeight" Value="40" />
+    <FontWeight x:Key="SubheaderFontWeight" Value="Light" />
+    <Double x:Key="SubheaderFontSize" Value="34" />
+    <Double x:Key="SpeakerListStackPanelMaxHeight" Value="201" />
+    <Double x:Key="SpeakerListScrollViewerMaxHeight" Value="157" />
+    <Style x:Key="SpeakerListItemStyle" TargetType="ListViewItem">
+        <Setter Property="Padding" Value="12,0,0,0" />
+        <Setter Property="AllowDrop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <ControlTemplate.Template>
+                        <ListViewItemPresenter
+                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                            ContentMargin="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            PointerOverBackground="{ThemeResource Brush_SpeakerList_ViewItem_Background_PointerOver}"
+                            PointerOverForeground="{ThemeResource Brush_SpeakerList_ViewItem_Foreground_PointerOver}"
+                            SelectedBackground="{ThemeResource Brush_SpeakerList_ViewItem_Background_Selected}"
+                            SelectedForeground="{ThemeResource Brush_SpeakerList_ViewItem_Foreground_Selected}"
+                            PressedBackground="{ThemeResource Brush_SpeakerList_ViewItem_Background_Pressed}"
+                            SelectedPressedBackground="{ThemeResource Brush_SpeakerList_ViewItem_Background_Pressed}"
+                            SelectedPointerOverBackground="{ThemeResource Brush_SpeakerList_ViewItem_Background_Selected}" />
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Double x:Key="SpeakerListItemHeight" Value="44" />
+    <Double x:Key="SpatialInfoTextHeight" Value="40" />
+    <Double x:Key="SliderControlHeight" Value="56" />
+    <Style x:Key="PPIVolumeLevelLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource LocPPITextBlockStyle}">
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundBaseHighBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="NumeralAlignment" Value="Tabular" />
+    </Style>
+    <Style x:Key="PPITextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontWeight" Value="{StaticResource PPIFontWeight}" />
+        <Setter Property="FontSize" Value="{StaticResource PPILabelFontSize}" />
+    </Style>
+    <Style x:Key="PPIMuteToggleStyle" TargetType="TextBlock" BasedOn="{StaticResource MuteToggleStyleBase}">
+        <Setter Property="FontSize" Value="{StaticResource PPILabelFontSize}" />
+    </Style>
+    <Double x:Key="PPILabelFontSize" Value="17" />
+    <FontWeight x:Key="PPIFontWeight" Value="Normal" />
+    <Style x:Key="PPIEndpointControlSliderStyle" TargetType="Slider" BasedOn="{StaticResource EndpointControlSliderStyleBase}">
+        <Setter Property="Width" Value="208" />
+    </Style>
+    <Style x:Key="MuteToggleStyle" TargetType="TextBlock" BasedOn="{StaticResource MuteToggleStyleBase}">
+        <Setter Property="FontSize" Value="{StaticResource TitleFontSize}" />
+    </Style>
+    <Style x:Key="MuteToggleStyleBase" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="AccessibilityView" Value="Raw" />
+    </Style>
+    <Style x:Key="LocTitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UIText}" />
+        <Setter Property="FontSize" Value="{StaticResource TitleFontSize}" />
+    </Style>
+    <Style x:Key="LocTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UINotificationHeading}" />
+        <Setter Property="FontSize" Value="{StaticResource BaseFontSize}" />
+    </Style>
+    <Style x:Key="LocSubtitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UIText}" />
+        <Setter Property="FontSize" Value="{StaticResource SubtitleFontSize}" />
+    </Style>
+    <Style x:Key="LocSubheaderTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource SubheaderTextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UIText}" />
+        <Setter Property="FontSize" Value="{StaticResource SubheaderFontSize}" />
+    </Style>
+    <Style x:Key="LocPPITextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource PPITextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UIText}" />
+        <Setter Property="FontSize" Value="{StaticResource PPILabelFontSize}" />
+    </Style>
+    <Style x:Key="LocHeaderTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource HeaderTextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UIText}" />
+        <Setter Property="FontSize" Value="{StaticResource HeaderFontSize}" />
+    </Style>
+    <Style x:Key="LocCaptionTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UIText}" />
+        <Setter Property="FontSize" Value="{StaticResource CaptionFontSize}" />
+    </Style>
+    <Style x:Key="LocBodyTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="FontType" Value="{StaticResource UIText}" />
+        <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
+    </Style>
+    <Style x:Key="HeaderTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource HeaderFontSize}" />
+        <Setter Property="FontWeight" Value="{StaticResource HeaderFontWeight}" />
+        <Setter Property="LineHeight" Value="{StaticResource HeaderLineHeight}" />
+        <Setter Property="Padding" Value="0,5,0,1" />
+    </Style>
+    <Double x:Key="HeaderLineHeight" Value="56" />
+    <FontWeight x:Key="HeaderFontWeight" Value="Light" />
+    <Double x:Key="HeaderFontSize" Value="46" />
+    <Style x:Key="FocusVisualWhiteStyle" TargetType="Rectangle">
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="StrokeDashOffset" Value="0,5" />
+        <Setter Property="StrokeEndLineCap" Value="Square" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Stroke" Value="{StaticResource FocusVisualWhiteStrokeThemeBrush}" />
+    </Style>
+    <Style x:Key="FocusVisualBlackStyle" TargetType="Rectangle">
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="StrokeDashOffset" Value="1,5" />
+        <Setter Property="StrokeEndLineCap" Value="Square" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Stroke" Value="{StaticResource FocusVisualBlackStrokeThemeBrush}" />
+    </Style>
+    <Style x:Key="ExpandSpeakerListToggleButtonStyle" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{ThemeResource Brush_SpeakerList_Background_Rest}" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Height" Value="{StaticResource SpeakerListItemHeight}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="FontGlyph.Glyph" Value="" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Brush_SpeakerList_Background_PointerOver}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                <Setter Target="SpeakerListHeaderLabel.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Brush_SpeakerList_Background_Pressed}" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                <Setter Target="SpeakerListHeaderLabel.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Brush_SpeakerList_Background_Rest}" />
+                                                <Setter Target="FontGlyph.Glyph" Value="" />
+                                                <Setter Target="SpeakerListHeaderLabel.FontWeight" Value="SemiBold" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedPointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Brush_SpeakerList_Background_PointerOver}" />
+                                                <Setter Target="FontGlyph.Glyph" Value="" />
+                                                <Setter Target="FontGlyph.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                <Setter Target="SpeakerListHeaderLabel.FontWeight" Value="SemiBold" />
+                                                <Setter Target="SpeakerListHeaderLabel.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedPressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Brush_SpeakerList_Background_Pressed}" />
+                                                <Setter Target="FontGlyph.Glyph" Value="" />
+                                                <Setter Target="SpeakerListHeaderLabel.FontWeight" Value="SemiBold" />
+                                                <Setter Target="SpeakerListHeaderLabel.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="SpeakerListHeaderLabel"
+                                    Text="{TemplateBinding Content}"
+                                    FontSize="15"
+                                    FontWeight="Normal"
+                                    VerticalAlignment="Center"
+                                    Padding="12,0,0,0"
+                                    TextTrimming="CharacterEllipsis"
+                                    AutoTooltip="True"
+                                    AccessibilityView="Raw" />
+                                <FontIcon x:Name="FontGlyph"
+                                    Column="1"
+                                    Glyph=""
+                                    FontSize="12"
+                                    Margin="12,0"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center"
+                                    Foreground="{TemplateBinding Foreground}" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="EndpointControlSliderStyle" TargetType="Slider" BasedOn="{StaticResource EndpointControlSliderStyleBase}">
+        <Setter Property="Width" Value="232" />
+    </Style>
+    <Style x:Key="EndpointControlSliderStyleBase" TargetType="Slider">
+        <Setter Property="IsThumbToolTipEnabled" Value="False" />
+        <Setter Property="Foreground" Value="{ThemeResource LinkBrush}" />
+    </Style>
+    <Style x:Key="EndpointControlLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource LocBodyTextBlockStyle}">
+        <Setter Property="Width" Value="336" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="LineStackingStrategy" Value="MaxHeight" />
+    </Style>
+    <Style x:Key="CaptionTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource CaptionFontSize}" />
+        <Setter Property="FontWeight" Value="{StaticResource CaptionFontWeight}" />
+        <Setter Property="LineHeight" Value="{StaticResource CaptionLineHeight}" />
+        <Setter Property="Padding" Value="0,2,0,0" />
+    </Style>
+    <Double x:Key="CaptionLineHeight" Value="14" />
+    <FontWeight x:Key="CaptionFontWeight" Value="Normal" />
+    <Double x:Key="CaptionFontSize" Value="12" />
+    <Style x:Key="BodyTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontWeight" Value="{StaticResource BodyFontWeight}" />
+        <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
+    </Style>
+    <Double x:Key="BodyLineHeight" Value="20" />
+    <FontWeight x:Key="BodyFontWeight" Value="Normal" />
+    <Double x:Key="BodyFontSize" Value="15" />
+    <Style x:Key="BaseTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TypeRampFontFamily}" />
+        <Setter Property="FontWeight" Value="{StaticResource BaseFontWeight}" />
+        <Setter Property="FontSize" Value="{StaticResource BaseFontSize}" />
+        <Setter Property="TextTrimming" Value="None" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+        <Setter Property="LineHeight" Value="{StaticResource BaseLineHeight}" />
+        <Setter Property="TextLineBounds" Value="Full" />
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+    </Style>
+    <Double x:Key="BaseLineHeight" Value="20" />
+    <FontWeight x:Key="BaseFontWeight" Value="SemiBold" />
+    <Double x:Key="BaseFontSize" Value="15" />
+    <Style TargetType="ScrollBar">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="Root">
+                            <Grid.Resources>
+                                <ControlTemplate x:Key="VerticalThumbTemplate" TargetType="Thumb">
+                                    <ControlTemplate.Template>
+                                        <Rectangle x:Name="ThumbVisual" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}">
+                                            <Rectangle.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="ThumbVisual.Fill" Value="{ThemeResource SystemControlHighlightListLowBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="ThumbVisual.Fill" Value="{ThemeResource SystemControlHighlightListMediumBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0" To="0" TargetProperty="Opacity" TargetName="ThumbVisual" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Rectangle.VisualStateGroups>
+                                        </Rectangle>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalIncrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="Root.Background" Value="{ThemeResource SystemControlHighlightListLowBrush}" />
+                                                                <Setter Target="Arrow.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="Root.Background" Value="{ThemeResource SystemControlHighlightListMediumBrush}" />
+                                                                <Setter Target="Arrow.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="Arrow.Foreground" Value="{ThemeResource SystemControlDisabledBaseHighBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <FontIcon x:Name="Arrow" Glyph="" Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}" FontSize="6" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalDecrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="Root.Background" Value="{ThemeResource SystemControlHighlightListLowBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="Root.Background" Value="{ThemeResource SystemControlHighlightListMediumBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Setters>
+                                                                <Setter Target="Arrow.Foreground" Value="{ThemeResource SystemControlDisabledBaseHighBrush}" />
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <FontIcon x:Name="Arrow" Glyph="" Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}" FontSize="6" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="RepeatButtonTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root" Background="#00FFFFFF">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                            </Grid.Resources>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="VerticalTrackRect.Stroke" Value="{ThemeResource SystemControlDisabledTransparentBrush}" />
+                                                <Setter Target="VerticalPanningThumb.Background" Value="{ThemeResource SystemControlDisabledChromeHighBrush}" />
+                                            </VisualState.Setters>
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation Duration="0" To="0,5" TargetProperty="Opacity" TargetName="Root" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ScrollingIndicatorStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="TouchIndicator">
+                                            <VisualState.Setters>
+                                                <Setter Target="VerticalRoot.Visibility" Value="Collapsed" />
+                                            </VisualState.Setters>
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="VerticalPanningRoot" />
+                                                        <FadeOutThemeAnimation TargetName="VerticalRoot" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MouseIndicator">
+                                            <VisualState.Setters>
+                                                <Setter Target="VerticalPanningRoot.Visibility" Value="Collapsed" />
+                                                <Setter Target="VerticalRoot.IsHitTestVisible" Value="True" />
+                                            </VisualState.Setters>
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="VerticalRoot" />
+                                                        <FadeOutThemeAnimation TargetName="VerticalPanningRoot" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="NoIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="VerticalPanningRoot" />
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="VerticalRoot" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid x:Name="VerticalRoot" IsHitTestVisible="False">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle x:Name="VerticalTrackRect"
+                                            Margin="0"
+                                            RowSpan="5"
+                                            Fill="{ThemeResource Brush_ScrollBar_Track_Fill}"
+                                            StrokeThickness="{ThemeResource ScrollBarTrackBorderThemeThickness}"
+                                            Stroke="{ThemeResource SystemControlForegroundTransparentBrush}" />
+                                        <RepeatButton x:Name="VerticalSmallDecrease"
+                                            HorizontalAlignment="Center"
+                                            Height="12"
+                                            MinWidth="12"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Template="{StaticResource VerticalDecrementTemplate}" />
+                                        <RepeatButton x:Name="VerticalLargeDecrease"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Height="0"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Row="1"
+                                            Template="{StaticResource RepeatButtonTemplate}" />
+                                        <Thumb x:Name="VerticalThumb"
+                                            AccessibilityView="Raw"
+                                            Width="12"
+                                            MinHeight="48"
+                                            Row="2"
+                                            Template="{StaticResource VerticalThumbTemplate}" />
+                                        <RepeatButton x:Name="VerticalLargeIncrease"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Row="3"
+                                            Template="{StaticResource RepeatButtonTemplate}" />
+                                        <RepeatButton x:Name="VerticalSmallIncrease"
+                                            HorizontalAlignment="Center"
+                                            Height="12"
+                                            MinWidth="12"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Row="4"
+                                            Template="{StaticResource VerticalIncrementTemplate}" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="VerticalPanningRoot">
+                                    <Grid.Children>
+                                        <Border x:Name="VerticalPanningThumb" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ItemsControl">
+        <Setter Property="IsTabStop" Value="False" />
+    </Style>
+    <Style TargetType="ContentControl">
+        <Setter Property="IsTabStop" Value="False" />
+    </Style>
+</ResourceDictionary>

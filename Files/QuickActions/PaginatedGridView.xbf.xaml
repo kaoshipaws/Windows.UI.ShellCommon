@@ -1,0 +1,76 @@
+<UserControl x:Name="PaginatedGridView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuickActions"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="QuickActions.PaginatedGridView"
+    Background="#00FFFFFF">
+    <UserControl.Content>
+        <Grid BorderBrush="{ThemeResource HorizontalRuleBrush}" BorderThickness="0,0,0,1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <GridView x:Name="RootGridView"
+                    Column="0"
+                    CanDragItems="True"
+                    AllowDrop="True"
+                    CanReorderItems="True"
+                    Height="192"
+                    Margin="24,28,0,4"
+                    SelectionMode="None"
+                    IsTabStop="False"
+                    HorizontalScrollBarVisibility="Disabled"
+                    HorizontalScrollMode="Disabled"
+                    VerticalScrollBarVisibility="Hidden"
+                    VerticalScrollMode="Disabled"
+                    IsScrollInertiaEnabled="False"
+                    ManipulationMode="TranslateY"
+                    AccessibilityView="Raw"
+                    ItemTemplate="{StaticResource QuickActionTemplate}">
+                    <GridView.Visibility>
+                        <Binding Path="Items[0]" Converter="{StaticResource NullToVisibilityConverter}" FallbackValue="Collapsed">
+                            <Binding.RelativeSource>
+                                <RelativeSource Mode="Self" />
+                            </Binding.RelativeSource>
+                        </Binding>
+                    </GridView.Visibility>
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsPanelTemplate.Template>
+                                <ItemsWrapGrid Orientation="Horizontal" />
+                            </ItemsPanelTemplate.Template>
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                    <GridView.ItemContainerStyle>
+                        <Style TargetType="GridViewItem" BasedOn="{StaticResource GridViewItemQuickActionStyle}">
+                            <Setter Property="Margin" Value="6,4" />
+                        </Style>
+                    </GridView.ItemContainerStyle>
+                    <GridView.ItemContainerTransitions>
+                        <TransitionCollection>
+                            <ReorderThemeTransition />
+                        </TransitionCollection>
+                    </GridView.ItemContainerTransitions>
+                </GridView>
+                <Border x:Name="PreviousPageSensor"
+                    Column="0"
+                    VerticalAlignment="Top"
+                    Height="32"
+                    Width="не число"
+                    AllowDrop="True"
+                    Background="#00FFFFFF" />
+                <Border x:Name="NextPageSensor"
+                    Column="0"
+                    VerticalAlignment="Bottom"
+                    Height="24"
+                    Width="не число"
+                    AllowDrop="True"
+                    Background="#00FFFFFF" />
+                <PipsPager x:Name="QuickActionsPager" Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

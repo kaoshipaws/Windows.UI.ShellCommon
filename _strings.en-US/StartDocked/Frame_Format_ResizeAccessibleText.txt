@@ -1,0 +1,1 @@
+Start window size is %1!d! wide by %2!d! tall

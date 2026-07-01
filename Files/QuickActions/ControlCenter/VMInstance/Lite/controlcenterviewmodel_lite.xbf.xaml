@@ -1,0 +1,78 @@
+<QuickActionLayout
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    xmlns:qa="using:QuickActions.ViewModel"
+    ResizeType="ExpandCollapseOnly">
+    <QuickActionLayout.Groups>
+        <QuickActionGroup Name="Vertical" CustomTemplateKey="SliderGroupTemplateLite" RowWidth="1" MinRows="1">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Volume" CustomTemplateKey="VolumeSliderLite" AdvancedPageLabelKey="VolumePageTooltip" AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/VolumePageViewModel.xaml" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Brightness" CustomTemplateKey="SliderLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+        <QuickActionGroup Name="Toggles" CustomTemplateKey="GridViewGroupTemplateLite" RowWidth="3" MinRows="1">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.WiFi"
+                    CustomTemplateKey="ToggleLite"
+                    AdvancedPageLabelKey="{StaticResource WiFiPageTooltipKey}"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/WiFiPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/WiFiHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate"
+                    UriPath="wifi" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Cellular"
+                    CustomTemplateKey="ToggleLite"
+                    AdvancedPageLabelKey="CellularPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/MBBPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/MBBHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Bluetooth"
+                    CustomTemplateKey="ToggleLite"
+                    AdvancedPageLabelKey="BluetoothPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/BluetoothPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/BluetoothHeaderViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Vpn"
+                    CustomTemplateKey="L2PageButtonLite"
+                    AdvancedPageLabelKey="VpnPageTooltip"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/VPNPageViewModel.xaml"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.Connect"
+                    CustomTemplateKey="L2PageButtonLite"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/ConnectPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/ConnectHeaderViewModel.xaml"
+                    CustomAdvancedPageHeaderTemplateKey="LeftAlignedHeaderTemplate"
+                    UriPath="connect"
+                    CustomAdvancedPageTemplateKey="SingleGroupFixedPageTemplate" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.ComposeMode" CustomTemplateKey="ToggleLite" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.RotationLock" CustomTemplateKey="ToggleLite" />
+                <QuickActionViewModel
+                    FriendlyName="Microsoft.QuickAction.InputSwitcher"
+                    CustomTemplateKey="L2PageButtonLite"
+                    AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/InputSwitchPageViewModel.xaml"
+                    AdvancedPageHeaderSource="QuickActions/ControlCenter/VMInstance/Lite/InputSwitchHeaderViewModel.xaml"
+                    CustomAdvancedPageHeaderTemplateKey="LeftAlignedHeaderTemplate"
+                    UriPath="inputswitcher" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.QuietHours" CustomTemplateKey="ToggleLite" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.AirplaneMode" CustomTemplateKey="ToggleLite" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.EaseOfAccess" CustomTemplateKey="L2PageButtonLite" AdvancedPageSource="QuickActions/ControlCenter/VMInstance/Lite/EaseOfAccessPageViewModel.xaml" UriPath="easeofaccess" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.BatterySaver" CustomTemplateKey="ToggleLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Groups>
+    <QuickActionLayout.Footer>
+        <QuickActionGroup Name="RightFooter" CustomTemplateKey="RightFooterTemplateLite">
+            <QuickActionGroup.DefaultQuickActions>
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.TouchKeyboard" CustomTemplateKey="FooterButtonLite" InvokeCommand="{StaticResource DismissAndInvokeQuickActionCommand}" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.AllSettings" CustomTemplateKey="FooterButtonLite" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Power" CustomTemplateKey="BadgingFooterButtonLite" />
+                <QuickActionViewModel FriendlyName="Microsoft.QuickAction.Lock" CustomTemplateKey="FooterButtonImageLite" />
+            </QuickActionGroup.DefaultQuickActions>
+        </QuickActionGroup>
+    </QuickActionLayout.Footer>
+</QuickActionLayout>

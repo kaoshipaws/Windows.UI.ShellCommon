@@ -1,0 +1,24 @@
+<UserControl x:Name="AccessibleGroupItemContainer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuickActions"
+    xmlns:vm="using:QuickActions.ViewModel"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="QuickActions.AccessibleGroupItemContainer"
+    Background="#00FFFFFF">
+    <UserControl.Content>
+        <Grid x:Name="RootGrid">
+            <Grid.Children>
+                <Grid x:Name="ContentGrid" RenderTransformOrigin=".5,.5">
+                    <Grid.Children>
+                        <Border x:Name="Plating" Opacity="0" Background="#FFFFFFFF" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                        <ContentControl x:Name="QuickActionContentControl" IsTabStop="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                    </Grid.Children>
+                    <Grid.RenderTransform>
+                        <ScaleTransform x:Name="ContentGridScaleTransform" />
+                    </Grid.RenderTransform>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

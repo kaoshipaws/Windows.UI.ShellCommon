@@ -1,0 +1,50 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.MBInProgress">
+    <UserControl.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Children>
+                        <ProgressRing IsActive="True" Style="{StaticResource DialogActionProgressRingStyle}" VerticalAlignment="Center">
+                            <ProgressRing.AutomationId>
+                                <Binding Path="AutomationId" ConverterParameter="ProgressRing" Converter="{StaticResource AutomationIdConverter}" />
+                            </ProgressRing.AutomationId>
+                        </ProgressRing>
+                        <TextBlock x:Uid="MobileBroadbandConnectingWithProfileTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                            <TextBlock.Visibility>
+                                <Binding Path="MBInProgress.ConnectingWithProfile" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock x:Uid="MobileBroadbandConnectingWithoutProfileTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="MBInProgress.TryingAPN" Converter="{StaticResource ResourceFormatStringConverter}" ConverterParameter="MobileBroadbandTryingAPN" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="MBInProgress.ConnectingWithoutProfile" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock x:Uid="MobileBroadbandRegisteringTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                            <TextBlock.Visibility>
+                                <Binding Path="MBInProgress.Registering" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock x:Uid="MobileBroadbandUnlockingTextBlock" VerticalAlignment="Center" Style="{StaticResource ParagraphTextBlockStyle}">
+                            <TextBlock.Visibility>
+                                <Binding Path="MBInProgress.Unlocking" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <Button x:Name="CancelButton" x:Uid="NetworkConnectionCancelButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                    <Button.Command>
+                        <Binding Path="Action" />
+                    </Button.Command>
+                </Button>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

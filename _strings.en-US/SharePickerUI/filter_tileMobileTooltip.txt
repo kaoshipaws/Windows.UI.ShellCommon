@@ -1,0 +1,1 @@
+Double tap to select then swipe down then up to select respective value slider

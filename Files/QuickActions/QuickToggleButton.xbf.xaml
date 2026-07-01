@@ -1,0 +1,125 @@
+<UserControl x:Name="QuickActionUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuickActions"
+    xmlns:vm="using:QuickActions.ViewModel"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="QuickActions.QuickToggleButton"
+    Background="#00FFFFFF">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Storyboard x:Name="UncheckStoryboard" x:Key="UncheckStoryboard">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Off">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="0,083" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,5" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+            <Storyboard x:Name="UncheckStoryboardNoAnimations" x:Key="UncheckStoryboardNoAnimations">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Off">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+            <Style x:Key="QuickActionToggleStyle" TargetType="ToggleButton">
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="2,2,0,2" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+            </Style>
+            <Storyboard x:Name="CheckStoryboard" x:Key="CheckStoryboard">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="On">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="0,083" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,5" Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="1,833" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+            <Storyboard x:Name="CheckStoryboardNoAnimations" x:Key="CheckStoryboardNoAnimations">
+                <Storyboard.Children>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="Icon">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="1" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.Opacity)" TargetName="On">
+                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                            <DiscreteDoubleKeyFrame KeyTime="2" Value="0" />
+                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard.Children>
+            </Storyboard>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <AccessibleToggleButton x:Name="ToggleButton" IsTogglingAllowed="True" Style="{StaticResource QuickActionToggleStyle}">
+            <AccessibleToggleButton.IsChecked>
+                <Binding Path="QuickActionIsActive" Mode="TwoWay" />
+            </AccessibleToggleButton.IsChecked>
+            <AccessibleToggleButton.AccessibilityView>
+                <Binding Path="(AutomationProperties.AccessibilityView)" ElementName="QuickActionUserControl" />
+            </AccessibleToggleButton.AccessibilityView>
+            <AccessibleToggleButton.Content>
+                <Grid>
+                    <Grid.Children>
+                        <TextBlock x:Name="Icon" FontFamily="Segoe MDL2 Assets" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock x:Name="On" x:Uid="QuickActionOnMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBlock x:Name="Off" x:Uid="QuickActionOffMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Style="{StaticResource BodyTextBlockStyle}" />
+                    </Grid.Children>
+                </Grid>
+            </AccessibleToggleButton.Content>
+            <AccessibleToggleButton.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Disabled">
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="TitleText.Foreground" Value="{ThemeResource SortFilter_DisabledBrush}" />
+                                <Setter Target="StatusText.Foreground" Value="{ThemeResource SortFilter_DisabledBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </AccessibleToggleButton.VisualStateGroups>
+        </AccessibleToggleButton>
+    </UserControl.Content>
+</UserControl>

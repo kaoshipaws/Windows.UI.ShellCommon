@@ -1,0 +1,96 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:PeopleCommonControls">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="TaskbarButton_PressedBrush" Color="{StaticResource SystemListLowColor}" Opacity="0,5" />
+            <SolidColorBrush x:Key="TaskbarButton_HoveredBrush" Color="{StaticResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarTransparencyColortBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0,6" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarTransparencyBrush" Color="{StaticResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarColortBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_DefaultBrush" Color="{StaticResource SystemChromeDisabledHighColor}" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Top" Value="0" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Right" Value="0" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Left" Value="0" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Bottom" Value="0" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_PressedBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_HoveredBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_FocusedBrush" Color="#00FFFFFF" />
+            <Thickness x:Key="TaskbarButtonBorderThickness_Vertical" Value="0" />
+            <Thickness x:Key="TaskbarButtonBorderThickness_Horizontal" Value="0" />
+            <Double x:Key="RunningBarThickness" Value="2" />
+            <SolidColorBrush x:Key="RunningBarTaskbarColorForegroundBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+            <SolidColorBrush x:Key="RunningBarForegroundBrush" Color="{ThemeResource SystemAccentColorLight1}" />
+            <Thickness x:Key="RunningBarBorderThickness" Value="0" />
+            <SolidColorBrush x:Key="RunningBarBorderBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_Rest" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_PressedBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_HoveredBrush" Color="{StaticResource SystemBaseHighColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="TaskbarButton_PressedBrush" Color="{StaticResource SystemListLowColor}" Opacity="0,5" />
+            <SolidColorBrush x:Key="TaskbarButton_HoveredBrush" Color="{StaticResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarTransparencyColortBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0,6" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarTransparencyBrush" Color="{StaticResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarColortBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_DefaultBrush" Color="{StaticResource SystemChromeDisabledHighColor}" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Top" Value="0,0,0,1" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Right" Value="1,0,0,0" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Left" Value="0,0,1,0" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Bottom" Value="0,1,0,0" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_PressedBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_HoveredBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_FocusedBrush" Color="#00FFFFFF" />
+            <Thickness x:Key="TaskbarButtonBorderThickness_Vertical" Value="0" />
+            <Thickness x:Key="TaskbarButtonBorderThickness_Horizontal" Value="0" />
+            <Double x:Key="RunningBarThickness" Value="2" />
+            <SolidColorBrush x:Key="RunningBarTaskbarColorForegroundBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+            <SolidColorBrush x:Key="RunningBarForegroundBrush" Color="{ThemeResource SystemAccentColorLight1}" />
+            <Thickness x:Key="RunningBarBorderThickness" Value="0" />
+            <SolidColorBrush x:Key="RunningBarBorderBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_Rest" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_PressedBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_HoveredBrush" Color="{StaticResource SystemBaseHighColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="TaskbarButton_PressedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_HoveredBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarTransparencyColortBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarTransparencyBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_TaskbarColortBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="TaskbarButton_Focused_DefaultBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Top" Value="0,0,0,1" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Right" Value="1,0,0,0" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Left" Value="0,0,1,0" />
+            <Thickness x:Key="TaskbarButtonPaddingThickness_Bottom" Value="0,1,0,0" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_PressedBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_HoveredBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="TaskbarButtonBorder_FocusedBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <Thickness x:Key="TaskbarButtonBorderThickness_Vertical" Value="0,1" />
+            <Thickness x:Key="TaskbarButtonBorderThickness_Horizontal" Value="1,0" />
+            <Double x:Key="RunningBarThickness" Value="4" />
+            <SolidColorBrush x:Key="RunningBarTaskbarColorForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="RunningBarForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <Thickness x:Key="RunningBarBorderThickness" Value="1" />
+            <SolidColorBrush x:Key="RunningBarBorderBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_Rest" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_PressedBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="FlyoutButtonIconForegroundBrush_HoveredBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Double x:Key="TaskbarButton_Width_Vertical_Small" Value="не число" />
+    <Double x:Key="TaskbarButton_Width_Vertical_Normal" Value="не число" />
+    <Double x:Key="TaskbarButton_Width_Horizontal_Small" Value="36" />
+    <Double x:Key="TaskbarButton_Width_Horizontal_Normal" Value="48" />
+    <Double x:Key="TaskbarButton_RunningBarExpandedState_Percent" Value="1" />
+    <Double x:Key="TaskbarButton_RunningBarCollapsedState_Percent" Value="0,8" />
+    <Double x:Key="TaskbarButton_Height_Vertical_Small" Value="30" />
+    <Double x:Key="TaskbarButton_Height_Vertical_Normal" Value="46" />
+    <Double x:Key="TaskbarButton_Height_Horizontal_Small" Value="30" />
+    <Double x:Key="TaskbarButton_Height_Horizontal_Normal" Value="40" />
+    <Double x:Key="PersonPictureControlHeightAndWidth_Small" Value="18" />
+    <Double x:Key="PersonPictureControlHeightAndWidth_Normal" Value="26" />
+    <Double x:Key="PersonPictureControlHeightAndWidth_BadgeSize_Normal" Value="16" />
+    <Double x:Key="PersonPictureControlHeightAndWidth_BadgeOffset_Normal" Value="9" />
+    <Double x:Key="PersonPictureControlHeightAndWidth_BadgeFontSize_Normal" Value="12" />
+    <Double x:Key="FlyoutButtonControlIconGlyphFontSize_Small" Value="16" />
+    <Double x:Key="FlyoutButtonControlIconGlyphFontSize_Normal" Value="16" />
+</ResourceDictionary>

@@ -1,0 +1,59 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:SharePickerUI"
+    xmlns:contacts="using:Windows.ApplicationModel.Contacts"
+    x:Class="SharePickerUI.MeControl"
+    AccessibilityView="Control">
+    <UserControl.Content>
+        <Button x:Name="MeControlImage" x:Uid="MeControlButton">
+            <Button.Template>
+                <ControlTemplate>
+                    <ControlTemplate.Template>
+                        <ContentPresenter />
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Button.Template>
+            <Button.ContentTemplate>
+                <DataTemplate>
+                    <DataTemplate.Template>
+                        <PersonPicture Width="32" Height="32" />
+                    </DataTemplate.Template>
+                </DataTemplate>
+            </Button.ContentTemplate>
+            <Button.Resources>
+                <Flyout x:Name="MeControlFlyout" x:Key="MeControlFlyout" Placement="BottomEdgeAlignedRight">
+                    <Flyout.FlyoutPresenterStyle>
+                        <Style TargetType="FlyoutPresenter">
+                            <Setter Property="CornerRadius" Value="7" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="MaxWidth" Value="355" />
+                        </Style>
+                    </Flyout.FlyoutPresenterStyle>
+                    <Flyout.Content>
+                        <ListView x:Name="AccountsList" SelectionMode="Single" IsItemClickEnabled="True">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <PersonPicture Width="24" Height="24" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                <TextBlock x:Name="AccountEmail" Column="1" VerticalAlignment="Center" AccessibilityView="Raw" FontSize="14" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Flyout.Content>
+                </Flyout>
+            </Button.Resources>
+        </Button>
+    </UserControl.Content>
+</UserControl>

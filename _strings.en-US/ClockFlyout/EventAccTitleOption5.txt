@@ -1,0 +1,1 @@
+%s, %s, All Day, to %s, at %s, %s

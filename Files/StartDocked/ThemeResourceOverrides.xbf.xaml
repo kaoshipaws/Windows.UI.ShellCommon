@@ -1,0 +1,58 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SystemControlTransparentRevealBorderBrush" ResourceKey="SystemControlTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlTransparentRevealBackgroundBrush" ResourceKey="SystemControlTransparentRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlTransientBackgroundBrush" ResourceKey="SystemControlTransientBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightTransparentRevealBorderBrush" ResourceKey="SystemControlHighlightTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlHighlightListMediumRevealListLowBackgroundBrush" ResourceKey="SystemControlHighlightListMediumRevealListLowBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightListMediumRevealBackgroundBrush" ResourceKey="SystemControlHighlightListMediumRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightListLowRevealBackgroundBrush" ResourceKey="SystemControlHighlightListLowRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightBaseMediumLowRevealBorderBrush" ResourceKey="SystemControlHighlightBaseMediumLowRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlHighlightAltTransparentRevealBorderBrush" ResourceKey="SystemControlHighlightAltTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccentRevealBackgroundBrush" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccent3RevealBackgroundBrush" ResourceKey="SystemControlHighlightAccent3RevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccent3RevealAccent2BackgroundBrush" ResourceKey="SystemControlHighlightAccent3RevealAccent2BackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccent2RevealBackgroundBrush" ResourceKey="SystemControlHighlightAccent2RevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlBackgroundTransparentRevealBorderBrush" ResourceKey="SystemControlBackgroundTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlBackgroundBaseMediumLowRevealBaseLowBackgroundBrush" ResourceKey="SystemControlBackgroundBaseMediumLowRevealBaseLowBackgroundBrush" />
+            <StaticResource x:Key="SystemControlBackgroundBaseLowRevealBackgroundBrush" ResourceKey="SystemControlBackgroundBaseLowRevealBackgroundBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="SystemControlTransparentRevealBorderBrush" ResourceKey="SystemControlTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlTransparentRevealBackgroundBrush" ResourceKey="SystemControlTransparentRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlTransientBackgroundBrush" ResourceKey="SystemControlTransientBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightTransparentRevealBorderBrush" ResourceKey="SystemControlHighlightTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlHighlightListMediumRevealListLowBackgroundBrush" ResourceKey="SystemControlHighlightListMediumRevealListLowBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightListMediumRevealBackgroundBrush" ResourceKey="SystemControlHighlightListMediumRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightListLowRevealBackgroundBrush" ResourceKey="SystemControlHighlightListLowRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightBaseMediumLowRevealBorderBrush" ResourceKey="SystemControlHighlightBaseMediumLowRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlHighlightAltTransparentRevealBorderBrush" ResourceKey="SystemControlHighlightAltTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccentRevealBackgroundBrush" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccent3RevealBackgroundBrush" ResourceKey="SystemControlHighlightAccent3RevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccent3RevealAccent2BackgroundBrush" ResourceKey="SystemControlHighlightAccent3RevealAccent2BackgroundBrush" />
+            <StaticResource x:Key="SystemControlHighlightAccent2RevealBackgroundBrush" ResourceKey="SystemControlHighlightAccent2RevealBackgroundBrush" />
+            <StaticResource x:Key="SystemControlBackgroundTransparentRevealBorderBrush" ResourceKey="SystemControlBackgroundTransparentRevealBorderBrush" />
+            <StaticResource x:Key="SystemControlBackgroundBaseMediumLowRevealBaseLowBackgroundBrush" ResourceKey="SystemControlBackgroundBaseMediumLowRevealBaseLowBackgroundBrush" />
+            <StaticResource x:Key="SystemControlBackgroundBaseLowRevealBackgroundBrush" ResourceKey="SystemControlBackgroundBaseLowRevealBackgroundBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <RevealBorderBrush x:Key="SystemControlTransparentRevealBorderBrush" TargetTheme="Dark" Color="#00FFFFFF" FallbackColor="#00FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlTransparentRevealBackgroundBrush" TargetTheme="Dark" Color="#00FFFFFF" FallbackColor="#00FFFFFF" />
+            <AcrylicBrush x:Key="SystemControlTransientBackgroundBrush" BackgroundSource="HostBackdrop" TintColor="#DAE4E4E4" TintOpacity="1" FallbackColor="#FFE4E4E4" />
+            <RevealBorderBrush x:Key="SystemControlHighlightTransparentRevealBorderBrush" TargetTheme="Dark" Color="#00FFFFFF" FallbackColor="#00FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlHighlightListMediumRevealListLowBackgroundBrush" TargetTheme="Dark" Color="#66FFFFFF" FallbackColor="#66FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlHighlightListMediumRevealBackgroundBrush" TargetTheme="Dark" Color="#66FFFFFF" FallbackColor="#66FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlHighlightListLowRevealBackgroundBrush" TargetTheme="Dark" Color="#99FFFFFF" FallbackColor="#99FFFFFF" />
+            <RevealBorderBrush x:Key="SystemControlHighlightBaseMediumLowRevealBorderBrush" TargetTheme="Dark" Color="#99FFFFFF" FallbackColor="#99FFFFFF" />
+            <RevealBorderBrush x:Key="SystemControlHighlightAltTransparentRevealBorderBrush" TargetTheme="Dark" Color="#33FFFFFF" FallbackColor="#33FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlHighlightAccentRevealBackgroundBrush" TargetTheme="Dark" Color="#66FFFFFF" FallbackColor="#66FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlHighlightAccent3RevealBackgroundBrush" TargetTheme="Dark" Color="#CCFFFFFF" FallbackColor="#CCFFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlHighlightAccent3RevealAccent2BackgroundBrush" TargetTheme="Dark" Color="#99FFFFFF" FallbackColor="#99FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlHighlightAccent2RevealBackgroundBrush" TargetTheme="Dark" Color="#99FFFFFF" FallbackColor="#99FFFFFF" />
+            <RevealBorderBrush x:Key="SystemControlBackgroundTransparentRevealBorderBrush" TargetTheme="Dark" Color="#00FFFFFF" FallbackColor="#00FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlBackgroundBaseMediumLowRevealBaseLowBackgroundBrush" TargetTheme="Dark" Color="#66FFFFFF" FallbackColor="#66FFFFFF" />
+            <RevealBackgroundBrush x:Key="SystemControlBackgroundBaseLowRevealBackgroundBrush" TargetTheme="Dark" Color="#99FFFFFF" FallbackColor="#99FFFFFF" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

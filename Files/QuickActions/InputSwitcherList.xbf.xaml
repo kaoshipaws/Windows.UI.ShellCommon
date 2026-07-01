@@ -1,0 +1,117 @@
+<UserControl x:Name="InputSwitcherList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuickActions"
+    x:Class="QuickActions.InputSwitcherList"
+    Background="#00FFFFFF">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Style x:Key="LanguageDescriptionTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+                <Setter Property="HorizontalTextAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="MaxWidth" Value="298" />
+            </Style>
+            <Style x:Key="LanguageAbbreviationTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="HorizontalTextAlignment" Value="Left" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+            </Style>
+            <Style x:Key="KeyboardDescriptionTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="HorizontalTextAlignment" Value="Left" />
+                <Setter Property="MaxWidth" Value="298" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Foreground" Value="{ThemeResource SystemControlDisabledChromeDisabledLowBrush}" />
+            </Style>
+            <InputSwitcherListKeyboardDescriptionConverter x:Key="InputSwitcherListKeyboardDescriptionConverter" />
+            <InputSwitcherListItemPaddingConverter x:Key="InputSwitcherListItemPaddingConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <ListView x:Name="InputSwitcherListView"
+            SelectionMode="Single"
+            IsItemClickEnabled="False"
+            VerticalScrollBarVisibility="Auto"
+            VerticalScrollMode="Disabled"
+            ItemContainerStyle="{StaticResource FluentThemeActionCenterMarkerListViewItemStyle}">
+            <ListView.SelectedIndex>
+                <Binding Path="SelectedIndex" Mode="TwoWay" />
+            </ListView.SelectedIndex>
+            <ListView.ItemsSource>
+                <Binding Path="Value.View" />
+            </ListView.ItemsSource>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <DataTemplate.Template>
+                        <Grid
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="#00FFFFFF"
+                            MinWidth="360"
+                            MinHeight="54"
+                            Padding="14,10,16,10"
+                            AccessibilityView="Raw">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition MinWidth="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.ToolTip>
+                                <ToolTip IsTabStop="False">
+                                    <ToolTip.Content>
+                                        <StackPanel>
+                                            <StackPanel.Children>
+                                                <TextBlock TextWrapping="Wrap">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="LanguageDescription" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                                <TextBlock TextWrapping="Wrap">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="KeyboardDescription" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </ToolTip.Content>
+                                </ToolTip>
+                            </Grid.ToolTip>
+                            <Grid.Children>
+                                <ContentControl
+                                    Column="0"
+                                    Row="0"
+                                    HorizontalContentAlignment="Left"
+                                    VerticalContentAlignment="Bottom"
+                                    Width="32"
+                                    MinHeight="16"
+                                    IsTabStop="False"
+                                    AccessibilityView="Raw">
+                                    <ContentControl.Content>
+                                        <TextBlock Style="{StaticResource LanguageAbbreviationTextStyle}" AccessibilityView="Raw">
+                                            <TextBlock.Text>
+                                                <Binding Path="LanguageAbbreviation" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </ContentControl.Content>
+                                </ContentControl>
+                                <TextBlock Column="1" Row="0" Style="{StaticResource LanguageDescriptionTextStyle}" AccessibilityView="Raw">
+                                    <TextBlock.Text>
+                                        <Binding Path="LanguageDescription" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Column="1" Row="1" Style="{StaticResource KeyboardDescriptionTextStyle}" AccessibilityView="Raw">
+                                    <TextBlock.Text>
+                                        <Binding Path="KeyboardDescription" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Grid.Children>
+                        </Grid>
+                    </DataTemplate.Template>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </UserControl.Content>
+</UserControl>

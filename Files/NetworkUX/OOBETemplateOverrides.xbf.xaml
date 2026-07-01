@@ -1,0 +1,266 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:v="using:NetworkUX.View"
+    xmlns:vm="using:NetworkUX.ViewModel"
+    xmlns:local="using:NetworkUX">
+    <ResourceLoaderConverter x:Key="ResourceLoaderConverter" />
+    <NegatedBooleanToVisibilityConverter x:Key="NegatedBooleanToVisibilityConverter" />
+    <DataTemplate x:Key="ESimCustomProfileIconTemplate">
+        <DataTemplate.Template>
+            <Image>
+                <Image.Source>
+                    <Binding Path="OobeEsimDiscoveryHandler.DisplayProviderIcon" />
+                </Image.Source>
+            </Image>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="DisconnectedMobileBroadbandTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowOobeEsimProfileSection" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <ContentControl Margin="0,0,0,4" ContentTemplate="{StaticResource ConnectivityProviderContentTemplate}" Style="{StaticResource ContentControlStyle}">
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                                <ContentControl.Visibility>
+                                    <Binding Path="ShouldShowPaidCell" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </ContentControl.Visibility>
+                            </ContentControl>
+                            <ContentControl HorizontalContentAlignment="Stretch" IsTabStop="False">
+                                <ContentControl.ContentTemplate>
+                                    <Binding Path="CFEState" Converter="{StaticResource CFEStateToTemplateConverter}" />
+                                </ContentControl.ContentTemplate>
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                                <ContentControl.Visibility>
+                                    <Binding Path="ShouldShowPaidCell" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                </ContentControl.Visibility>
+                            </ContentControl>
+                            <HyperlinkButton x:Name="SwitchEsimProfiles" x:Uid="SwitchEsimProfiles" HorizontalContentAlignment="Right" Style="{StaticResource HyperlinkButtonStyle}" Margin="0">
+                                <HyperlinkButton.Command>
+                                    <Binding Path="OpenOobeEsimProfileSection.Action" />
+                                </HyperlinkButton.Command>
+                                <HyperlinkButton.Visibility>
+                                    <Binding Path="IsOobeEsimProfileSwitchAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </HyperlinkButton.Visibility>
+                            </HyperlinkButton>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowOobeEsimProfileSection" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <ContentControl ContentTemplate="{StaticResource MobileBroadbandOobeESimProfileListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                            </ContentControl>
+                            <Button x:Name="CloseButton" x:Uid="CloseButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                                <Button.Command>
+                                    <Binding Path="CloseOobeEsimProfileSection.Action" />
+                                </Button.Command>
+                                <Button.Visibility>
+                                    <Binding Path="IsOobeEsimProfileSwitchAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </Button.Visibility>
+                            </Button>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ConnectivityProviderContentTemplate">
+        <DataTemplate.Template>
+            <StackPanel HorizontalAlignment="Stretch">
+                <StackPanel.Children>
+                    <TextBlock x:Uid="OOBEConnectivityProviderContentTemplate" HorizontalAlignment="Stretch" TextWrapping="Wrap" Margin="0,0,0,4" />
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ConnectedNetworkTemplate">
+        <DataTemplate.Template>
+            <OOBEConnectedNetwork HorizontalAlignment="Stretch" />
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ConnectedMobileBroadbandTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowOobeEsimProfileSection" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <StackPanel>
+                                <StackPanel.Visibility>
+                                    <Binding Path="ShouldShowPaidCell" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </StackPanel.Visibility>
+                                <StackPanel.Children>
+                                    <ContentControl Margin="0,0,0,4" ContentTemplate="{StaticResource ConnectivityProviderContentTemplate}" Style="{StaticResource ContentControlStyle}">
+                                        <ContentControl.Content>
+                                            <Binding />
+                                        </ContentControl.Content>
+                                    </ContentControl>
+                                </StackPanel.Children>
+                            </StackPanel>
+                            <StackPanel>
+                                <StackPanel.Visibility>
+                                    <Binding Path="ShouldShowPaidCell" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                </StackPanel.Visibility>
+                                <StackPanel.Children>
+                                    <CheckBox x:Name="autoConnectCheckBox">
+                                        <CheckBox.IsChecked>
+                                            <Binding Path="IsAutoConnect" Mode="TwoWay" />
+                                        </CheckBox.IsChecked>
+                                        <CheckBox.Visibility>
+                                            <Binding Path="ShowAutoConnectInFlyout" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                        </CheckBox.Visibility>
+                                        <CheckBox.IsEnabled>
+                                            <Binding Path="AutoConnectControlEnabled" />
+                                        </CheckBox.IsEnabled>
+                                        <CheckBox.Content>
+                                            <TextBlock x:Uid="LetWindowsManageConnectionLabel" TextWrapping="Wrap" />
+                                        </CheckBox.Content>
+                                    </CheckBox>
+                                </StackPanel.Children>
+                            </StackPanel>
+                            <StackPanel>
+                                <StackPanel.Visibility>
+                                    <Binding Path="ShouldShowPaidCell" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                </StackPanel.Visibility>
+                                <StackPanel.Children>
+                                    <Button x:Name="MbbDisconnectButton" x:Uid="DisconnectButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                                        <Button.Command>
+                                            <Binding Path="Action" />
+                                        </Button.Command>
+                                        <Button.Visibility>
+                                            <Binding Path="IsAutoConnect" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                        </Button.Visibility>
+                                    </Button>
+                                </StackPanel.Children>
+                            </StackPanel>
+                            <HyperlinkButton x:Name="SwitchEsimProfiles" x:Uid="SwitchEsimProfiles" HorizontalContentAlignment="Right" Style="{StaticResource HyperlinkButtonStyle}" Margin="0">
+                                <HyperlinkButton.Command>
+                                    <Binding Path="OpenOobeEsimProfileSection.Action" />
+                                </HyperlinkButton.Command>
+                                <HyperlinkButton.Visibility>
+                                    <Binding Path="IsOobeEsimProfileSwitchAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </HyperlinkButton.Visibility>
+                            </HyperlinkButton>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowOobeEsimProfileSection" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <ContentControl ContentTemplate="{StaticResource MobileBroadbandOobeESimProfileListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                            </ContentControl>
+                            <Button x:Name="CloseButton" x:Uid="CloseButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                                <Button.Command>
+                                    <Binding Path="CloseOobeEsimProfileSection.Action" />
+                                </Button.Command>
+                                <Button.Visibility>
+                                    <Binding Path="IsOobeEsimProfileSwitchAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </Button.Visibility>
+                            </Button>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <CFEStateToTemplateConverter x:Key="CFEStateToTemplateConverter" />
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    <DataTemplate x:Key="BlockedMobileBroadbandTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowOobeEsimProfileSection" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <HyperlinkButton x:Name="SwitchEsimProfiles" x:Uid="SwitchEsimProfiles" HorizontalContentAlignment="Right" Style="{StaticResource HyperlinkButtonStyle}" Margin="0">
+                                <HyperlinkButton.Command>
+                                    <Binding Path="OpenOobeEsimProfileSection.Action" />
+                                </HyperlinkButton.Command>
+                                <HyperlinkButton.Visibility>
+                                    <Binding Path="IsOobeEsimProfileSwitchAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </HyperlinkButton.Visibility>
+                            </HyperlinkButton>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel.Visibility>
+                            <Binding Path="ShouldShowOobeEsimProfileSection" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </StackPanel.Visibility>
+                        <StackPanel.Children>
+                            <ContentControl ContentTemplate="{StaticResource MobileBroadbandOobeESimProfileListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                <ContentControl.Content>
+                                    <Binding />
+                                </ContentControl.Content>
+                            </ContentControl>
+                            <Button x:Name="CloseButton" x:Uid="CloseButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                                <Button.Command>
+                                    <Binding Path="CloseOobeEsimProfileSection.Action" />
+                                </Button.Command>
+                                <Button.Visibility>
+                                    <Binding Path="IsOobeEsimProfileSwitchAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </Button.Visibility>
+                            </Button>
+                        </StackPanel.Children>
+                    </StackPanel>
+                    <TextBlock x:Name="EsimDiscoveryHelp" x:Uid="EsimDiscoveryHelp" LiveSetting="Assertive" Margin="0,0,0,6" TextWrapping="Wrap" Style="{StaticResource ErrorTextBlockStyle}">
+                        <TextBlock.Text>
+                            <Binding Path="ShouldUseAlternateStrings" ConverterParameter="EsimDiscoveryHelp" Converter="{StaticResource AlternateResourceLoaderConverter}" />
+                        </TextBlock.Text>
+                        <TextBlock.BecameVisible>
+                            <Binding Path="Visibility">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.BecameVisible>
+                        <TextBlock.Visibility>
+                            <Binding Path="IsOobeEsimDiscoveryHelpVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <TextBlock x:Name="EsimDiscoveryDescription" x:Uid="EsimDiscoveryDescription" LiveSetting="Assertive" Margin="0,0,0,4" TextWrapping="Wrap" Style="{StaticResource ParagraphTextBlockStyle}">
+                        <TextBlock.BecameVisible>
+                            <Binding Path="Visibility">
+                                <Binding.RelativeSource>
+                                    <RelativeSource Mode="Self" />
+                                </Binding.RelativeSource>
+                            </Binding>
+                        </TextBlock.BecameVisible>
+                        <TextBlock.Visibility>
+                            <Binding Path="IsOobeEsimDiscoveryVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </TextBlock.Visibility>
+                    </TextBlock>
+                    <Button x:Name="EsimDiscoveryButton" x:Uid="EsimDiscoveryButton" Style="{StaticResource EntityButtonStyle}" Margin="0,0,0,6" HorizontalAlignment="Right">
+                        <Button.Command>
+                            <Binding Path="MoveToOobeEsimDiscoveryPage.Action" />
+                        </Button.Command>
+                        <Button.Visibility>
+                            <Binding Path="IsOobeEsimDiscoveryVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </Button.Visibility>
+                    </Button>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <AlternateResourceLoaderConverter x:Key="AlternateResourceLoaderConverter" />
+</ResourceDictionary>

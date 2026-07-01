@@ -1,0 +1,1 @@
+Windows doesn’t have a supported network profile for this device.

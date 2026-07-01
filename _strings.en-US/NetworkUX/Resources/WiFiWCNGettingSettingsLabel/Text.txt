@@ -1,0 +1,1 @@
+Getting settings from the router

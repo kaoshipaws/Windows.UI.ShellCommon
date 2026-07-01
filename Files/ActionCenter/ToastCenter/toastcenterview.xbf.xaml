@@ -1,0 +1,78 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="ActionCenter.ToastCenterView">
+    <UserControl.Resources>
+        <NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <ScrollViewer x:Name="ToastCenterScrollViewer" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer.Content>
+                <Grid x:Name="ToastCenterGrid">
+                    <Grid.Visibility>
+                        <Binding Path="ToastCenterVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </Grid.Visibility>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="0" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="0" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="0" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="0" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid x:Name="ToastPeekOverlapGrid" RowSpan="8" ZIndex="1" Background="#00FFFFFF" Visibility="Collapsed" />
+                        <DeferredElement>
+                            <ToastView x:Name="NormalToastView" AutomationId="NormalToastView" Row="0">
+                                <ToastView.DataContext>
+                                    <Binding Path="NormalSlot.ViewModel" />
+                                </ToastView.DataContext>
+                            </ToastView>
+                        </DeferredElement>
+                        <DeferredElement>
+                            <FlexibleToastView x:Name="FlexibleNormalToastView" AutomationId="NormalToastView" CornerRadius="{ThemeResource ControlLargeCornerRadius}" Row="0">
+                                <FlexibleToastView.ViewModel>
+                                    <Binding Path="NormalSlot.ViewModel" />
+                                </FlexibleToastView.ViewModel>
+                            </FlexibleToastView>
+                        </DeferredElement>
+                        <DeferredElement>
+                            <ToastView x:Name="PriorityToastView" AutomationId="PriorityToastView" Row="2">
+                                <ToastView.DataContext>
+                                    <Binding Path="PrioritySlot.ViewModel" />
+                                </ToastView.DataContext>
+                            </ToastView>
+                        </DeferredElement>
+                        <DeferredElement>
+                            <FlexibleToastView x:Name="FlexiblePriorityToastView" AutomationId="PriorityToastView" CornerRadius="{ThemeResource ControlLargeCornerRadius}" Row="2">
+                                <FlexibleToastView.ViewModel>
+                                    <Binding Path="PrioritySlot.ViewModel" />
+                                </FlexibleToastView.ViewModel>
+                            </FlexibleToastView>
+                        </DeferredElement>
+                        <DeferredElement>
+                            <FlexibleToastView x:Name="FlexiblePriorityToastView2" AutomationId="PriorityToastView2" CornerRadius="{ThemeResource ControlLargeCornerRadius}" Row="4">
+                                <FlexibleToastView.ViewModel>
+                                    <Binding Path="PrioritySlot2.ViewModel" />
+                                </FlexibleToastView.ViewModel>
+                            </FlexibleToastView>
+                        </DeferredElement>
+                        <DeferredElement>
+                            <FlexibleToastView x:Name="FlexiblePriorityToastView3" AutomationId="PriorityToastView3" CornerRadius="{ThemeResource ControlLargeCornerRadius}" Row="6">
+                                <FlexibleToastView.ViewModel>
+                                    <Binding Path="PrioritySlot3.ViewModel" />
+                                </FlexibleToastView.ViewModel>
+                            </FlexibleToastView>
+                        </DeferredElement>
+                    </Grid.Children>
+                </Grid>
+            </ScrollViewer.Content>
+        </ScrollViewer>
+    </UserControl.Content>
+</UserControl>

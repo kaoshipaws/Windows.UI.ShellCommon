@@ -1,0 +1,38 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.ConnectedNetwork">
+    <UserControl.Content>
+        <StackPanel HorizontalAlignment="Stretch" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+                    <StackPanel.Children>
+                        <HyperlinkButton x:Uid="LaunchCaptivePortalLink" AutomationId="WiFiCaptivePortalLaunchButton" Style="{StaticResource HyperlinkButtonStyle}" Margin="0">
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="IsCaptivePortalHijacked" />
+                            </HyperlinkButton.Visibility>
+                            <HyperlinkButton.Command>
+                                <Binding Path="CaptivePortalLauncher.Action" />
+                            </HyperlinkButton.Command>
+                        </HyperlinkButton>
+                        <HyperlinkButton x:Uid="LaunchVenueUrlLink" AutomationId="WiFiVenueUrlLaunchButton" Style="{StaticResource HyperlinkButtonStyle}" Margin="0">
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="IsVenueUrlVisible" />
+                            </HyperlinkButton.Visibility>
+                            <HyperlinkButton.Command>
+                                <Binding Path="VenueUrlLauncher.Action" />
+                            </HyperlinkButton.Command>
+                        </HyperlinkButton>
+                        <Button x:Name="DisconnectButton" x:Uid="DisconnectButton" HorizontalAlignment="Right" Style="{StaticResource UnaccentedEntityButtonStyle}">
+                            <Button.Command>
+                                <Binding Path="Action" />
+                            </Button.Command>
+                        </Button>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

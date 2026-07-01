@@ -1,0 +1,1 @@
+Slider to pick the thickness of the selected brush.

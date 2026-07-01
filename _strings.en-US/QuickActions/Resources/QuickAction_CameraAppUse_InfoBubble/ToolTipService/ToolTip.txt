@@ -1,0 +1,1 @@
+Settings changed here or in the app will affect the camera preview

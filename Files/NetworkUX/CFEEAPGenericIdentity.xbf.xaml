@@ -1,0 +1,26 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEEAPGenericIdentity">
+    <UserControl.Content>
+        <StackPanel Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <TextBlock x:Uid="NetworkConnectionEnterCredsTextBlock" Style="{StaticResource LabelTextBlockStyle}" Margin="0,0,0,8" />
+                <CheckBox x:Name="useLogon" x:Uid="NetworkConnectionUseLogonCheckBox">
+                    <CheckBox.IsChecked>
+                        <Binding Path="EAPMSChapv2Identity.UseLogonCred" Mode="TwoWay" />
+                    </CheckBox.IsChecked>
+                    <CheckBox.IsEnabled>
+                        <Binding Path="EAPMSChapv2Identity.IsLogonCredAllowed" />
+                    </CheckBox.IsEnabled>
+                    <CheckBox.Visibility>
+                        <Binding Path="EAPMSChapv2Identity.LogonCredAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </CheckBox.Visibility>
+                </CheckBox>
+                <CFEEAPMSChapv2Identity />
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

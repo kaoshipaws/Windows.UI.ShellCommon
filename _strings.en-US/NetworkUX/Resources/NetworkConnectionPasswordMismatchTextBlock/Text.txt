@@ -1,0 +1,1 @@
+The confirmation does not match the password. Type the password and confirmation again.

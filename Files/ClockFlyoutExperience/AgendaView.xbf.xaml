@@ -1,0 +1,584 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ClockFlyoutExperience"
+    xmlns:viewmodel="using:ClockFlyout.ViewModels"
+    xmlns:model="using:ClockFlyout.Models"
+    x:Class="ClockFlyoutExperience.AgendaView"
+    Height="235"
+    Width="360">
+    <UserControl.DataContext>
+        <NullExtension />
+    </UserControl.DataContext>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="NavigationRestColor" Color="#FFDFDFDF" />
+                    <SolidColorBrush x:Key="HighContrastMask" Color="#00FFFFFF" />
+                    <Double x:Key="AgendaSubLineOpacity" Value="0,6" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="NavigationRestColor" Color="#FF212121" />
+                    <SolidColorBrush x:Key="HighContrastMask" Color="#00FFFFFF" />
+                    <Double x:Key="AgendaSubLineOpacity" Value="0,6" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="NavigationRestColor" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HighContrastMask" Color="{ThemeResource SystemColorWindowColor}" />
+                    <Double x:Key="AgendaSubLineOpacity" Value="1" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <UriToVisibilityConverter x:Key="UriToVisibilityConverter" />
+            <TimeSpanToStringConverter x:Key="TimeSpanToStringConverter" />
+            <Style x:Key="TimePickerButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderBrush" Value="{ThemeResource TextControlBorderBrush}" />
+                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <StatusToVisibility x:Key="StatusToVisibility" />
+            <Style x:Key="NavigationButton" TargetType="Button">
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="Foreground" Value="{ThemeResource NavigationRestColor}" />
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ControlTemplate.Template>
+                                <Grid Margin="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="Text" Content="{TemplateBinding Content}" AccessibilityView="Raw" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    </Grid.Children>
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Text" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NavigationRestColor}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Text" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="Text" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHyperlinkBaseMediumBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="MonthHeaderNavigationButtonStyle" TargetType="Button" BasedOn="{StaticResource NavigationButton}">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+            <Style x:Key="MonthArrowsNavigationButtonStyle" TargetType="Button" BasedOn="{StaticResource NavigationButton}">
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="Margin" Value="15,0,0,0" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+            <InvListToVisibility x:Key="InvListToVisibility" />
+            <InvBoolToVisibilityConverter x:Key="InvBoolToVisibilityConverter" />
+            <DateTimeToStringConverter x:Key="DateTimeToStringConverter" />
+            <BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <BoolToSubjectBorderThickness x:Key="BoolToSubjectBorderThickness" />
+            <BoolToScrollPadding x:Key="BoolToScrollPadding" />
+            <Style x:Key="BaseTextStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+                <Setter Property="NumeralAlignment" Value="Tabular" />
+            </Style>
+            <Style x:Key="AgendaTimeWidthPadStyle" TargetType="StackPanel" />
+            <Style x:Key="AgendaItemTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+            <Style x:Key="AgendaItemStartTimeStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+            <Style x:Key="AgendaItemLocationStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Opacity" Value="{StaticResource AgendaSubLineOpacity}" />
+            </Style>
+            <Style x:Key="AgendaItemEndTimeStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Opacity" Value="{StaticResource AgendaSubLineOpacity}" />
+            </Style>
+            <Style x:Key="AgendaHeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+                <Setter Property="FontSize" Value="18" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid Margin="0,5,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition x:Name="AgendaRow" Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock
+                    Row="0"
+                    Margin="24,5,0,0"
+                    Style="{ThemeResource AgendaHeaderTextStyle}"
+                    NumeralAlignment="Tabular"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Padding="0"
+                    TextReadingOrder="Default">
+                    <TextBlock.Inlines>
+                        <Run>
+                            <Run.Text>
+                                <Binding Path="Title" />
+                            </Run.Text>
+                            <Run.Name>
+                                <Binding Path="AccTitle" />
+                            </Run.Name>
+                        </Run>
+                        <Verbatim Value=" " />
+                        <Run>
+                            <Run.Text>
+                                <Binding Path="LunarTitle" />
+                            </Run.Text>
+                            <Run.Language>
+                                <Binding Path="LunarAutomationLanguage" FallbackValue="zh-CN" />
+                            </Run.Language>
+                        </Run>
+                    </TextBlock.Inlines>
+                </TextBlock>
+                <Button x:Name="DiscardButton"
+                    Row="0"
+                    HorizontalAlignment="Right"
+                    Width="32"
+                    Height="32"
+                    Margin="0,0,12,0"
+                    Content=""
+                    Padding="0"
+                    Style="{StaticResource NavigationButton}">
+                    <Button.Visibility>
+                        <Binding Path="IsQuickComposeOpen" Converter="{StaticResource BoolToVisibilityConverter}" />
+                    </Button.Visibility>
+                </Button>
+                <ProgressRing Row="0" HorizontalAlignment="Right" Margin="0,0,50,0" Foreground="{ThemeResource SystemBaseHighColor}">
+                    <ProgressRing.Visibility>
+                        <Binding Path="Loading" />
+                    </ProgressRing.Visibility>
+                    <ProgressRing.IsActive>
+                        <Binding Path="Loading" />
+                    </ProgressRing.IsActive>
+                </ProgressRing>
+                <Grid Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid Row="0" Margin="24,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBox x:Name="SubjectTextBox"
+                                    Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    Padding="8,5,0,0"
+                                    Background="#00FFFFFF"
+                                    MaxLength="255">
+                                    <TextBox.Text>
+                                        <Binding Path="Subject" Mode="TwoWay" />
+                                    </TextBox.Text>
+                                    <TextBox.BorderThickness>
+                                        <Binding Path="IsQuickComposeOpen" Converter="{StaticResource BoolToSubjectBorderThickness}" />
+                                    </TextBox.BorderThickness>
+                                </TextBox>
+                                <ComboBox x:Name="CalendarComboBox"
+                                    Column="1"
+                                    Width="66"
+                                    Background="#00FFFFFF"
+                                    BorderThickness="0,1,1,1"
+                                    Margin="0">
+                                    <ComboBox.Visibility>
+                                        <Binding Path="IsQuickComposeOpen" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                    </ComboBox.Visibility>
+                                    <ComboBox.ItemsSource>
+                                        <Binding Path="Calendars" />
+                                    </ComboBox.ItemsSource>
+                                    <ComboBox.SelectedIndex>
+                                        <Binding Path="SelectedCalendarIndex" Mode="TwoWay" />
+                                    </ComboBox.SelectedIndex>
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <StackPanel.Children>
+                                                        <Ellipse x:Name="CalendarColorCircle" Height="16" Width="16" StrokeThickness="1" Stroke="{ThemeResource NavigationRestColor}" />
+                                                        <TextBlock x:Name="CalendarNameTextBlock" Margin="16,0,0,0" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid Row="1">
+                            <Grid.Visibility>
+                                <Binding Path="IsQuickComposeOpen" Converter="{StaticResource InvBoolToVisibilityConverter}" />
+                            </Grid.Visibility>
+                            <Grid.Children>
+                                <TextBlock x:Name="NoEventsText" Row="0" Margin="24,8,0,0" Style="{StaticResource AgendaItemTitleStyle}">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="Events" Converter="{StaticResource InvListToVisibility}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <ListView x:Name="EventList" Row="0" SelectionMode="None" IsItemClickEnabled="True">
+                                    <ListView.ItemsSource>
+                                        <Binding Path="Events" />
+                                    </ListView.ItemsSource>
+                                    <ListView.Margin>
+                                        <Binding Path="IsContentScrolling" Converter="{StaticResource BoolToScrollPadding}" />
+                                    </ListView.Margin>
+                                    <ListView.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <ItemsPanelTemplate.Template>
+                                                <StackPanel Spacing="4" Width="360" Orientation="Vertical" />
+                                            </ItemsPanelTemplate.Template>
+                                        </ItemsPanelTemplate>
+                                    </ListView.ItemsPanel>
+                                    <ListView.ItemContainerTransitions>
+                                        <TransitionCollection />
+                                    </ListView.ItemContainerTransitions>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <Grid Margin="-12,0,0,0" Width="372">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="8" />
+                                                        <ColumnDefinition Width="16" />
+                                                        <ColumnDefinition Width="348" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <Rectangle Margin="0,0,-1,0" Fill="{ThemeResource HighContrastMask}" />
+                                                        <Border Column="0" BorderThickness="2" />
+                                                        <Grid Column="0" />
+                                                        <Border Column="0" BorderThickness="2">
+                                                            <Border.Child>
+                                                                <Grid>
+                                                                    <Grid.Clip>
+                                                                        <RectangleGeometry />
+                                                                    </Grid.Clip>
+                                                                    <Grid.Children>
+                                                                        <Path StrokeThickness="3" Margin="-2,0,-5,-10">
+                                                                            <Path.Data>
+                                                                                <GeometryGroup>
+                                                                                    <GeometryGroup.Children>
+                                                                                        <LineGeometry StartPoint="7,-7" EndPoint="-3,3" />
+                                                                                        <LineGeometry StartPoint="7,-4" EndPoint="-3,6" />
+                                                                                        <LineGeometry StartPoint="7, 3" EndPoint="-3,13" />
+                                                                                        <LineGeometry StartPoint="7, 6" EndPoint="-3,16" />
+                                                                                        <LineGeometry StartPoint="7,13" EndPoint="-3,23" />
+                                                                                        <LineGeometry StartPoint="7,16" EndPoint="-3,26" />
+                                                                                        <LineGeometry StartPoint="7,23" EndPoint="-3,33" />
+                                                                                        <LineGeometry StartPoint="7,26" EndPoint="-3,36" />
+                                                                                        <LineGeometry StartPoint="7,33" EndPoint="-3,43" />
+                                                                                        <LineGeometry StartPoint="7,36" EndPoint="-3,46" />
+                                                                                        <LineGeometry StartPoint="7,43" EndPoint="-3,53" />
+                                                                                        <LineGeometry StartPoint="7,46" EndPoint="-3,56" />
+                                                                                        <LineGeometry StartPoint="7,53" EndPoint="-3,63" />
+                                                                                        <LineGeometry StartPoint="7,56" EndPoint="-3,66" />
+                                                                                        <LineGeometry StartPoint="7,63" EndPoint="-3,73" />
+                                                                                        <LineGeometry StartPoint="7,66" EndPoint="-3,76" />
+                                                                                        <LineGeometry StartPoint="7,73" EndPoint="-3,83" />
+                                                                                        <LineGeometry StartPoint="7,76" EndPoint="-3,86" />
+                                                                                        <LineGeometry StartPoint="7,83" EndPoint="-3,93" />
+                                                                                        <LineGeometry StartPoint="7,86" EndPoint="-3,96" />
+                                                                                    </GeometryGroup.Children>
+                                                                                </GeometryGroup>
+                                                                            </Path.Data>
+                                                                        </Path>
+                                                                    </Grid.Children>
+                                                                </Grid>
+                                                            </Border.Child>
+                                                        </Border>
+                                                        <Border Column="0" BorderThickness="2">
+                                                            <Border.Child>
+                                                                <Grid>
+                                                                    <Grid.Clip>
+                                                                        <RectangleGeometry />
+                                                                    </Grid.Clip>
+                                                                    <Grid.Children>
+                                                                        <Path Margin="0,0,0,-4">
+                                                                            <Path.Data>
+                                                                                <GeometryGroup>
+                                                                                    <GeometryGroup.Transform>
+                                                                                        <RotateTransform CenterX="2" CenterY="-1" Angle="45" />
+                                                                                    </GeometryGroup.Transform>
+                                                                                    <GeometryGroup.Children>
+                                                                                        <RectangleGeometry Rect="-1.5, -4.5, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect=" 5.6, -4.5, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="-1.5,  2.6, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect=" 5.6,  2.6, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="12.7,  2.6, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect=" 5.6,  9.7, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="12.7,  9.7, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="19.8,  9.7, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="12.7, 16.8, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="19.8, 16.8, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="26.9, 16.8, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="19.8, 23.9, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="26.9, 23.9, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="34.0, 23.9, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="26.9, 31.0, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="34.0, 31.0, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="41.1, 31.0, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="34.0, 38.1, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="41.1, 38.1, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="48.2, 38.1, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="41.1, 45.2, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="48.2, 45.2, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="55.3, 45.2, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="48.2, 52.3, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="55.3, 52.3, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="62.4, 52.3, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="55.3, 59.4, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="62.4, 59.4, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="69.5, 59.4, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="62.4, 66.5, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="69.5, 66.5, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="76.6, 66.5, 5.5, 5.5" />
+                                                                                        <RectangleGeometry Rect="69.5, 73.6, 5.5, 5.5" />
+                                                                                    </GeometryGroup.Children>
+                                                                                </GeometryGroup>
+                                                                            </Path.Data>
+                                                                        </Path>
+                                                                    </Grid.Children>
+                                                                </Grid>
+                                                            </Border.Child>
+                                                        </Border>
+                                                        <Grid Column="2" VerticalAlignment="Center">
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                            </Grid.RowDefinitions>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="24" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <StackPanel Row="0" Column="0" VerticalAlignment="Center" Style="{StaticResource AgendaTimeWidthPadStyle}">
+                                                                    <StackPanel.Children>
+                                                                        <TextBlock Style="{ThemeResource AgendaItemStartTimeStyle}" />
+                                                                        <TextBlock Margin="0,2,0,0" Style="{ThemeResource AgendaItemEndTimeStyle}" />
+                                                                    </StackPanel.Children>
+                                                                </StackPanel>
+                                                                <StackPanel Row="0" Column="1" VerticalAlignment="Center">
+                                                                    <StackPanel.Children>
+                                                                        <TextBlock Style="{ThemeResource AgendaItemTitleStyle}" />
+                                                                        <TextBlock Margin="0,1" Style="{ThemeResource AgendaItemLocationStyle}" />
+                                                                    </StackPanel.Children>
+                                                                </StackPanel>
+                                                                <StackPanel Row="1" Column="1" Margin="0,4,0,0" Orientation="Horizontal">
+                                                                    <StackPanel.Children>
+                                                                        <Button x:Name="MJButton" Style="{ThemeResource ButtonRevealStyle}">
+                                                                            <Button.Resources>
+                                                                                <ResourceDictionary>
+                                                                                    <ResourceDictionary.ThemeDictionaries>
+                                                                                        <ResourceDictionary x:Key="Light">
+                                                                                            <StaticResource x:Key="ButtonRevealBackground" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBackgroundPressed" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBackgroundPointerOver" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+                                                                                            <StaticResource x:Key="ButtonForeground" ResourceKey="SystemChromeWhiteColor" />
+                                                                                            <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="SystemChromeWhiteColor" />
+                                                                                            <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="SystemChromeWhiteColor" />
+                                                                                        </ResourceDictionary>
+                                                                                        <ResourceDictionary x:Key="Dark">
+                                                                                            <StaticResource x:Key="ButtonRevealBackground" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBackgroundPressed" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBackgroundPointerOver" ResourceKey="SystemControlHighlightAccentRevealBackgroundBrush" />
+                                                                                            <StaticResource x:Key="ButtonForeground" ResourceKey="SystemChromeWhiteColor" />
+                                                                                            <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="SystemChromeWhiteColor" />
+                                                                                            <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="SystemChromeWhiteColor" />
+                                                                                        </ResourceDictionary>
+                                                                                        <ResourceDictionary x:Key="HighContrast">
+                                                                                            <StaticResource x:Key="ButtonRevealBorderBrush" ResourceKey="ButtonBorderThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBorderBrushPressed" ResourceKey="ButtonBorderThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBorderBrushPointerOver" ResourceKey="ButtonBorderThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBackground" ResourceKey="ButtonBackgroundThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBackgroundPressed" ResourceKey="ButtonPressedBackgroundThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonRevealBackgroundPointerOver" ResourceKey="ButtonPointerOverBackgroundThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonForeground" ResourceKey="ButtonForegroundThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="ButtonPressedForegroundThemeBrush" />
+                                                                                            <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="ButtonPointerOverForegroundThemeBrush" />
+                                                                                        </ResourceDictionary>
+                                                                                    </ResourceDictionary.ThemeDictionaries>
+                                                                                </ResourceDictionary>
+                                                                            </Button.Resources>
+                                                                        </Button>
+                                                                        <Button x:Name="MRLButton" Margin="6,0,0,0" />
+                                                                    </StackPanel.Children>
+                                                                </StackPanel>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </Grid.Children>
+                        </Grid>
+                        <ScrollViewer Row="1">
+                            <ScrollViewer.Visibility>
+                                <Binding Path="IsQuickComposeOpen" Converter="{StaticResource BoolToVisibilityConverter}" />
+                            </ScrollViewer.Visibility>
+                            <ScrollViewer.Margin>
+                                <Binding Path="IsContentScrolling" Converter="{StaticResource BoolToScrollPadding}" />
+                            </ScrollViewer.Margin>
+                            <ScrollViewer.Content>
+                                <StackPanel Row="2" Orientation="Vertical" Padding="24,0">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="IsQuickComposeOpen" Converter="{StaticResource BoolToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <StackPanel Orientation="Horizontal">
+                                            <StackPanel.Children>
+                                                <FontIcon
+                                                    Column="0"
+                                                    FontFamily="Segoe MDL2 Assets"
+                                                    FontSize="16"
+                                                    Glyph=""
+                                                    Opacity="{StaticResource AgendaSubLineOpacity}"
+                                                    Margin="0,0,16,0" />
+                                                <Button x:Name="StartTimeButton" Style="{StaticResource TimePickerButtonStyle}">
+                                                    <Button.Content>
+                                                        <Binding Path="StartTime" Converter="{StaticResource TimeSpanToStringConverter}" />
+                                                    </Button.Content>
+                                                    <Button.Name>
+                                                        <Binding Path="StartTimeAccessibleName" />
+                                                    </Button.Name>
+                                                </Button>
+                                                <TextBlock x:Name="StartAndEndTimeIntervalLabelText" VerticalAlignment="Center" Margin="12,0" Opacity="{StaticResource AgendaSubLineOpacity}" />
+                                                <Button x:Name="EndTimeButton" Style="{StaticResource TimePickerButtonStyle}">
+                                                    <Button.Content>
+                                                        <Binding Path="EndTime" Converter="{StaticResource TimeSpanToStringConverter}" />
+                                                    </Button.Content>
+                                                    <Button.Name>
+                                                        <Binding Path="EndTimeAccessibleName" />
+                                                    </Button.Name>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <Grid Margin="0,24,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <FontIcon
+                                                    Column="0"
+                                                    FontFamily="Segoe MDL2 Assets"
+                                                    FontSize="16"
+                                                    Glyph=""
+                                                    Opacity="{StaticResource AgendaSubLineOpacity}"
+                                                    Margin="0,0,16,0" />
+                                                <TextBox x:Name="LocationTextBox"
+                                                    Column="1"
+                                                    Background="#00FFFFFF"
+                                                    BorderThickness="0,0,0,1"
+                                                    Padding="8,5,0,0"
+                                                    MaxLength="255">
+                                                    <TextBox.Text>
+                                                        <Binding Path="Location" Mode="TwoWay" />
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Padding="0,24,0,0">
+                                            <StackPanel.Children>
+                                                <Button x:Name="SaveButton" FontSize="15" MinWidth="88" Margin="0,0,8,0">
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="IsSaveButtonEnabled" />
+                                                    </Button.IsEnabled>
+                                                    <Button.Resources>
+                                                        <ResourceDictionary>
+                                                            <ResourceDictionary.ThemeDictionaries>
+                                                                <ResourceDictionary x:Key="Dark">
+                                                                    <SolidColorBrush x:Key="ButtonBackground" Color="{ThemeResource SystemAccentColor}" />
+                                                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource SystemBaseMediumLowColor}" />
+                                                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource SystemAccentColor}" />
+                                                                </ResourceDictionary>
+                                                                <ResourceDictionary x:Key="Light">
+                                                                    <SolidColorBrush x:Key="ButtonForeground" Color="#FFFFFFFF" />
+                                                                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FFFFFFFF" />
+                                                                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFFFF" />
+                                                                    <SolidColorBrush x:Key="ButtonBackground" Color="{ThemeResource SystemAccentColor}" />
+                                                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource SystemBaseMediumLowColor}" />
+                                                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource SystemAccentColor}" />
+                                                                </ResourceDictionary>
+                                                                <ResourceDictionary x:Key="HighContrast">
+                                                                    <SolidColorBrush x:Key="ButtonBackground" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                                                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                                                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                                                                </ResourceDictionary>
+                                                            </ResourceDictionary.ThemeDictionaries>
+                                                        </ResourceDictionary>
+                                                    </Button.Resources>
+                                                </Button>
+                                                <Button x:Name="MoreDetailsButton" FontSize="15">
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="IsMoreDetailsButtonEnabled" />
+                                                    </Button.IsEnabled>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

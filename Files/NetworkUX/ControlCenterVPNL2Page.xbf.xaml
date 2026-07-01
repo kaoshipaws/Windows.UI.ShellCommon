@@ -1,0 +1,106 @@
+<MainPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:vm="using:NetworkUX.ViewModel"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.ControlCenterVPNL2Page">
+    <MainPageBase.Resources>
+        <DataTemplate x:Key="VpnCategoryListTemplate">
+            <DataTemplate.Template>
+                <SettingsListView x:Name="VPNNetworkList"
+                    ItemContainerAutomationNameBindPath="AccessibilityName"
+                    ItemContainerAutomationNameBindSourceName="EntityListItemControl"
+                    ItemTemplate="{StaticResource CategoryListUnselectedItemTemplate}"
+                    SelectedItemTemplate="{StaticResource CategoryListSelectedItemTemplate}"
+                    DefaultFocusMode="ItemsControlFirstChild"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    ItemContainerStyle="{ThemeResource NetworkEntityListViewItemStyle}">
+                    <SettingsListView.AutomationId>
+                        <Binding Path="AutomationId" ConverterParameter="ListView" Converter="{StaticResource AutomationIdConverter}" />
+                    </SettingsListView.AutomationId>
+                    <SettingsListView.ItemsSource>
+                        <Binding Path="Value.View" />
+                    </SettingsListView.ItemsSource>
+                    <SettingsListView.SelectedIndex>
+                        <Binding Path="ActiveIndex" />
+                    </SettingsListView.SelectedIndex>
+                    <SettingsListView.IsEnabled>
+                        <Binding Path="IsEnabled" />
+                    </SettingsListView.IsEnabled>
+                </SettingsListView>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <ResourceLoaderConverter x:Key="ResourceLoaderConverter" />
+        <NegatedBooleanToDoubleConverter x:Key="NegatedBooleanToDoubleConverter" />
+        <MediaTypeToGlyphConverter x:Key="MediaTypeToGlyphConverter" />
+        <ConnectivityToPreCFEConverter x:Key="ConnectivityToPreCFEConverter" />
+        <CollapsedWhenNullOrEmptyConverter x:Key="CollapsedWhenNullOrEmptyConverter" />
+        <CollapsedWhenNotNullOrEmptyConverter x:Key="CollapsedWhenNotNullOrEmptyConverter" />
+        <AutomationIdConverter x:Key="AutomationIdConverter" />
+    </MainPageBase.Resources>
+    <MainPageBase.Content>
+        <Grid x:Name="NetworkFlyoutGrid" Background="#00FFFFFF">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="AcrylicStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoAcrylic" />
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="NetworkFlyoutGrid.Background" Value="{ThemeResource SystemControlAcrylicElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="NetworkFlyoutGrid.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <StackPanel Row="0" Margin="0,-4,0,0">
+                    <StackPanel.Children>
+                        <StackPanel x:Name="ProgressBarPanel" Height="4" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <ScrollViewer x:Name="MainScrollViewer" Row="1" ZoomMode="Disabled" VerticalScrollBarVisibility="Auto" Style="{StaticResource MainScrollViewerStyle}">
+                    <ScrollViewer.Content>
+                        <StackPanel x:Name="MainScrollViewerStackPanel">
+                            <StackPanel.Children>
+                                <StackPanel>
+                                    <StackPanel.Visibility>
+                                        <Binding Path="IsLoading" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <ContentControl ContentTemplate="{StaticResource VpnCategoryListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                            <ContentControl.Visibility>
+                                                <Binding Path="ShouldUseMua" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </ContentControl.Visibility>
+                                            <ContentControl.Content>
+                                                <SettingEntry x:Name="WiFiCategoryListMUA" Id="SystemSettings_Vpn_Connections_Flyout_MUA" IsUserRequired="True" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                        <ContentControl ContentTemplate="{StaticResource VpnCategoryListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                            <ContentControl.Visibility>
+                                                <Binding Path="ShouldUseMua" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                            </ContentControl.Visibility>
+                                            <ContentControl.Content>
+                                                <SettingEntry x:Name="WiFiCategoryListSUA" Id="SystemSettings_Vpn_Connections_Flyout" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </Grid.Children>
+        </Grid>
+    </MainPageBase.Content>
+</MainPageBase>

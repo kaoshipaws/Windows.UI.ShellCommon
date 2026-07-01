@@ -1,0 +1,90 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEWiFiWCNCombo">
+    <UserControl.Content>
+        <StackPanel ButtonName="NextButton" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <TextBlock x:Name="WiFiPassKeyLabel" x:Uid="WiFiPassKeyLabel" Style="{StaticResource LabelTextBlockStyle}" />
+                <PasswordBox x:Name="WCNComboPasswordBox" Style="{StaticResource DialogPasswordBoxStyle}" MaxLength="64">
+                    <PasswordBox.LabeledBy>
+                        <Binding ElementName="WiFiPassKeyLabel" />
+                    </PasswordBox.LabeledBy>
+                    <PasswordBox.Password>
+                        <Binding Path="WiFiWCNCombo.WCNKey" Mode="TwoWay" />
+                    </PasswordBox.Password>
+                    <PasswordBox.IsEnabled>
+                        <Binding Path="WiFiWCNCombo.SettingsUnObtained" />
+                    </PasswordBox.IsEnabled>
+                </PasswordBox>
+                <TextBlock x:Name="WiFiPassKeyMismatchLabel" x:Uid="WiFiPassKeyMismatchLabel" AutomationId="WiFiPassKeyMismatchLabel" LiveSetting="Assertive" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiWCNCombo.KeyMismatch" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock x:Name="WiFiPassKeyProfileMismatchLabel" x:Uid="WiFiPassKeyProfileMismatchLabel" AutomationId="WiFiPassKeyProfileMismatchLabel" LiveSetting="Assertive" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiWCNCombo.ProfileMismatch" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel x:Name="WiFiWCNGettingSettingsStackPanel" Orientation="Horizontal">
+                    <StackPanel.Visibility>
+                        <Binding Path="WiFiWCNCombo.SettingsUnObtained" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="WiFiWCNGettingSettingsLabel" Style="{StaticResource LabelTextBlockStyle}" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel>
+                    <StackPanel.Visibility>
+                        <Binding Path="WiFiWCNCombo.SettingsUnObtained" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.Visibility>
+                                <Binding Path="WiFiWCNCombo.CannotGetSettings" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                            </Grid.Visibility>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Uid="WiFiWCNComboLabel" Row="0" Column="0" Style="{StaticResource LabelTextBlockStyle}" />
+                            </Grid.Children>
+                        </Grid>
+                        <TextBlock x:Uid="WiFiWCNCannotGetSettingsLabel" Style="{StaticResource ErrorTextBlockStyle}">
+                            <TextBlock.Visibility>
+                                <Binding Path="WiFiWCNCombo.CannotGetSettings" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel Style="{StaticResource CfeButtonPanel}">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource CfeButtonSpacerWidth}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="NextButton" x:Uid="NextButton" Column="0" Style="{StaticResource CfePrimaryButtonStyle}">
+                                    <Button.IsEnabled>
+                                        <Binding Path="WiFiWCNCombo.SettingsUnObtained" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Button.IsEnabled>
+                                </Button>
+                                <Button x:Uid="NetworkConnectionCancelButton" Column="2" Style="{StaticResource CfeSecondaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="Action" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

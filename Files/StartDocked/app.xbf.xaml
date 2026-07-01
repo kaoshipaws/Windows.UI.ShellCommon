@@ -1,0 +1,16 @@
+<Application xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:StartDocked" x:Class="StartDocked.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="FluentResources.xaml" />
+                <ResourceDictionary Source="SharedThemeManagerBrushes.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="ThemeAccentLight2Brush" />
+            <SolidColorBrush x:Key="ThemeAccentLight1Brush" />
+            <SolidColorBrush x:Key="ThemeAccentDark2Brush" />
+            <SolidColorBrush x:Key="ThemeAccentDark1Brush" />
+            <SolidColorBrush x:Key="ThemeAccentBrush" />
+            <String x:Key="AppName" Value="StartDocked" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

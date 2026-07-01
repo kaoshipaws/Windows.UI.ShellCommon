@@ -1,0 +1,706 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:DevicesFlowUI">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="UnpairedDeviceDiscoveryConnectionExperienceBackroundBrush" Color="#00FFFFFF" />
+            <Style x:Key="TopologyTileGlyphMediumLowStyle" TargetType="TextBlock" BasedOn="{StaticResource TopologyTileGlyphStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource ForegroundBaseMediumLowBrush}" />
+            </Style>
+            <SolidColorBrush x:Key="ListItemPressBrush" Color="{ThemeResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="ListItemHoverBrush" Color="{ThemeResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="HyperlinkRestBrush" Color="{ThemeResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="HyperlinkPressedBrush" Color="{ThemeResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush x:Key="HyperlinkPointerOverBrush" Color="{ThemeResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="HyperlinkDisabledBrush" Color="{ThemeResource SystemBaseLowColor}" />
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#99000000" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="UnpairedDeviceDiscoveryConnectionExperienceBackroundBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <Style x:Key="TopologyTileGlyphMediumLowStyle" TargetType="TextBlock" BasedOn="{StaticResource TopologyTileGlyphStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource ForegroundBaseMediumLowBrush}" />
+            </Style>
+            <SolidColorBrush x:Key="ListItemPressBrush" Color="{StaticResource SystemAltMediumLowColor}" />
+            <SolidColorBrush x:Key="ListItemHoverBrush" Color="{StaticResource SystemAltMediumColor}" />
+            <SolidColorBrush x:Key="HyperlinkRestBrush" Color="{ThemeResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="HyperlinkPressedBrush" Color="{ThemeResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush x:Key="HyperlinkPointerOverBrush" Color="{ThemeResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="HyperlinkDisabledBrush" Color="{ThemeResource SystemBaseLowColor}" />
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#99000000" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="UnpairedDeviceDiscoveryConnectionExperienceBackroundBrush" Color="#00FFFFFF" />
+            <Style x:Key="TopologyTileGlyphMediumLowStyle" TargetType="TextBlock" BasedOn="{StaticResource TopologyTileGlyphStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource ForegroundBaseMediumLowBrush}" />
+            </Style>
+            <SolidColorBrush x:Key="ListItemPressBrush" Color="{ThemeResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="ListItemHoverBrush" Color="{ThemeResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="HyperlinkRestBrush" Color="{ThemeResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="HyperlinkPressedBrush" Color="{ThemeResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush x:Key="HyperlinkPointerOverBrush" Color="{ThemeResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="HyperlinkDisabledBrush" Color="{ThemeResource SystemBaseLowColor}" />
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#B2FFFFFF" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="UnpairedDeviceDiscoveryConnectionExperienceBackroundBrush" Color="#00FFFFFF" />
+            <Style x:Key="TopologyTileGlyphMediumLowStyle" TargetType="TextBlock" BasedOn="{StaticResource TopologyTileGlyphStyle}" />
+            <SolidColorBrush x:Key="ListItemPressBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ListItemHoverBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="HyperlinkRestBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="HyperlinkPressedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="HyperlinkPointerOverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="HyperlinkDisabledBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <Color x:Key="ForegroundSecondaryRestColor" Value="#FFFF0000" />
+            <SolidColorBrush x:Key="ForegroundSecondaryRestBrush" Color="{StaticResource ForegroundSecondaryRestColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="TransparentProgressStyle" TargetType="ProgressBar">
+        <Setter Property="Background" Value="#00FFFFFF" />
+    </Style>
+    <Style x:Key="TopologyTileGlyphStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DeviceGlyphsFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource TopologyTileGlyphFontSize}" />
+        <Setter Property="AccessibilityView" Value="Raw" />
+    </Style>
+    <Style x:Key="TopologyTileGlyphRepaintStyle" BasedOn="{StaticResource TopologyTileGlyphStyle}" TargetType="TextBlock">
+        <Setter Property="Margin" Value="{StaticResource TopologyTileGlyphRepaintMargin}" />
+    </Style>
+    <Style x:Key="TopologyTileGlyphMediumLowRepaintStyle" TargetType="TextBlock" BasedOn="{StaticResource TopologyTileGlyphMediumLowStyle}">
+        <Setter Property="Margin" Value="{StaticResource TopologyTileGlyphRepaintMargin}" />
+    </Style>
+    <Style x:Key="ShowSearchBoxMagnifyingGlassGlyphStyle" TargetType="TextBlock">
+        <Setter Property="Text" Value="" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontFamily" Value="{StaticResource DeviceGlyphsFontFamily}" />
+        <Setter Property="AccessibilityView" Value="Raw" />
+    </Style>
+    <Style x:Key="ShowSearchBoxButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="12" />
+    </Style>
+    <Style x:Key="SetupNowListViewItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+        <Setter Property="MinHeight" Value="Auto" />
+        <Setter Property="Padding" Value="11,8,0,10" />
+    </Style>
+    <Style x:Key="SecondaryBodyStyleWcos" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundSecondaryRestBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="ScrollViewerWcosStyle" TargetType="ScrollViewer">
+        <Setter Property="HorizontalScrollMode" Value="Disabled" />
+        <Setter Property="VerticalScrollMode" Value="Auto" />
+        <Setter Property="IsHorizontalRailEnabled" Value="True" />
+        <Setter Property="IsVerticalRailEnabled" Value="True" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+    <Style x:Key="ProjectDeviceTileNameStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style x:Key="PairingPinTextStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}" />
+    <Style x:Key="PairingDialogButtonStyle" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="PairingDialogBoxStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource BackgroundChromeMediumLowBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundAccentBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource ContentDialogBorderWidth}" />
+        <Setter Property="MaxWidth" Value="{ThemeResource ContentDialogMaxWidth}" />
+    </Style>
+    <Style x:Key="MiracastLatencySettingsGlyphStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontFamily" Value="{StaticResource MiracastBannerFontFamily}" />
+        <Setter Property="AccessibilityView" Value="Raw" />
+    </Style>
+    <Style x:Key="MiracastButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Margin" Value="2" />
+        <Setter Property="Padding" Value="2" />
+    </Style>
+    <Style x:Key="MiracastBannerTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style x:Key="MainViewTopologyItemStyle" TargetType="ContentControl">
+        <Setter Property="Height" Value="{StaticResource TopologyItemHeight}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="MainFrameContentStyle" TargetType="ContentControl">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="ListViewWithNoFlickerOnUpdateStyle" TargetType="ListView">
+        <Setter Property="ItemContainerTransitions">
+            <Setter.Value>
+                <TransitionCollection>
+                    <RepositionThemeTransition />
+                    <AddDeleteThemeTransition />
+                    <ReorderThemeTransition />
+                </TransitionCollection>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Double x:Key="ListViewItemContentTranslateX" Value="25,5" />
+    <Style x:Key="ListHeaderStyleBluetooth" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="16,10,16,12" />
+    </Style>
+    <Style x:Key="LaunchLinkStyle" TargetType="HyperlinkButton">
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Foreground" Value="{ThemeResource HyperlinkRestBrush}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <DataTemplate.Template>
+                        <TextBlock TextDecorations="Underline" TextWrapping="Wrap">
+                            <TextBlock.Text>
+                                <Binding />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </DataTemplate.Template>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HyperlinkButton">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource HyperlinkPointerOverBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource HyperlinkPressedBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource HyperlinkDisabledBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <ContentPresenter x:Name="ContentPresenter"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Padding="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AccessibilityView="Raw" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="InterfaceTileGlyphWcosStyle" BasedOn="{StaticResource TopologyTileGlyphStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource DeviceGlyphFontWcosSize}" />
+        <Setter Property="Margin" Value="4,12,8,0" />
+    </Style>
+    <Style x:Key="InterfaceTileGlyphStyle" BasedOn="{StaticResource TopologyTileGlyphStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource InterfaceTileGlyphFontSize}" />
+    </Style>
+    <Style x:Key="InstallationCommandButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Margin" Value="15,16,15,0" />
+    </Style>
+    <Double x:Key="IconButtonSize" Value="15" />
+    <Style x:Key="ExpandToggleGlyph" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DeviceGlyphsFontFamily}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="AccessibilityView" Value="Raw" />
+    </Style>
+    <Style x:Key="EntityPrimaryTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="MaxLines" Value="2" />
+        <Setter Property="TextTrimming" Value="Clip" />
+        <Setter Property="TextWrapping" Value="WrapWholeWords" />
+    </Style>
+    <Style x:Key="DisabledTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="Margin" Value="24,12,24,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="DisabledTextHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+        <Setter Property="Margin" Value="24,77,24,0" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="DisabledTextHeaderStyleBluetooth" TargetType="TextBlock" BasedOn="{StaticResource DisabledTextHeaderStyle}">
+        <Setter Property="Margin" Value="24,108,24,0" />
+    </Style>
+    <Style x:Key="DevicesFlowScrollBarStyle" TargetType="ScrollBar">
+        <Setter Property="MinWidth" Value="12" />
+        <Setter Property="MinHeight" Value="12" />
+        <Setter Property="MaxWidth" Value="12" />
+        <Setter Property="Margin" Value="1,0" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="Root">
+                            <Grid.Resources>
+                                <ControlTemplate x:Key="VerticalThumbTemplate" TargetType="Thumb">
+                                    <ControlTemplate.Template>
+                                        <Rectangle x:Name="ThumbVisual" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}">
+                                            <Rectangle.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ThumbVisual" TargetProperty="Fill">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ThumbVisual" TargetProperty="Fill">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0" To="0" TargetProperty="Opacity" TargetName="ThumbVisual" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Rectangle.VisualStateGroups>
+                                        </Rectangle>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalIncrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <FontIcon x:Name="Arrow" FontFamily="{ThemeResource SymbolThemeFontFamily}" Glyph="" Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}" FontSize="6" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalDecrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <FontIcon x:Name="Arrow" FontFamily="{ThemeResource SymbolThemeFontFamily}" Glyph="" Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}" FontSize="6" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="RepeatButtonTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root" Background="#00FFFFFF">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                            </Grid.Resources>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation Duration="0" To="0,5" TargetProperty="Opacity" TargetName="Root" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="VerticalTrackRect" TargetProperty="Stroke">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledTransparentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="VerticalPanningThumb" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledChromeHighBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ScrollingIndicatorStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="TouchIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="VerticalPanningRoot" />
+                                                        <FadeOutThemeAnimation TargetName="VerticalRoot" />
+                                                        <ObjectAnimationUsingKeyFrames Duration="0" TargetProperty="Visibility" TargetName="VerticalRoot">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Collapsed" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MouseIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="VerticalRoot" />
+                                                        <FadeOutThemeAnimation TargetName="VerticalPanningRoot" />
+                                                        <ObjectAnimationUsingKeyFrames Duration="0" TargetProperty="Visibility" TargetName="VerticalPanningRoot">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Collapsed" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="VerticalRoot">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Boolean Value="True" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="NoIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="VerticalPanningRoot" />
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="VerticalRoot" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid x:Name="VerticalRoot" IsHitTestVisible="False">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle x:Name="VerticalTrackRect"
+                                            Margin="0"
+                                            RowSpan="5"
+                                            Fill="{ThemeResource ScrollBarTrackBrush}"
+                                            StrokeThickness="{ThemeResource ScrollBarTrackBorderThemeThickness}"
+                                            Stroke="{ThemeResource SystemControlForegroundTransparentBrush}" />
+                                        <RepeatButton x:Name="VerticalSmallDecrease"
+                                            HorizontalAlignment="Center"
+                                            Height="12"
+                                            MinWidth="12"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Template="{StaticResource VerticalDecrementTemplate}" />
+                                        <RepeatButton x:Name="VerticalLargeDecrease"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Height="0"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Row="1"
+                                            Template="{StaticResource RepeatButtonTemplate}" />
+                                        <Thumb x:Name="VerticalThumb"
+                                            AccessibilityView="Raw"
+                                            Width="12"
+                                            MinHeight="48"
+                                            Row="2"
+                                            Template="{StaticResource VerticalThumbTemplate}" />
+                                        <RepeatButton x:Name="VerticalLargeIncrease"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Row="3"
+                                            Template="{StaticResource RepeatButtonTemplate}" />
+                                        <RepeatButton x:Name="VerticalSmallIncrease"
+                                            HorizontalAlignment="Center"
+                                            Height="12"
+                                            MinWidth="12"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Row="4"
+                                            Template="{StaticResource VerticalIncrementTemplate}" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="VerticalPanningRoot" MinHeight="12">
+                                    <Grid.Children>
+                                        <Border x:Name="VerticalPanningThumb"
+                                            VerticalAlignment="Top"
+                                            Background="{ThemeResource ScrollBarTouchThumbBrush}"
+                                            BorderThickness="0"
+                                            MinHeight="12"
+                                            Width="4" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <ThemeShadow x:Name="DevicesFlowFrameShadow" x:Key="DevicesFlowFrameShadow" />
+    <Style x:Key="DeviceTypeDescriptionStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style x:Key="DeviceTypeDescriptionStyleWcos" BasedOn="{StaticResource DeviceTypeDescriptionStyle}" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlPageTextBaseMediumBrush}" />
+    </Style>
+    <Style x:Key="DeviceTileDividerLineStyle" TargetType="Rectangle">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Fill" Value="{ThemeResource SystemControlPageTextBaseMediumBrush}" />
+        <Setter Property="Opacity" Value="0,08" />
+        <Setter Property="Margin" Value="4,12,4,14" />
+    </Style>
+    <Style x:Key="DeviceObjectActionsStyle" TargetType="ContentControl">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Double x:Key="DeviceGlyphFontWcosSize" Value="16" />
+    <Style x:Key="DeviceErrorLinkTextStyle" TargetType="HyperlinkButton" BasedOn="{StaticResource LaunchLinkStyle}">
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style x:Key="DeviceDiscoveryErrorMessageTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}" />
+    <Style x:Key="ConnectionCommandButtonStyle" TargetType="Button" />
+    <Style x:Key="ConnectableDevicesControlContentStyle" TargetType="ContentControl">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="CaptionStyleWcos" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundSecondaryRestBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="BatteryGlyphStyle" BasedOn="{StaticResource TopologyTileGlyphStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+    <Style x:Key="BaseMenuFlyoutPresenterStyle" TargetType="MenuFlyoutPresenter">
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundChromeHighBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource FlyoutBorderThemeThickness}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HorizontalScrollMode" Value="Disabled" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VerticalScrollMode" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="IsHorizontalRailEnabled" Value="False" />
+        <Setter Property="IsVerticalRailEnabled" Value="False" />
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="96" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuFlyoutPresenter">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}">
+                            <Grid.Children>
+                                <ScrollViewer x:Name="MenuFlyoutPresenterScrollViewer"
+                                    MinWidth="160"
+                                    Padding="{ThemeResource MenuFlyoutPresenterThemePadding}"
+                                    Margin="{TemplateBinding BorderThickness}"
+                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                    HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                    VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                    IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                    IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                    ZoomMode="{TemplateBinding ZoomMode}"
+                                    AccessibilityView="Raw">
+                                    <ScrollViewer.Content>
+                                        <ItemsPresenter Margin="{TemplateBinding Padding}" />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                                <Border x:Name="MenuFlyoutPresenterBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="BaseAltTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+</ResourceDictionary>

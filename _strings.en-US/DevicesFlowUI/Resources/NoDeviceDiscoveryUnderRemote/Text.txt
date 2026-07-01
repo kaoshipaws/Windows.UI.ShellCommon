@@ -1,0 +1,1 @@
+We can’t search for devices during a remote connection.

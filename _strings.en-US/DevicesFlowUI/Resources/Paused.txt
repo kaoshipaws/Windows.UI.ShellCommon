@@ -1,0 +1,1 @@
+Paused, but still connected to %1!s!.

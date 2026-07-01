@@ -1,0 +1,1 @@
+Allow mouse, keyboard, touch, and pen input from this device

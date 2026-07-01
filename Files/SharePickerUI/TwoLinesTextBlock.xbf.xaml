@@ -1,0 +1,10 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SharePickerUI.TwoLinesTextBlock">
+    <UserControl.Content>
+        <TextBlock x:Name="InnerTextBlock" Style="{StaticResource ShareItemTextBlockStyle2LineSV}" Width="84" TextTrimming="CharacterEllipsis" />
+    </UserControl.Content>
+</UserControl>

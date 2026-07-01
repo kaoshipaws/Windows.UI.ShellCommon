@@ -1,0 +1,97 @@
+<UserControl x:Name="FocusSessionControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    x:Class="ActionCenter.FocusSessionControl">
+    <UserControl.Content>
+        <Grid x:Name="FocusGrid" Padding="16,12" Background="{ThemeResource ShellSurfaceOverlayBrush}" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource HorizontalRuleBrush}">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="FocusDefaultState" />
+                        <VisualState x:Name="FocusActivatedState">
+                            <VisualState.Setters>
+                                <Setter Target="FocusTimeSelector.Visibility" Value="Collapsed" />
+                                <Setter Target="FocusingText.Visibility" Value="Visible" />
+                                <Setter Target="StartButton.Visibility" Value="Collapsed" />
+                                <Setter Target="StopButton.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Grid x:Name="FocusStateGrid" Column="0">
+                            <Grid.Children>
+                                <Grid x:Name="FocusTimeSelector">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Button x:Name="DecreaseTimeButton" x:Uid="FocusSession_DecreaseTimeButton" Column="0" Style="{ThemeResource ExpandCollapseButtonStyle}" VerticalAlignment="Center">
+                                            <Button.Content>
+                                                <FontIcon Glyph="" FontSize="12" />
+                                            </Button.Content>
+                                        </Button>
+                                        <Grid Column="1" MinWidth="73" Margin="4,0">
+                                            <Grid.Children>
+                                                <TextBlock x:Name="DurationTextBlock" TextWrapping="WrapWholeWords" MaxWidth="100" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <TextBlock.Inlines>
+                                                        <Run x:Name="DurationTime" FontWeight="SemiBold" />
+                                                        <Verbatim Value=" " />
+                                                        <Run x:Name="DurationUnit" x:Uid="FocusSession_DurationUnitTextBlock" Foreground="{ThemeResource NotificationSecondaryTextBrush}" />
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Button x:Name="IncreaseTimeButton" x:Uid="FocusSession_IncreaseTimeButton" Column="2" Style="{ThemeResource ExpandCollapseButtonStyle}" VerticalAlignment="Center">
+                                            <Button.Content>
+                                                <FontIcon Glyph="" FontSize="12" />
+                                            </Button.Content>
+                                        </Button>
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock x:Name="FocusingText" x:Uid="FocusSession_FocusingTextBlock" VerticalAlignment="Center" TextWrapping="WrapWholeWords" Visibility="Collapsed" />
+                            </Grid.Children>
+                        </Grid>
+                        <Grid x:Name="FocusControlGrid" Column="1" HorizontalAlignment="Right">
+                            <Grid.Children>
+                                <Button x:Name="StartButton" Style="{StaticResource PlatedButtonStyle}" MinWidth="72">
+                                    <Button.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <StackPanel.Children>
+                                                <FontIcon Glyph="" FontSize="12" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                <TextBlock x:Name="StartButtonText" x:Uid="FocusSession_StartButtonTextBlock" TextWrapping="WrapWholeWords" MaxWidth="126" VerticalAlignment="Center" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Button.Content>
+                                </Button>
+                                <Button x:Name="StopButton" Style="{StaticResource PlatedButtonStyle}" Visibility="Collapsed" MinWidth="72">
+                                    <Button.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <StackPanel.Children>
+                                                <FontIcon Glyph="" FontSize="12" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                <TextBlock x:Name="StopButtonText" x:Uid="FocusSession_StopButtonTextBlock" TextWrapping="WrapWholeWords" MaxWidth="164" VerticalAlignment="Center" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

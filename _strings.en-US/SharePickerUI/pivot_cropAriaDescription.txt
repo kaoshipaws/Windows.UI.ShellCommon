@@ -1,0 +1,1 @@
+Select to crop, rotate and flip the photo.

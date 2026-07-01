@@ -1,0 +1,103 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:SharedUtilities">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+            <Style x:Key="UnderlinedHyperlinkButtonStyle" TargetType="HyperlinkButton">
+                <Setter Property="Foreground" Value="{ThemeResource SystemControlHyperlinkBaseHighBrush}" />
+            </Style>
+            <SolidColorBrush x:Key="TransparentBrush" Color="#00FFFFFF" />
+            <Style x:Key="AccentHyperlinkButtonStyle" TargetType="HyperlinkButton">
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <Binding />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Foreground" Value="{ThemeResource HyperlinkAccentForegroundBrush}" />
+            </Style>
+        </ResourceDictionary>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <AcrylicBrush x:Key="SystemControlAcrylicElementBrush" BackgroundSource="Backdrop" TintColor="#FF242424" TintOpacity="0,85" FallbackColor="#FF1F1F1F" />
+                    <AcrylicBrush x:Key="SystemControlAcrylicDark3AccentElementBrush" BackgroundSource="Backdrop" TintColor="{ThemeResource SystemAccentColorDark3}" TintOpacity="0,8" FallbackColor="{ThemeResource SystemAccentColorDark3}" />
+                    <AcrylicBrush x:Key="SystemControlAcrylicAccentElementBrush" BackgroundSource="Backdrop" TintColor="{ThemeResource SystemAccentColorDark1}" TintOpacity="0,8" FallbackColor="{ThemeResource SystemAccentColorDark1}" />
+                    <SolidColorBrush x:Key="ScrollBarTrackBrush" Opacity="0,1" Color="{StaticResource SystemChromeWhiteColor}" />
+                    <SolidColorBrush x:Key="ScrollBarTouchThumbBrush" Opacity="0,6" Color="{StaticResource SystemChromeWhiteColor}" />
+                    <SolidColorBrush x:Key="LinkBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="HyperlinkBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentForegroundBrush" Color="{ThemeResource SystemAccentColorLight3}" />
+                    <SolidColorBrush x:Key="ForegroundChromeWhiteBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+                    <SolidColorBrush x:Key="ForegroundChromeHighBrush" Color="{StaticResource SystemChromeHighColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseMediumLowBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseMediumBrush" Color="{StaticResource SystemBaseMediumColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseLowBrush" Color="{StaticResource SystemBaseLowColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseHighBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="ForegroundAccentLightOrDark1Brush" Color="{ThemeResource SystemAccentColorLight1}" />
+                    <SolidColorBrush x:Key="ForegroundAccentBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ErrorTextBrush" Color="#FFFFFF00" />
+                    <SolidColorBrush x:Key="BackgroundListMediumBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="BackgroundListLowBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="BackgroundChromeMediumLowBrush" Color="{StaticResource SystemChromeMediumLowColor}" />
+                    <SolidColorBrush x:Key="BackgroundChromeMediumBrush" Color="{StaticResource SystemChromeMediumColor}" />
+                    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <AcrylicBrush x:Key="SystemControlAcrylicElementBrush" BackgroundSource="Backdrop" TintColor="#FFE4E4E4" TintOpacity="0,853" FallbackColor="#FFE4E4E4" />
+                    <AcrylicBrush x:Key="SystemControlAcrylicDark3AccentElementBrush" BackgroundSource="Backdrop" TintColor="{ThemeResource SystemAccentColorDark3}" TintOpacity="0,8" FallbackColor="{ThemeResource SystemAccentColorDark3}" />
+                    <AcrylicBrush x:Key="SystemControlAcrylicAccentElementBrush" BackgroundSource="Backdrop" TintColor="{ThemeResource SystemAccentColorDark1}" TintOpacity="0,8" FallbackColor="{ThemeResource SystemAccentColorDark1}" />
+                    <SolidColorBrush x:Key="ScrollBarTrackBrush" Opacity="0,1" Color="{StaticResource SystemChromeBlackHighColor}" />
+                    <SolidColorBrush x:Key="ScrollBarTouchThumbBrush" Opacity="0,6" Color="{StaticResource SystemChromeBlackHighColor}" />
+                    <SolidColorBrush x:Key="LinkBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="HyperlinkBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentForegroundBrush" Color="{ThemeResource SystemAccentColorDark2}" />
+                    <SolidColorBrush x:Key="ForegroundChromeWhiteBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+                    <SolidColorBrush x:Key="ForegroundChromeHighBrush" Color="{StaticResource SystemChromeHighColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseMediumLowBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseMediumBrush" Color="{StaticResource SystemBaseMediumColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseLowBrush" Color="{StaticResource SystemBaseLowColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseHighBrush" Color="{StaticResource SystemBaseHighColor}" />
+                    <SolidColorBrush x:Key="ForegroundAccentLightOrDark1Brush" Color="{ThemeResource SystemAccentColorDark1}" />
+                    <SolidColorBrush x:Key="ForegroundAccentBrush" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ErrorTextBrush" Color="#FFE13000" />
+                    <SolidColorBrush x:Key="BackgroundListMediumBrush" Color="{StaticResource SystemListMediumColor}" />
+                    <SolidColorBrush x:Key="BackgroundListLowBrush" Color="{StaticResource SystemListLowColor}" />
+                    <SolidColorBrush x:Key="BackgroundChromeMediumLowBrush" Color="{StaticResource SystemChromeMediumLowColor}" />
+                    <SolidColorBrush x:Key="BackgroundChromeMediumBrush" Color="{StaticResource SystemChromeMediumColor}" />
+                    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="SystemControlHyperlinkBaseHighBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="SystemControlAcrylicElementBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="SystemControlAcrylicDark3AccentElementBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="SystemControlAcrylicAccentElementBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ScrollBarTrackBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ScrollBarTouchThumbBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="LinkBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HyperlinkBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="HyperlinkAccentForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="ForegroundChromeWhiteBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ForegroundChromeHighBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseMediumLowBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseMediumBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseLowBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ForegroundBaseHighBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ForegroundAccentLightOrDark1Brush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ForegroundAccentBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ErrorTextBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="BackgroundListMediumBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="BackgroundListLowBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="BackgroundChromeMediumLowBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="BackgroundChromeMediumBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="BackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

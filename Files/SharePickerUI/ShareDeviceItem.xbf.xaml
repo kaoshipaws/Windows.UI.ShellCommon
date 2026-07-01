@@ -1,0 +1,28 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:SharePickerUI"
+    x:Class="SharePickerUI.ShareDeviceItem"
+    AccessibilityView="Control">
+    <UserControl.Content>
+        <Grid Style="{StaticResource ShareItemRootGridStyleSV}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ToolTip>
+                <ToolTip PlacementRect="0,0,94,100" Placement="Right" VerticalOffset="0" HorizontalOffset="0">
+                    <ToolTip.PlacementTarget>
+                        <Binding ElementName="DeviceBadge" />
+                    </ToolTip.PlacementTarget>
+                </ToolTip>
+            </Grid.ToolTip>
+            <Grid.Children>
+                <BadgedPersonPicture x:Name="DeviceBadge" Row="0" />
+                <TwoLinesTextBlock x:Name="DeviceName" Row="1" />
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

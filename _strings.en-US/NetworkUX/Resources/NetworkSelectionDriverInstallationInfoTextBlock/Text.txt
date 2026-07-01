@@ -1,0 +1,1 @@
+If you need to install a network adapter driver, download it from your device manufacturer’s website or from the maker of your network adapter.

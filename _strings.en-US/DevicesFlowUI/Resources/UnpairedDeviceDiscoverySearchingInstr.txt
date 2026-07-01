@@ -1,0 +1,1 @@
+Make sure your device is turned on and discoverable. Select a device below to connect.

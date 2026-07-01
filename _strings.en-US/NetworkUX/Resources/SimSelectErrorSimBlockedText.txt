@@ -1,0 +1,1 @@
+An incorrect PIN was entered too many times. Contact your mobile operator to get an unblock key (PUK).

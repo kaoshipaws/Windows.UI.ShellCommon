@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:NetworkUX">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="SystemControlHighlightAccentBrush" />
+            <Thickness x:Key="LogonWindowBorderThickness" Value="1" />
+            <StaticResource x:Key="LogonWindowBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+            <Thickness x:Key="EntityListViewItemRevealBorderThemeThickness" Value="0" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrush" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrushPressed" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrushPointerOver" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBackground" ResourceKey="ListViewItemRevealBackground" />
+            <StaticResource x:Key="EntityListViewItemForegroundSelected" ResourceKey="SystemControlForegroundBaseHighBrush" />
+            <StaticResource x:Key="EntityListViewItemForegroundPointerOver" ResourceKey="ListViewItemForegroundPointerOver" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelected" ResourceKey="SystemControlHighlightAltListAccentLowBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelectedPressed" ResourceKey="SystemControlHighlightListAccentHighBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelectedPointerOver" ResourceKey="SystemControlHighlightAltListAccentMediumBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundPressed" ResourceKey="SystemControlBackgroundListMediumBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundPointerOver" ResourceKey="SystemControlBackgroundListLowBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="SystemControlHighlightAccentBrush" />
+            <Thickness x:Key="LogonWindowBorderThickness" Value="1" />
+            <StaticResource x:Key="LogonWindowBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+            <Thickness x:Key="EntityListViewItemRevealBorderThemeThickness" Value="0" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrush" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrushPressed" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrushPointerOver" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBackground" ResourceKey="ListViewItemRevealBackground" />
+            <StaticResource x:Key="EntityListViewItemForegroundSelected" ResourceKey="SystemControlForegroundBaseHighBrush" />
+            <StaticResource x:Key="EntityListViewItemForegroundPointerOver" ResourceKey="ListViewItemForegroundPointerOver" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelected" ResourceKey="EntityListViewItemBackgroundSelectedBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelectedPressed" ResourceKey="EntityListViewItemBackgroundSelectedPressedBrush" />
+            <SolidColorBrush x:Key="EntityListViewItemBackgroundSelectedPressedBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0,7" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelectedPointerOver" ResourceKey="EntityListViewItemBackgroundSelectedPointerOverBrush" />
+            <SolidColorBrush x:Key="EntityListViewItemBackgroundSelectedPointerOverBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0,6" />
+            <SolidColorBrush x:Key="EntityListViewItemBackgroundSelectedBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0,4" />
+            <StaticResource x:Key="EntityListViewItemBackgroundPressed" ResourceKey="SystemControlBackgroundListMediumBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundPointerOver" ResourceKey="SystemControlBackgroundListLowBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="ProgressIndicatorBrush" ResourceKey="SystemControlHighlightAccentBrush" />
+            <Thickness x:Key="LogonWindowBorderThickness" Value="2" />
+            <SolidColorBrush x:Key="LogonWindowBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <Thickness x:Key="EntityListViewItemRevealBorderThemeThickness" Value="2" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrush" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrushPressed" ResourceKey="SystemControlHighlightListLowBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBorderBrushPointerOver" ResourceKey="SystemControlHighlightListLowBrush" />
+            <StaticResource x:Key="EntityListViewItemRevealBackground" ResourceKey="ListViewItemRevealBackground" />
+            <StaticResource x:Key="EntityListViewItemForegroundSelected" ResourceKey="SystemControlForegroundBaseHighBrush" />
+            <StaticResource x:Key="EntityListViewItemForegroundPointerOver" ResourceKey="SystemControlForegroundBaseHighBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelected" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelectedPressed" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundSelectedPointerOver" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundPressed" ResourceKey="SystemControlTransparentBrush" />
+            <StaticResource x:Key="EntityListViewItemBackgroundPointerOver" ResourceKey="SystemControlTransparentBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <SolidColorBrush x:Key="FocusVisualWhiteStrokeThemeBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="FocusVisualBlackStrokeThemeBrush" Color="#FF000000" />
+</ResourceDictionary>

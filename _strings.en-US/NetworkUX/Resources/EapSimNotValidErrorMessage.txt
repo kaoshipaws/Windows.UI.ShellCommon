@@ -1,0 +1,1 @@
+Can’t connect because no valid SIM card was found. Insert your SIM and try again.

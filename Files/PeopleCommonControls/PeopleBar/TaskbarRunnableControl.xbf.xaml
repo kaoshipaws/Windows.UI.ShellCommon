@@ -1,0 +1,348 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PeopleCommonControls"
+    x:Class="PeopleCommonControls.PeopleBar.Views.TaskbarRunnableControl"
+    AccessibilityView="Raw">
+    <UserControl.Resources>
+        <Style x:Key="PlateStyle" TargetType="Border">
+            <Setter Property="Background" Value="#00FFFFFF" />
+            <Setter Property="BorderBrush" Value="#00FFFFFF" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,1" />
+        </Style>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="RootGrid" Padding="{ThemeResource TaskbarButtonPaddingThickness_Bottom}" Margin="0,0,1,0">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ElementThicknessStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="ElementThickness_Expanded" />
+                        <VisualState x:Name="ElementThickness_AllCollapsed_Horizontal">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="0" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="0" />
+                                <Setter Target="RunningBar.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ElementThickness_RunningBarCollapsed_Horizontal">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="1" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="1" />
+                                <Setter Target="RunningBar.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ElementThickness_AllCollapsed_Vertical">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="0" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="0" />
+                                <Setter Target="RunningBar.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ElementThickness_RunningBarCollapsed_Vertical">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                <Setter Target="FocusPlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="1" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                <Setter Target="StatePlate.(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Value="1" />
+                                <Setter Target="RunningBar.(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition From="ElementThickness_AllCollapsed_Horizontal" To="ElementThickness_Expanded">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="RunningBar" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition From="ElementThickness_Expanded" To="ElementThickness_AllCollapsed_Horizontal">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="RunningBar" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition From="ElementThickness_AllCollapsed_Vertical" To="ElementThickness_Expanded">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="RunningBar" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition From="ElementThickness_Expanded" To="ElementThickness_AllCollapsed_Vertical">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="FocusPlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="StatePlate" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="RunningBar" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource TaskbarButton_RunningBarExpandedState_Percent}" />
+                                                <LinearDoubleKeyFrame KeyTime="0,1" Value="{StaticResource TaskbarButton_RunningBarCollapsedState_Percent}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition GeneratedDuration="00:00:00.100" />
+                    </VisualStateGroup.Transitions>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="FocusStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Unfocused" />
+                        <VisualState x:Name="Focused_TaskbarDefault">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.Background" Value="{ThemeResource TaskbarButton_Focused_DefaultBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Focused_TaskbarTransparency">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.Background" Value="{ThemeResource TaskbarButton_Focused_TaskbarTransparencyBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Focused_TaskbarColor">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.Background" Value="{ThemeResource TaskbarButton_Focused_TaskbarColortBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Focused_TaskbarTransparencyColor">
+                            <VisualState.Setters>
+                                <Setter Target="FocusPlate.Background" Value="{ThemeResource TaskbarButton_Focused_TaskbarTransparencyColortBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="PointerStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="PointerOut" />
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Target="StatePlate.Background" Value="{ThemeResource TaskbarButton_HoveredBrush}" />
+                                <Setter Target="StatePlate.BorderBrush" Value="{ThemeResource TaskbarButtonBorder_HoveredBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="PointerPressed">
+                            <VisualState.Setters>
+                                <Setter Target="StatePlate.Background" Value="{ThemeResource TaskbarButton_PressedBrush}" />
+                                <Setter Target="StatePlate.BorderBrush" Value="{ThemeResource TaskbarButtonBorder_PressedBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="RunningStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NotRunning" />
+                        <VisualState x:Name="Running">
+                            <VisualState.Setters>
+                                <Setter Target="RunningBar.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Running_TaskbarColor">
+                            <VisualState.Setters>
+                                <Setter Target="RunningBar.Visibility" Value="Visible" />
+                                <Setter Target="RunningBar.Background" Value="{ThemeResource RunningBarTaskbarColorForegroundBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="ScreenEdgeStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="ScreenEdge_Bottom" />
+                        <VisualState x:Name="ScreenEdge_Top">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Padding" Value="{ThemeResource TaskbarButtonPaddingThickness_Top}" />
+                                <Setter Target="RunningBar.Width" Value="Auto" />
+                                <Setter Target="RunningBar.Height" Value="{StaticResource RunningBarThickness}" />
+                                <Setter Target="RunningBar.HorizontalAlignment" Value="Stretch" />
+                                <Setter Target="RunningBar.VerticalAlignment" Value="Top" />
+                                <Setter Target="RunningBar.RenderTransformOrigin" Value="0.5,0" />
+                                <Setter Target="FocusPlate.RenderTransformOrigin" Value="0.5,0" />
+                                <Setter Target="StatePlate.RenderTransformOrigin" Value="0.5,0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ScreenEdge_Left">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Padding" Value="{ThemeResource TaskbarButtonPaddingThickness_Left}" />
+                                <Setter Target="RootGrid.Margin" Value="0,0,0,1" />
+                                <Setter Target="RunningBar.Width" Value="{StaticResource RunningBarThickness}" />
+                                <Setter Target="RunningBar.Height" Value="Auto" />
+                                <Setter Target="RunningBar.HorizontalAlignment" Value="Left" />
+                                <Setter Target="RunningBar.VerticalAlignment" Value="Stretch" />
+                                <Setter Target="RunningBar.RenderTransformOrigin" Value="0,0.5" />
+                                <Setter Target="FocusPlate.RenderTransformOrigin" Value="0,0.5" />
+                                <Setter Target="FocusPlate.BorderThickness" Value="{ThemeResource TaskbarButtonBorderThickness_Vertical}" />
+                                <Setter Target="StatePlate.RenderTransformOrigin" Value="0,0.5" />
+                                <Setter Target="StatePlate.BorderThickness" Value="{ThemeResource TaskbarButtonBorderThickness_Vertical}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ScreenEdge_Right">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Padding" Value="{ThemeResource TaskbarButtonPaddingThickness_Right}" />
+                                <Setter Target="RootGrid.Margin" Value="0,0,0,1" />
+                                <Setter Target="RunningBar.Width" Value="{StaticResource RunningBarThickness}" />
+                                <Setter Target="RunningBar.Height" Value="Auto" />
+                                <Setter Target="RunningBar.HorizontalAlignment" Value="Right" />
+                                <Setter Target="RunningBar.VerticalAlignment" Value="Stretch" />
+                                <Setter Target="RunningBar.RenderTransformOrigin" Value="1,0.5" />
+                                <Setter Target="FocusPlate.RenderTransformOrigin" Value="1,0.5" />
+                                <Setter Target="FocusPlate.BorderThickness" Value="{ThemeResource TaskbarButtonBorderThickness_Vertical}" />
+                                <Setter Target="StatePlate.RenderTransformOrigin" Value="1,0.5" />
+                                <Setter Target="StatePlate.BorderThickness" Value="{ThemeResource TaskbarButtonBorderThickness_Vertical}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Border x:Name="FocusPlate" Style="{StaticResource PlateStyle}" BorderThickness="{ThemeResource TaskbarButtonBorderThickness_Horizontal}" IsHitTestVisible="False">
+                    <Border.RenderTransform>
+                        <CompositeTransform />
+                    </Border.RenderTransform>
+                </Border>
+                <Border x:Name="StatePlate" Style="{StaticResource PlateStyle}" BorderThickness="{ThemeResource TaskbarButtonBorderThickness_Horizontal}" IsHitTestVisible="False">
+                    <Border.RenderTransform>
+                        <CompositeTransform />
+                    </Border.RenderTransform>
+                </Border>
+                <Border x:Name="RunningBar"
+                    Background="{ThemeResource RunningBarForegroundBrush}"
+                    Height="{ThemeResource RunningBarThickness}"
+                    BorderThickness="{ThemeResource RunningBarBorderThickness}"
+                    BorderBrush="{ThemeResource RunningBarBorderBrush}"
+                    IsHitTestVisible="False"
+                    VerticalAlignment="Bottom"
+                    Visibility="Collapsed"
+                    RenderTransformOrigin="0.5,1">
+                    <Border.RenderTransform>
+                        <CompositeTransform />
+                    </Border.RenderTransform>
+                </Border>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

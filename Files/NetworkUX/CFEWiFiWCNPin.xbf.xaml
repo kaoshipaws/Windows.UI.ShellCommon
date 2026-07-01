@@ -1,0 +1,54 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEWiFiWCNPin">
+    <UserControl.Content>
+        <StackPanel ButtonName="NextButton" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <TextBlock x:Uid="WiFiWCNPinLabel" Style="{StaticResource LabelTextBlockStyle}" />
+                <PasswordBox x:Name="WCNPinPasswordBox" Style="{StaticResource DialogPasswordBoxStyle}" MaxLength="8">
+                    <PasswordBox.Password>
+                        <Binding Path="WiFiWCNPin.WCNPin" Mode="TwoWay" />
+                    </PasswordBox.Password>
+                </PasswordBox>
+                <TextBlock x:Name="WiFiPassKeyProfileMismatchLabel" x:Uid="WiFiPassKeyProfileMismatchLabel" AutomationId="WiFiPassKeyProfileMismatchLabel" LiveSetting="Assertive" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiWCNPin.ProfileMismatch" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock x:Name="WiFiWCNInvalidPinLabel" x:Uid="WiFiWCNInvalidPinLabel" AutomationId="WiFiWCNInvalidPinLabel" LiveSetting="Assertive" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiWCNPin.InvalidPin" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock x:Name="WiFiWCNIncorrectPinLabel" x:Uid="WiFiWCNIncorrectPinLabel" AutomationId="WiFiWCNIncorrectPinLabel" LiveSetting="Assertive" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiWCNPin.IncorrectPin" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <HyperlinkButton x:Uid="WiFiWCNSecurityKeyButton" Style="{StaticResource HyperlinkButtonStyle}" />
+                <StackPanel Style="{StaticResource CfeButtonPanel}">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource CfeButtonSpacerWidth}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="NextButton" x:Uid="NextButton" Column="0" Style="{StaticResource CfePrimaryButtonStyle}" IsEnabled="False" />
+                                <Button x:Uid="NetworkConnectionCancelButton" Column="2" Style="{StaticResource CfeSecondaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="Action" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

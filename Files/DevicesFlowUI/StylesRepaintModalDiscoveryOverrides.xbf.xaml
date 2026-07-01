@@ -1,0 +1,6 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:DevicesFlowUI">
+    <CornerRadius x:Key="MiracastCornerRadius" Value="0" />
+    <Thickness x:Key="MiracastBannerMargin" Value="0" />
+    <Thickness x:Key="DevicesFlowFrameBorderThickness" Value="0" />
+    <SolidColorBrush x:Key="DevicesFlowFrameBorderBrush" Color="#00FFFFFF" />
+</ResourceDictionary>

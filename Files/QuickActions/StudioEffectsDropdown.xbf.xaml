@@ -1,0 +1,86 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:qa="using:QuickActions"
+    x:Class="QuickActions.StudioEffectsDropdown"
+    Background="#00FFFFFF">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceStringConverter x:Key="ResourceStringConverter" />
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid MinHeight="24" Padding="16,12,0,0">
+            <Grid.Visibility>
+                <Binding Path="IsEffectSupported" Converter="{StaticResource BooleanToVisibilityConverter}" />
+            </Grid.Visibility>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition MaxWidth="156" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock x:Name="Icon"
+                    Column="0"
+                    Row="0"
+                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                    FontSize="16"
+                    Margin="0,4,12,0"
+                    VerticalAlignment="Center"
+                    AccessibilityView="Raw">
+                    <TextBlock.Text>
+                        <Binding Path="QuickActionIcon" Mode="OneWay" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock
+                    Column="1"
+                    Row="0"
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    Margin="0,4,0,0"
+                    VerticalAlignment="Center">
+                    <TextBlock.Text>
+                        <Binding Path="QuickActionTitle" Mode="OneWay" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <ComboBox
+                    Column="2"
+                    RowSpan="2"
+                    MinWidth="136"
+                    MinHeight="32"
+                    Margin="12,0,16,0"
+                    UseSystemFocusVisuals="True"
+                    FocusVisualMargin="-4"
+                    VerticalAlignment="Center">
+                    <ComboBox.ItemsSource>
+                        <Binding Path="PossibleValues" />
+                    </ComboBox.ItemsSource>
+                    <ComboBox.SelectedValue>
+                        <Binding Path="Value" Mode="TwoWay" />
+                    </ComboBox.SelectedValue>
+                    <ComboBox.Name>
+                        <Binding Path="QuickActionTitle" Mode="OneWay" />
+                    </ComboBox.Name>
+                    <ComboBox.HelpText>
+                        <Binding Path="QuickActionHelpText" Converter="{StaticResource ResourceStringConverter}" />
+                    </ComboBox.HelpText>
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <TextBlock TextTrimming="CharacterEllipsis">
+                                    <TextBlock.Text>
+                                        <Binding Converter="{StaticResource ResourceStringConverter}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

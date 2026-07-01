@@ -1,0 +1,1 @@
+Windows can’t get settings automatically. Enter the password instead.

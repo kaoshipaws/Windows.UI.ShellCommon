@@ -1,0 +1,23 @@
+<UserControl x:Name="QuickActionUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuickActions"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="QuickActions.QuickActionControl"
+    Background="#00FFFFFF">
+    <UserControl.Resources>
+        <QuickActionTemplateSelector x:Key="QuickActionTemplateSelector" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.Children>
+                <ContentControl x:Name="TemplateRoot" IsTabStop="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" ContentTemplateSelector="{StaticResource QuickActionTemplateSelector}">
+                    <ContentControl.Content>
+                        <Binding />
+                    </ContentControl.Content>
+                </ContentControl>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

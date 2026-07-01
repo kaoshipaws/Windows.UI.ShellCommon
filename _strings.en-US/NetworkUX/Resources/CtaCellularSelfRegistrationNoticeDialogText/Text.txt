@@ -1,0 +1,1 @@
+Per mobile operator requirements, if a SIM card is inserted, device and SIM information such as IMEI, ICCID, and SW version may be sent to the mobile operator over a WLAN or cellular data connection. Minimal data charges may apply. Microsoft will not collect or use this data in any way.

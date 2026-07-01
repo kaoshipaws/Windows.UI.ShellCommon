@@ -1,0 +1,1 @@
+Does the PIN on "%1!s!" match the PIN below?

@@ -1,0 +1,79 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEEAPValidateServerCert">
+    <UserControl.Content>
+        <StackPanel ButtonName="NetworkConnectionContinueConnectingButton" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <TextBlock x:Name="NetworkConnectionContinueConnectingTextBlock" x:Uid="NetworkConnectionContinueConnectingTextBlock" Style="{StaticResource LabelTextBlockStyle}" />
+                <TextBlock x:Name="NetworkConnectionValidateServerCertTextBlock" Style="{StaticResource ParagraphTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="Description" Converter="{StaticResource ResourceFormatStringConverter}" ConverterParameter="NetworkConnectionValidateServerCertMessage" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPValidateServerCert.IsNetworkNameAvailable" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock x:Name="NetworkConnectionCantValidateServerTextBlock" x:Uid="NetworkConnectionCantValidateServerTextBlock" Style="{StaticResource ParagraphTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="EAPValidateServerCert.IsNetworkNameAvailable" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <ToggleButton x:Name="showDetails" x:Uid="NetworkConnectionShowDetailsToggleButton" IsChecked="False" Style="{StaticResource NetworkHyperlinkToggleButtonStyle}">
+                    <ToggleButton.Visibility>
+                        <Binding Path="IsChecked" Converter="{StaticResource NegatedBooleanToVisibilityConverter}">
+                            <Binding.RelativeSource>
+                                <RelativeSource Mode="Self" />
+                            </Binding.RelativeSource>
+                        </Binding>
+                    </ToggleButton.Visibility>
+                </ToggleButton>
+                <ToggleButton x:Name="hideDetails" x:Uid="NetworkConnectionHideDetailsToggleButton" Style="{StaticResource NetworkHyperlinkToggleButtonStyle}">
+                    <ToggleButton.IsChecked>
+                        <Binding ElementName="showDetails" Path="IsChecked" Converter="{StaticResource NegateBooleanConverter}" Mode="TwoWay" />
+                    </ToggleButton.IsChecked>
+                    <ToggleButton.Visibility>
+                        <Binding Path="IsChecked" Converter="{StaticResource NegatedBooleanToVisibilityConverter}">
+                            <Binding.RelativeSource>
+                                <RelativeSource Mode="Self" />
+                            </Binding.RelativeSource>
+                        </Binding>
+                    </ToggleButton.Visibility>
+                </ToggleButton>
+                <TextBlock Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="EAPValidateServerCert.ServerDetails" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding ElementName="showDetails" Path="IsChecked" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel Style="{StaticResource CfeButtonPanel}">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource CfeButtonSpacerWidth}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="NetworkConnectionContinueConnectingButton" x:Uid="NetworkConnectionContinueConnectingButton" Column="0" Style="{StaticResource CfePrimaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="EAPValidateServerCert.Action" />
+                                    </Button.Command>
+                                </Button>
+                                <Button x:Name="NetworkConnectionDontConnectButton" x:Uid="NetworkConnectionDontConnectButton" Column="2" Style="{StaticResource CfeSecondaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="Action" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

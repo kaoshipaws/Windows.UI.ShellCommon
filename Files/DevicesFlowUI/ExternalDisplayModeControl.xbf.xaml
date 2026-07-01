@@ -1,0 +1,104 @@
+<UserControl x:Name="ExternalDisplayModeControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:v="using:DevicesFlowUI.View"
+    xmlns:local="using:DevicesFlowUI"
+    x:Class="DevicesFlowUI.ExternalDisplayModeControl">
+    <UserControl.Resources>
+        <Style x:Key="SubModeItemContainerStyle" TargetType="ListViewItem" BasedOn="{StaticResource FluentThemeTriButtonListviewItemStyle}">
+            <Setter Property="MinWidth" Value="96" />
+        </Style>
+        <DataTemplate x:Key="SubModeButtonTemplate">
+            <DataTemplate.Template>
+                <TextBlock />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <Storyboard x:Name="SelectedDeviceLoadedStoryboard" x:Key="SelectedDeviceLoadedStoryboard">
+            <Storyboard.Children>
+                <DoubleAnimation
+                    From="0"
+                    To="1"
+                    Duration="0:0:0.6"
+                    TargetName="MainStackPanel"
+                    TargetProperty="Opacity" />
+            </Storyboard.Children>
+        </Storyboard>
+        <Style x:Key="NoTransitionTriButtonListView" TargetType="ListView" BasedOn="{StaticResource FluentThemeTriButtonListviewStyle}">
+            <Setter Property="ItemContainerTransitions">
+                <Setter.Value>
+                    <TransitionCollection />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NoTransitionListView" TargetType="ListView">
+            <Setter Property="ItemContainerTransitions">
+                <Setter.Value>
+                    <TransitionCollection />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ModeIconStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource DeviceGlyphsFontFamily}" />
+            <Setter Property="FontSize" Value="20" />
+        </Style>
+        <DataTemplate x:Key="ModeButtonTemplate">
+            <DataTemplate.Template>
+                <Grid Margin="40,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <StackPanel
+                            Orientation="Horizontal"
+                            Row="0"
+                            RowSpan="2"
+                            Column="0"
+                            VerticalAlignment="Center"
+                            Margin="0,6,10,0">
+                            <StackPanel.Children>
+                                <TextBlock Style="{StaticResource ModeIconStyle}" AccessibilityView="Raw" />
+                                <TextBlock Style="{StaticResource ModeIconStyle}" AccessibilityView="Raw" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <TextBlock Row="0" Column="1" Margin="0,10,0,0" AccessibilityView="Raw" />
+                        <TextBlock Style="{StaticResource CaptionStyleWcos}" Row="1" Column="1" AccessibilityView="Raw" />
+                        <CheckBox x:Name="RememberModeCheckBox" Row="2" Column="1" Margin="0,16" AutomationId="RememberModeCheckBox" />
+                        <ListView
+                            ItemTemplate="{StaticResource SubModeButtonTemplate}"
+                            IsItemClickEnabled="True"
+                            SingleSelectionFollowsFocus="False"
+                            Row="2"
+                            Column="0"
+                            ColumnSpan="2"
+                            Margin="0,10,0,0"
+                            VerticalScrollMode="Disabled"
+                            ItemContainerStyle="{StaticResource SubModeItemContainerStyle}"
+                            Style="{StaticResource NoTransitionTriButtonListView}" />
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <StackPanel x:Name="MainStackPanel" Opacity="0">
+            <StackPanel.Children>
+                <ContentControl Margin="16,7,16,0" IsTabStop="False" ContentTemplateSelector="{StaticResource DeviceObjectTemplateSelector}" HorizontalContentAlignment="Stretch" />
+                <ExternalDisplayModeListView x:Name="AvailableModesListView"
+                    IsItemClickEnabled="True"
+                    ItemTemplate="{StaticResource ModeButtonTemplate}"
+                    SingleSelectionFollowsFocus="False"
+                    VerticalScrollMode="Disabled"
+                    ItemContainerStyle="{StaticResource FluentThemeActionCenterMarkerListViewItemStyle}"
+                    Style="{StaticResource NoTransitionListView}" />
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

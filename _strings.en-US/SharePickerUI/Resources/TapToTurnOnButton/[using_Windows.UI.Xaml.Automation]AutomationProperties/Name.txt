@@ -1,0 +1,1 @@
+Select to turn on nearby sharing. Share to a nearby device using Bluetooth and Wi-Fi.

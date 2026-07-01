@@ -1,0 +1,1 @@
+Nearby sharing. Share files with nearby devices. Make sure it's the right device and not a different device with the same name.

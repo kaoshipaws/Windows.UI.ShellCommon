@@ -1,0 +1,1 @@
+If you expect to find %1!s! in this location, go ahead and connect. Otherwise, it may be a different network with the same name.

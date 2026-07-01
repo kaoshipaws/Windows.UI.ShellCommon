@@ -1,0 +1,189 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:converters="using:QuickActions.ControlCenter.PlaybackControls.Converters"
+    x:Class="QuickActions.ControlCenter.PlaybackControls.MediaTransportControls"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes\MediaTransportControlsStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="SimplifiedListViewStyle" TargetType="ListView">
+                <Setter Property="AccessibilityView" Value="Raw" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="TabNavigation" Value="Once" />
+                <Setter Property="SelectionMode" Value="None" />
+                <Setter Property="IsSwipeEnabled" Value="False" />
+                <Setter Property="ItemContainerTransitions">
+                    <Setter.Value>
+                        <TransitionCollection />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <ItemsPanelTemplate.Template>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate.Template>
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListView">
+                            <ControlTemplate.Template>
+                                <ItemsPresenter />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="MinWidth" Value="0" />
+                            <Setter Property="MinHeight" Value="0" />
+                            <Setter Property="IsTabStop" Value="False" />
+                            <Setter Property="AccessibilityView" Value="Raw" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListViewItem">
+                                        <ControlTemplate.Template>
+                                            <ListViewItemPresenter x:Name="Root"
+                                                ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                IsTemplateFocusTarget="True"
+                                                HorizontalContentAlignment="Center"
+                                                VerticalContentAlignment="Center"
+                                                ContentMargin="{TemplateBinding Padding}"
+                                                CheckMode="{ThemeResource GridViewItemCheckMode}" />
+                                        </ControlTemplate.Template>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <PlayPauseIconConverter x:Key="PlayPauseIconConverter" />
+            <PlayPauseAutomationNameConverter x:Key="PlayPauseAutomationNameConverter" />
+            <CommandToCanExecuteConverter x:Key="CommandToCanExecuteConverter" />
+            <ColorToBrushConverter x:Key="ColorToBrushConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="MediaTransportControlsRoot" Background="{ThemeResource ControlCenterOverlayBrush}" Padding="24,16" MinHeight="64">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Button x:Name="MediaTransportControlsButton" x:Uid="MediaTransportControlsButton" RowSpan="3" Margin="-13,-9" Style="{StaticResource MediaTransportControlsTransparentButtonStyle}" TabIndex="0" />
+                <Grid Row="0" HorizontalAlignment="Stretch" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Image x:Name="IconImage"
+                            IsHitTestVisible="False"
+                            Column="0"
+                            VerticalAlignment="Center"
+                            Stretch="Fill"
+                            AccessibilityView="Raw" />
+                        <TextBlock x:Name="AppNameText"
+                            IsHitTestVisible="False"
+                            Column="1"
+                            VerticalAlignment="Center"
+                            Margin="8,0,0,1"
+                            Style="{StaticResource AppNameTextBlockStyle}">
+                            <TextBlock.ToolTip>
+                                <ToolTip />
+                            </TextBlock.ToolTip>
+                        </TextBlock>
+                        <Button x:Name="SessionSwitchButton" x:Uid="SessionSwitchButton"
+                            Column="2"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource IconButtonSmallWinuiFluentStyle}"
+                            Margin="-8,-12"
+                            Content="" />
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="AlbumTextAndArtContainer" Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <StackPanel x:Name="PrimaryAndSecondaryTextContainer" Column="0" ColumnSpan="2" VerticalAlignment="Center">
+                            <StackPanel.Children>
+                                <TextBlock x:Name="Title" Style="{StaticResource TrackTitleTextBlockStyleTrimmed}">
+                                    <TextBlock.Text>
+                                        <Binding Path="Title" />
+                                    </TextBlock.Text>
+                                    <TextBlock.ToolTip>
+                                        <ToolTip>
+                                            <ToolTip.Content>
+                                                <Binding Path="Title" />
+                                            </ToolTip.Content>
+                                        </ToolTip>
+                                    </TextBlock.ToolTip>
+                                </TextBlock>
+                                <TextBlock x:Name="Subtitle" Style="{StaticResource TrackSubtitleTextBlockStyle}">
+                                    <TextBlock.Text>
+                                        <Binding Path="Subtitle" />
+                                    </TextBlock.Text>
+                                    <TextBlock.ToolTip>
+                                        <ToolTip>
+                                            <ToolTip.Content>
+                                                <Binding Path="Subtitle" />
+                                            </ToolTip.Content>
+                                        </ToolTip>
+                                    </TextBlock.ToolTip>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Grid x:Name="ThumbnailImage"
+                            Column="2"
+                            Margin="8,0,0,0"
+                            Width="58"
+                            Height="58"
+                            AccessibilityView="Raw"
+                            IsHitTestVisible="False">
+                            <Grid.Children>
+                                <Border CornerRadius="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <Border.Child>
+                                        <Image AccessibilityView="Raw" Stretch="Uniform">
+                                            <Image.Source>
+                                                <Binding Path="ThumbnailImage" />
+                                            </Image.Source>
+                                        </Image>
+                                    </Border.Child>
+                                </Border>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <ListView x:Name="MediaButtonsListView"
+                    Row="2"
+                    Margin="0,8,0,0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    FlowDirection="LeftToRight"
+                    Style="{StaticResource SimplifiedListViewStyle}">
+                    <ListView.Items>
+                        <RepeatButton x:Name="PreviousButton" x:Uid="PreviousButton" Style="{StaticResource IconRepeatButtonWinuiFluentStyle}" Content="" IsTextScaleFactorEnabled="False" />
+                        <Button x:Name="PlayPauseButton" Style="{StaticResource IconButtonPlayPauseWinuiFluentStyle}" Margin="26,0" IsTextScaleFactorEnabled="False" />
+                        <RepeatButton x:Name="NextButton" x:Uid="NextButton" Style="{StaticResource IconRepeatButtonWinuiFluentStyle}" Content="" IsTextScaleFactorEnabled="False" />
+                    </ListView.Items>
+                </ListView>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

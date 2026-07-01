@@ -1,0 +1,1 @@
+The device below will be disconnected when we look for new devices.  Do you want to disconnect the device now to continue?

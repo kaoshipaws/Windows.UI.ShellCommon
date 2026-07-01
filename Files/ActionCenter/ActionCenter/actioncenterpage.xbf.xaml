@@ -1,0 +1,273 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ActionCenter"
+    xmlns:cc="using:QuickActions.ControlCenter"
+    xmlns:mediatransportcontrols="using:WindowsInternal.ComposableShell.Experiences.VolumeAndMedia.MediaTransportControls"
+    xmlns:shellui="using:WindowsInternal.ShellUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="ActionCenter.ActionCenterPage">
+    <Page.Resources>
+        <KeyTime x:Key="TranslationAnimationDuration" Value="0,333" />
+        <Duration x:Key="OpacityAnimationDuration" Value="0:0:0.083" />
+        <KeyTime x:Key="OpacityAnimationDelay" Value="0,25" />
+        <Thickness x:Key="NegativeBottomMarginForAnimation" Value="0,4,0,-8" />
+        <Thickness x:Key="EstimatedShadowThickness" Value="16,12,28,40" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid x:Name="RootGrid" Margin="0" IsHitTestVisible="True">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="AcrylicStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoAcrylic" />
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="ActionCenterBackground.Background" Value="{ThemeResource ShellSurfaceBackgroundBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="ActionCenterBackground.Background" Value="{ThemeResource SystemControlAcrylicAccentElementBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="MediaTransportControlsVisibilityStates">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="MediaTransportControlsVisible">
+                            <VisualTransition.Storyboard>
+                                <Storyboard FillBehavior="Stop">
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="MediaTransportControlsGrid" TargetProperty="Height" EnableDependentAnimation="True">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <SplineDoubleKeyFrame x:Name="MediaTransportControlsVisibleAnimationFinalPosition" KeySpline="0,0,0,1" KeyTime="{StaticResource TranslationAnimationDuration}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MediaTransportControlsGrid" TargetProperty="Margin">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource NegativeBottomMarginForAnimation}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimation
+                                            TargetName="MediaTransportControlsGrid"
+                                            TargetProperty="Opacity"
+                                            EnableDependentAnimation="True"
+                                            Duration="{StaticResource OpacityAnimationDuration}"
+                                            To="1" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition To="MediaTransportControlsCollapsed">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="MediaTransportControlsGrid" TargetProperty="Height" EnableDependentAnimation="True">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <SplineDoubleKeyFrame KeySpline="0,0,0,1" KeyTime="{StaticResource TranslationAnimationDuration}" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimation
+                                            TargetName="MediaTransportControlsGrid"
+                                            TargetProperty="Opacity"
+                                            EnableDependentAnimation="True"
+                                            BeginTime="{StaticResource OpacityAnimationDelay}"
+                                            Duration="{StaticResource OpacityAnimationDuration}"
+                                            To="0" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="MediaTransportControlsCollapsed">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MediaTransportControlsGrid" TargetProperty="Height">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MediaTransportControlsGrid" TargetProperty="Opacity">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="MediaTransportControlsVisible">
+                            <VisualState.Storyboard>
+                                <Storyboard FillBehavior="Stop">
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MediaTransportControlsGrid" TargetProperty="Height">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame x:Name="MediaTransportControlsVisibleFinalPosition" KeyTime="0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MediaTransportControlsGrid" TargetProperty="Opacity">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="MediaTransportControlsVisibilityDefaultState" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="NotificationCenterRow" Height="*" />
+                <RowDefinition x:Name="MtcRow" Height="Auto" />
+                <RowDefinition x:Name="ControlCenterRow" Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid x:Name="ActionCenterBackground" Row="0" RowSpan="3">
+                    <Grid.Children>
+                        <Image x:Name="DropShadow"
+                            Source="../Assets/DropShadow.png"
+                            Stretch="Fill"
+                            NineGrid="13"
+                            Margin="-13"
+                            IsHitTestVisible="False"
+                            AccessibilityView="Raw" />
+                    </Grid.Children>
+                </Grid>
+                <DeferredElement>
+                    <Grid x:Name="NotificationCenterGrid">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <DeferredElement>
+                                <ThemeDropShadow x:Name="NotificationGridThemeDropShadow" RowSpan="3" Kind="Flyout">
+                                    <ThemeDropShadow.Caster>
+                                        <Binding ElementName="NotificationCenterBackgroundBorder" />
+                                    </ThemeDropShadow.Caster>
+                                </ThemeDropShadow>
+                            </DeferredElement>
+                            <Border x:Name="NotificationCenterBackgroundBorder" CornerRadius="{ThemeResource ControlLargeCornerRadius}" BorderThickness="0" RowSpan="3" />
+                            <Border x:Name="NotificationCenterAcrylicHighlightBorder"
+                                BorderBrush="{ThemeResource AcrylicPanelHighlightBrush}"
+                                BorderThickness="{StaticResource AcrylicPanelHighlightBorderThickness}"
+                                CornerRadius="{ThemeResource ControlLargeCornerRadius}"
+                                Height="{ThemeResource ControlLargeUniformCornerRadius}"
+                                VerticalAlignment="Top" />
+                            <DeferredElement>
+                                <Grid x:Name="NotificationCenterTopBanner"
+                                    Row="0"
+                                    Padding="16,0"
+                                    Height="40"
+                                    BorderThickness="0,0,0,1"
+                                    BorderBrush="{ThemeResource HorizontalRuleBrush}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="NotificationsCountTextBlock" x:Uid="AC_NotificationCenter_TopBannerNotificationsText" Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource LocBodyTextBlockStyle}" />
+                                        <Grid x:Name="NotificationsCount"
+                                            Column="1"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            MinWidth="24"
+                                            MinHeight="24"
+                                            Margin="6,0,4,0">
+                                            <Grid.Children>
+                                                <Border Background="{ThemeResource ButtonBackground}" BorderBrush="{ThemeResource ButtonBorderBrush}" BorderThickness="{ThemeResource ButtonBorderThemeThickness}" CornerRadius="12" />
+                                                <TextBlock
+                                                    Column="1"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource LocCaptionTextBlockStyle}"
+                                                    Margin="6,0,6,2" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <ClearAllButton x:Name="TopClearAllButtonControl" x:Uid="AC_NotificationCenter_ClearAll_Short" Column="3" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonStyle="{StaticResource PlatedButtonStyle}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </DeferredElement>
+                            <NotificationCenterView x:Name="NotificationCenterView"
+                                Row="1"
+                                AlwaysShowItemTitleBar="False"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Margin="16,0"
+                                Background="{ThemeResource AcrylicBackgroundModifierBrush}" />
+                            <DeferredElement>
+                                <Grid x:Name="ExpandCollapseClearAllRegion" Row="2" Margin="16,0" Background="{ThemeResource AcrylicBackgroundModifierBrush}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="1,5*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <ExpandCollapseButtonHost x:Name="ExpandCollapseButtonControl" Column="0" />
+                                        <ClearAllButton x:Name="ClearAllButtonControl" x:Uid="AC_NotificationCenter_ClearAll" Column="1" Padding="0,0,-10,0" ButtonStyle="{StaticResource LinkButtonWithAccentColorStyle}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </DeferredElement>
+                            <Border x:Name="NotificationCenterHighContrastBorder" BorderBrush="{ThemeResource ForegroundTransparentButtonTextBrush}" BorderThickness="{ThemeResource HighContrastBorderThickness}" CornerRadius="{ThemeResource ControlLargeCornerRadius}" RowSpan="3" />
+                        </Grid.Children>
+                    </Grid>
+                </DeferredElement>
+                <DeferredElement>
+                    <Grid x:Name="MediaTransportControlsGrid" Row="1">
+                        <Grid.Children>
+                            <DeferredElement>
+                                <ThemeDropShadow x:Name="MediaTransportControlThemeDropShadow" Kind="Flyout">
+                                    <ThemeDropShadow.Caster>
+                                        <Binding ElementName="MediaTransportControlsBackgroundBorder" />
+                                    </ThemeDropShadow.Caster>
+                                </ThemeDropShadow>
+                            </DeferredElement>
+                            <Border x:Name="MediaTransportControlsBackgroundBorder" CornerRadius="{ThemeResource ControlLargeCornerRadius}" BorderThickness="0" />
+                            <Border x:Name="MediaTransportControlsAcrylicHighlightBorder"
+                                BorderBrush="{ThemeResource AcrylicPanelHighlightBrush}"
+                                BorderThickness="{StaticResource AcrylicPanelHighlightBorderThickness}"
+                                CornerRadius="{ThemeResource ControlLargeCornerRadius}"
+                                Height="{ThemeResource ControlLargeUniformCornerRadius}"
+                                VerticalAlignment="Top" />
+                            <MediaTransportControls x:Name="MediaTransportControls"
+                                Background="{ThemeResource AcrylicBackgroundModifierBrush}"
+                                ControlHost="ControlCenter"
+                                ReduceMarginsForTextScaling="True"
+                                VerticalAlignment="Top"
+                                MaxWidth="360"
+                                MinHeight="140"
+                                MaxHeight="360" />
+                            <Border x:Name="MediaTransportControlsHighContrastBorder" BorderBrush="{ThemeResource ForegroundTransparentButtonTextBrush}" BorderThickness="{ThemeResource HighContrastBorderThickness}" CornerRadius="{ThemeResource ControlLargeCornerRadius}" />
+                        </Grid.Children>
+                    </Grid>
+                </DeferredElement>
+                <Grid x:Name="ControlCenterGrid" Row="2">
+                    <Grid.Children>
+                        <DeferredElement>
+                            <ThemeDropShadow x:Name="ControlCenterThemeDropShadow" Kind="Flyout">
+                                <ThemeDropShadow.Caster>
+                                    <Binding ElementName="ControlCenterBackgroundBorder" />
+                                </ThemeDropShadow.Caster>
+                            </ThemeDropShadow>
+                        </DeferredElement>
+                        <Border x:Name="ControlCenterBackgroundBorder" CornerRadius="{ThemeResource ControlLargeCornerRadius}" BorderThickness="0" />
+                        <Border x:Name="ControlCenterAcrylicHighlightBorder"
+                            BorderBrush="{ThemeResource AcrylicPanelHighlightBrush}"
+                            BorderThickness="{StaticResource AcrylicPanelHighlightBorderThickness}"
+                            CornerRadius="{ThemeResource ControlLargeCornerRadius}"
+                            Height="{ThemeResource ControlLargeUniformCornerRadius}"
+                            VerticalAlignment="Top" />
+                        <ControlCenterViewHost x:Name="ControlCenterView" />
+                        <Border x:Name="ControlCenterHighContrastBorder" BorderBrush="{ThemeResource ForegroundTransparentButtonTextBrush}" BorderThickness="{ThemeResource HighContrastBorderThickness}" CornerRadius="{ThemeResource ControlLargeCornerRadius}" />
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

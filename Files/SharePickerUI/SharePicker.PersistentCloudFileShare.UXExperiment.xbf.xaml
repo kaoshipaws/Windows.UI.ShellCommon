@@ -1,0 +1,1013 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SharePickerUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:peoplePicker="using:WindowsInternal.People.PeoplePicker"
+    xmlns:util="using:SharedUtilities"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:viewModels="using:SharePickerUI.ViewModels"
+    x:Class="SharePickerUI.SharePicker">
+    <UserControl.Resources>
+        <Storyboard x:Name="WebviewExitAnimation" x:Key="WebviewExitAnimation">
+            <Storyboard.Children>
+                <DoubleAnimationUsingKeyFrames TargetName="CloudSharePanel" TargetProperty="(UIElement.Opacity)">
+                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                        <EasingDoubleKeyFrame KeyTime="0,1" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0,3" Value="0" />
+                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                </DoubleAnimationUsingKeyFrames>
+                <DoubleAnimationUsingKeyFrames TargetName="CloudSharePanel" TargetProperty="(FrameworkElement.Height)" EnableDependentAnimation="True">
+                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                        <EasingDoubleKeyFrame KeyTime="0,1" Value="{StaticResource WebviewPanelHeight}" />
+                        <EasingDoubleKeyFrame KeyTime="0,3" Value="0" />
+                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                </DoubleAnimationUsingKeyFrames>
+                <ObjectAnimationUsingKeyFrames TargetName="CloudShareComponent" TargetProperty="(UIElement.Visibility)">
+                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                        <DiscreteObjectKeyFrame KeyTime="0,1" Value="Visible" />
+                        <DiscreteObjectKeyFrame KeyTime="0,3" Value="Collapsed" />
+                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                </ObjectAnimationUsingKeyFrames>
+            </Storyboard.Children>
+        </Storyboard>
+        <Storyboard x:Name="WebviewEntryAnimation" x:Key="WebviewEntryAnimation">
+            <Storyboard.Children>
+                <DoubleAnimationUsingKeyFrames TargetName="CloudSharePanel" TargetProperty="(UIElement.Opacity)">
+                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                        <EasingDoubleKeyFrame KeyTime="0,1" Value="0" />
+                        <EasingDoubleKeyFrame KeyTime="0,3" Value="1" />
+                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                </DoubleAnimationUsingKeyFrames>
+                <DoubleAnimationUsingKeyFrames TargetName="CloudSharePanel" TargetProperty="(FrameworkElement.Height)" EnableDependentAnimation="True">
+                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                        <EasingDoubleKeyFrame KeyTime="0,1" Value="0" />
+                        <EasingDoubleKeyFrame KeyTime="0,3" Value="{StaticResource WebviewPanelHeight}" />
+                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                </DoubleAnimationUsingKeyFrames>
+                <ObjectAnimationUsingKeyFrames TargetName="CloudShareComponent" TargetProperty="(UIElement.Visibility)">
+                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                        <DiscreteObjectKeyFrame KeyTime="0,1" Value="Visible" />
+                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                </ObjectAnimationUsingKeyFrames>
+            </Storyboard.Children>
+        </Storyboard>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="RootGrid" Background="{ThemeResource AcrylicInAppFillColorBaseBrush}" Visibility="Collapsed" Padding="0">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="SharePickerStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Empty" />
+                        <VisualState x:Name="CustomActionSelectedState">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="MeControl.Visibility" Value="Collapsed" />
+                                <Setter Target="OverflowMenu.Visibility" Value="Collapsed" />
+                                <Setter Target="SharePickerCloseButton.Visibility" Value="Collapsed" />
+                                <Setter Target="SharePickerCloseButtonTabStop.Visibility" Value="Visible" />
+                                <Setter Target="ShareCustomActionGrid.Visibility" Value="Visible" />
+                                <Setter Target="AllAppsSectionHeader.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareTargetsExpanded.Visibility" Value="Collapsed" />
+                                <Setter Target="AppsSectionL2LineSeparator.Visibility" Value="Collapsed" />
+                                <Setter Target="OpenStoreButton.Visibility" Value="Collapsed" />
+                                <Setter Target="AllAppsSectionHeaderBackButton.Visibility" Value="Collapsed" />
+                                <Setter Target="AllAppsSectionHeaderText.Visibility" Value="Collapsed" />
+                                <Setter Target="PreviewComponentPanel.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="PeopleTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="SuggestionsTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareToPeopleContacts.Visibility" Value="Collapsed" />
+                                <Setter Target="DevicesSection.Visibility" Value="Collapsed" />
+                                <Setter Target="AppTargets.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Loading">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="ProgressRing.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="AllSectionsPicker">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="HomePage.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="AllSectionsPickerAnimated">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="L2Screen" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="{StaticResource SharePickerRefactoredWidth}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="L2Screen" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0,5" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource SharePickerRefactoredWidthNegative}" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="L2Screen.Visibility" Value="Visible" />
+                                <Setter Target="HomePage.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="SearchInProgress">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="PeopleTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="SuggestionsTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareToPeopleContacts.Visibility" Value="Collapsed" />
+                                <Setter Target="DevicesSection.Visibility" Value="Collapsed" />
+                                <Setter Target="AppTargets.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="PeoplePicker">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="PeoplePickerBackButton.Visibility" Value="Visible" />
+                                <Setter Target="PeoplePickerHeaderSection.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                                <Setter Target="SharePeoplePicker.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="InlineComposeState">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="InlineCompose.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="OneDriveShareState">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="OneDriveShare.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="MoreAppState">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="AllAppsSectionHeader.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargetsExpanded.Visibility" Value="Visible" />
+                                <Setter Target="AppsSectionL2LineSeparator.Visibility" Value="Visible" />
+                                <Setter Target="OpenStoreButton.Visibility" Value="Visible" />
+                                <Setter Target="AllAppsSectionHeaderBackButton.Visibility" Value="Visible" />
+                                <Setter Target="AllAppsSectionHeaderText.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="MoreDevicesState">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="L2Screen" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource SharePickerRefactoredWidth}" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="{StaticResource SharePickerRefactoredWidthNegative}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0,5" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="L2Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="CloudShareWithShareTargets">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="MeControl.Visibility" Value="Collapsed" />
+                                <Setter Target="OverflowMenu.Visibility" Value="Collapsed" />
+                                <Setter Target="PreviewComponentPanel.Visibility" Value="Collapsed" />
+                                <Setter Target="WebViewRow.Height" Value="*" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                                <Setter Target="PreSVSection.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="PeopleTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="SuggestionsTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareToPeopleContacts.Visibility" Value="Collapsed" />
+                                <Setter Target="DevicesSection.Visibility" Value="Collapsed" />
+                                <Setter Target="CloudSharePanel.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="CloudShareState">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="MeControl.Visibility" Value="Collapsed" />
+                                <Setter Target="OverflowMenu.Visibility" Value="Collapsed" />
+                                <Setter Target="PreviewComponentPanel.Visibility" Value="Collapsed" />
+                                <Setter Target="WebViewRow.Height" Value="*" />
+                                <Setter Target="ShareTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="PreSVSection.Visibility" Value="Collapsed" />
+                                <Setter Target="CloudSharePanel.Visibility" Value="Visible" />
+                                <Setter Target="CloudSharePanel.Height" Value="Auto" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="CloudShareWithShareTargetsAnimated">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="L2Screen" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="{StaticResource SharePickerRefactoredWidth}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="L2Screen" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0,5" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource SharePickerRefactoredWidthNegative}" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="MeControl.Visibility" Value="Collapsed" />
+                                <Setter Target="OverflowMenu.Visibility" Value="Collapsed" />
+                                <Setter Target="PreviewComponentPanel.Visibility" Value="Collapsed" />
+                                <Setter Target="WebViewRow.Height" Value="*" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                                <Setter Target="PreSVSection.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="PeopleTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="SuggestionsTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareToPeopleContacts.Visibility" Value="Collapsed" />
+                                <Setter Target="DevicesSection.Visibility" Value="Collapsed" />
+                                <Setter Target="CloudSharePanel.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="CloudShareWithShareTargetsAnimatedForSwitcher">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="ShareToAppsSwitcherPanelL2Screen" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="{StaticResource SharePickerRefactoredWidth}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ShareToAppsSwitcherPanelL2Screen" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0,5" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource SharePickerRefactoredWidthNegative}" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="MeControl.Visibility" Value="Collapsed" />
+                                <Setter Target="OverflowMenu.Visibility" Value="Collapsed" />
+                                <Setter Target="PreviewComponentPanel.Visibility" Value="Collapsed" />
+                                <Setter Target="WebViewRow.Height" Value="*" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                                <Setter Target="PreSVSection.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="PeopleTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="SuggestionsTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareToPeopleContacts.Visibility" Value="Collapsed" />
+                                <Setter Target="DevicesSection.Visibility" Value="Collapsed" />
+                                <Setter Target="CloudSharePanel.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Error">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="ErrorMessage.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ShareFailedState">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="ShareFailedGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Collapsed" />
+                                <Setter Target="AllAppsSectionHeader.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareTargetsExpanded.Visibility" Value="Collapsed" />
+                                <Setter Target="AppsSectionL2LineSeparator.Visibility" Value="Collapsed" />
+                                <Setter Target="OpenStoreButton.Visibility" Value="Collapsed" />
+                                <Setter Target="AllAppsSectionHeaderBackButton.Visibility" Value="Collapsed" />
+                                <Setter Target="AllAppsSectionHeaderText.Visibility" Value="Collapsed" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="PeopleTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="SuggestionsTargets.Visibility" Value="Collapsed" />
+                                <Setter Target="ShareToPeopleContacts.Visibility" Value="Collapsed" />
+                                <Setter Target="DevicesSection.Visibility" Value="Collapsed" />
+                                <Setter Target="AppTargets.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ShareTargetDisabledState">
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="Sharetargetoverlay.Visibility" Value="Visible" />
+                                <Setter Target="SuggestionsTargets.IsEnabled" Value="False" />
+                                <Setter Target="SuggestionsTargets.IsTabStop" Value="False" />
+                                <Setter Target="DevicesSection.IsEnabled" Value="False" />
+                                <Setter Target="DevicesSection.IsTabStop" Value="False" />
+                                <Setter Target="AppTargets.IsEnabled" Value="False" />
+                                <Setter Target="AppTargets.IsTabStop" Value="False" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="ShowShareToAppsSwitcherState">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="ShareToAppsSwitcherPanelL2Screen" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource SharePickerRefactoredWidth}" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="{StaticResource SharePickerRefactoredWidthNegative}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0,5" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="ShareToAppsSwitcherPanelL2Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="AllSectionsPickerShareToAppsSwitcherAnimated">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="ShareToAppsSwitcherPanelL2Screen" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="{StaticResource SharePickerRefactoredWidth}" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ShareToAppsSwitcherPanelL2Screen" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0,5" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="HomePage" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="{StaticResource SharePickerRefactoredWidthNegative}" />
+                                                <SplineDoubleKeyFrame KeyTime="0,5" KeySpline="0.55,0.55 0,1" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                            <VisualState.Setters>
+                                <Setter Target="RootGrid.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeader.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Screen.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1.Visibility" Value="Visible" />
+                                <Setter Target="SharePickerHeaderL1Buttons.Visibility" Value="Visible" />
+                                <Setter Target="PreviewComponentPanel.Visibility" />
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                                <Setter Target="ShareToAppsSwitcherPanelL2Screen.Visibility" Value="Visible" />
+                                <Setter Target="HomePage.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargetsRow.Height" Value="*" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="HomePage">
+                    <Grid.RenderTransform>
+                        <CompositeTransform />
+                    </Grid.RenderTransform>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition x:Name="WebViewRow" Height="Auto" />
+                        <RowDefinition x:Name="ShareTargetsRow" Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid Padding="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid x:Name="PeoplePickerHeaderSection" Row="0" Column="0" Margin="20,4,24,8" Visibility="Collapsed">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Button x:Name="PeoplePickerBackButton" x:Uid="BackArrowButton" Column="0" Style="{StaticResource BackButtonStyleSmaller}" />
+                                        <TextBlock x:Name="BackButtonText" x:Uid="PeopePicker_Your_Contacts_Header"
+                                            Margin="16,0,0,0"
+                                            Column="1"
+                                            FontSize="12"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Left"
+                                            TextAlignment="Left"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </Grid.Children>
+                                </Grid>
+                                <StackPanel x:Name="SharePickerHeader" Row="1" ColumnSpan="2" Visibility="Collapsed">
+                                    <StackPanel.Children>
+                                        <Grid x:Name="AllAppsSectionHeader" Margin="20,4,24,8" Visibility="Collapsed">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Grid x:Name="AllAppsSectionHeaderBackButton" Column="0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <Button x:Name="AppsSectionBackButton" x:Uid="BackArrowButton" Margin="0,0,9,0" Style="{StaticResource BackButtonStyleSmaller}" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                                <Grid x:Name="AllAppsSectionHeaderText" Column="1" Background="#00FFFFFF">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                </Grid>
+                                                <Button x:Name="AllAppsCloseButtonTabStop" x:Uid="AllApps_CloseButtonTabStop" Column="2" Margin="24,-7,-17,-5" IsTabStop="True" Style="{StaticResource CloseButtonStyle}" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid x:Name="SharePickerHeaderL1Screen" Margin="24,-4,5,3" Visibility="Collapsed" Background="#00FFFFFF">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Grid x:Name="SharePickerHeaderL1" Visibility="Collapsed" Column="0" Background="#00FFFFFF">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <StackPanel Orientation="Horizontal" Background="#00FFFFFF">
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Name="NearbyshareIconL1"
+                                                                    Column="1"
+                                                                    Text=""
+                                                                    Style="{StaticResource ShareGlyphTextBlockStyleSV}"
+                                                                    FontSize="16"
+                                                                    VerticalAlignment="Center"
+                                                                    HorizontalAlignment="Left"
+                                                                    Margin="4,12,8,13" />
+                                                                <TextBlock x:Name="SharePickerHeaderText" x:Uid="Share_Popup_Window"
+                                                                    HeadingLevel="Level1"
+                                                                    Column="1"
+                                                                    HorizontalAlignment="Left"
+                                                                    TextAlignment="Left"
+                                                                    Margin="8,8,25,9"
+                                                                    VerticalAlignment="Center"
+                                                                    TextTrimming="CharacterEllipsis"
+                                                                    FontSize="14" />
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                    </Grid.Children>
+                                                </Grid>
+                                                <Grid x:Name="SharePickerHeaderL1Buttons" Column="1" HorizontalAlignment="Right" Visibility="Collapsed">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <DeferredElement>
+                                                            <MeControl x:Name="MeControl" Column="0" />
+                                                        </DeferredElement>
+                                                        <Button x:Name="SharePickerCloseButtonTabStop" x:Uid="SharePicker_CloseButtonTabStop" Column="1" Margin="17,0,0,0" IsTabStop="True" Style="{StaticResource CloseButtonStyle}" />
+                                                        <Grid Column="1" VerticalAlignment="Center">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <OverflowMenu x:Name="OverflowMenu" x:Uid="SharePicker_OverflowMenuButton" Margin="12,0,0,0" Column="0" />
+                                                                <Button x:Name="SharePickerCloseButton" x:Uid="SharePicker_CloseButtonTabStop" Column="1" Margin="0" IsTabStop="True" Style="{StaticResource CloseButtonStyle}" />
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Rectangle Margin="0" Style="{StaticResource RectangleLineSeparatorStyleSV}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <StackPanel x:Name="PreviewComponentPanel" Visibility="Collapsed" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}" Row="1">
+                            <StackPanel.Children>
+                                <DeferredElement>
+                                    <PreviewComponent x:Name="PreviewComponent" Margin="24,12,24,10" Width="480" />
+                                </DeferredElement>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Grid x:Name="CloudSharePanel" Visibility="Collapsed" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}" Row="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <DeferredElement>
+                                    <CloudShareComponent x:Name="CloudShareComponent" Visibility="Visible" />
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                        <DeferredElement>
+                            <ProgressRing x:Name="ProgressRing"
+                                Row="3"
+                                Width="20"
+                                Height="20"
+                                IsActive="True"
+                                Visibility="Collapsed" />
+                        </DeferredElement>
+                        <ScrollViewer x:Name="ShareTargets" Row="3" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                            <ScrollViewer.Content>
+                                <StackPanel x:Name="ShareTargetsPanel">
+                                    <StackPanel.Children>
+                                        <DeferredElement>
+                                            <ShareToPeople x:Name="PeopleTargets" />
+                                        </DeferredElement>
+                                        <DeferredElement>
+                                            <ShareToPeopleContact x:Name="ShareToPeopleContacts" />
+                                        </DeferredElement>
+                                        <DeferredElement>
+                                            <ShareToApps x:Name="AppTargets" />
+                                        </DeferredElement>
+                                        <Grid x:Name="AppSectionSeparator">
+                                            <Grid.Children>
+                                                <Rectangle x:Name="AppSectionLineSeparator" Style="{StaticResource RectangleLineSeparatorStyleSV}" VerticalAlignment="Center" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <DeferredElement>
+                                            <ShareToDevicesSection x:Name="DevicesSection" />
+                                        </DeferredElement>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                        <Grid x:Name="Sharetargetoverlay" Row="3" Style="{StaticResource ShareTargetOverlayStyle}" Visibility="Collapsed" />
+                        <ScrollViewer x:Name="ShareTargetsExpanded"
+                            Row="3"
+                            Padding="12,0,0,0"
+                            Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
+                            VerticalScrollBarVisibility="Auto"
+                            Visibility="Collapsed">
+                            <ScrollViewer.Content>
+                                <DeferredElement>
+                                    <ShareToApps x:Name="AppTargetsExpanded" Margin="0,8,0,0" />
+                                </DeferredElement>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                        <Grid x:Name="PreSVSection" Row="4" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Rectangle x:Name="AppsSectionL2LineSeparator"
+                                    Margin="0,0,0,12"
+                                    Row="0"
+                                    Style="{StaticResource RectangleLineSeparatorStyleSV}"
+                                    VerticalAlignment="Center"
+                                    Visibility="Collapsed" />
+                                <DeferredElement>
+                                    <HyperlinkButton x:Name="OpenStoreButton"
+                                        Margin="24,0,0,21"
+                                        MinHeight="20"
+                                        Padding="0"
+                                        Row="1"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        HorizontalAlignment="Left"
+                                        Visibility="Collapsed">
+                                        <HyperlinkButton.Content>
+                                            <TextBlock x:Name="OpenStoreText" x:Uid="ShareToApps_MicrosoftStoreLink" MaxWidth="250" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                        </HyperlinkButton.Content>
+                                    </HyperlinkButton>
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                        <DeferredElement>
+                            <SharePeoplePicker x:Name="SharePeoplePicker" Row="1" Margin="0,12,0,0" Visibility="Collapsed" />
+                        </DeferredElement>
+                        <DeferredElement>
+                            <InlineCompose x:Name="InlineCompose" Row="0" Margin="0" Visibility="Collapsed" />
+                        </DeferredElement>
+                        <DeferredElement>
+                            <ErrorMessage x:Name="ErrorMessage" Row="1" Visibility="Collapsed">
+                                <ErrorMessage.Transitions>
+                                    <TransitionCollection>
+                                        <EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="0" />
+                                    </TransitionCollection>
+                                </ErrorMessage.Transitions>
+                            </ErrorMessage>
+                        </DeferredElement>
+                        <Button x:Name="SharePickerMiscErrorCloseButtonWithTab" x:Uid="SharePicker_MiscErrorCloseButtonWithTab" Margin="5" IsTabStop="True" Style="{StaticResource CloseButtonStyle}" HorizontalAlignment="Right" />
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="ShareFailedGrid" Width="{StaticResource SharePickerRefactoredWidth}" Visibility="Collapsed">
+                    <Grid.Children>
+                        <DeferredElement>
+                            <ShareFailedComponent x:Name="ShareFailedComponent" />
+                        </DeferredElement>
+                    </Grid.Children>
+                </Grid>
+                <DeferredElement>
+                    <Grid x:Name="ShareToAppsSwitcherPanelL2Screen" Visibility="Collapsed">
+                        <Grid.RenderTransform>
+                            <CompositeTransform TranslateX="{StaticResource SharePickerWidthPCToPhone}" />
+                        </Grid.RenderTransform>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Children>
+                            <Grid Padding="0,8,0,0" Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.Children>
+                                    <StackPanel x:Name="ShareToAppsSwitcherExpandedL2Screen" Row="1" ColumnSpan="2" Visibility="Visible">
+                                        <StackPanel.Children>
+                                            <Grid x:Name="ShareToAppsSwitcherHeaderL2Screen" Margin="20,4,24,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.Children>
+                                                    <Button x:Name="ShareToAppsSwitcherBackButtonL2Screen" x:Uid="BackArrowButton" Margin="0,0,9,0" Style="{StaticResource BackButtonStyleSmaller}" />
+                                                    <Border x:Name="ShareToAppsSwitcherHeaderTextL2ScreenBorder" Background="#00FFFFFF" Column="1">
+                                                        <Border.Child>
+                                                            <TextBlock x:Name="ShareToAppsSwitcherHeaderTextL2Screen" x:Uid="ShareToAppsSwitcher_Header"
+                                                                HeadingLevel="Level1"
+                                                                AccessibilityView="Control"
+                                                                FontSize="14"
+                                                                VerticalAlignment="Center"
+                                                                HorizontalAlignment="Left"
+                                                                TextAlignment="Left"
+                                                                Margin="0,0,5,2"
+                                                                TextTrimming="CharacterEllipsis" />
+                                                        </Border.Child>
+                                                    </Border>
+                                                    <Button x:Name="ShareToAppsSwitcherCloseButtonTabStop" x:Uid="ShareToAppsSwitcher_CloseButtonTabStop" Column="2" Margin="24,-5,-17,-5" IsTabStop="True" Style="{StaticResource CloseButtonStyle}" />
+                                                </Grid.Children>
+                                            </Grid>
+                                            <Rectangle Margin="0" Style="{StaticResource RectangleLineSeparatorStyleSV}" />
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Grid.Children>
+                            </Grid>
+                            <StackPanel x:Name="ShareToAppsSwitcherPreviewComponentPanel" Visibility="Visible" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}" Row="1">
+                                <StackPanel.Children>
+                                    <DeferredElement>
+                                        <PreviewComponent x:Name="ShareToAppsSwitcherPreviewComponent" Margin="24,12,24,0" Width="{StaticResource ShareToAppsSwitcherL2PreviewComponentWidth}" />
+                                    </DeferredElement>
+                                </StackPanel.Children>
+                            </StackPanel>
+                            <DeferredElement>
+                                <Grid x:Name="ShareToAppsSwitcherPanel" Row="2" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}">
+                                    <Grid.Children>
+                                        <ShareToAppsSwitcher x:Name="ShareToAppsSwitcher" Visibility="Visible" />
+                                    </Grid.Children>
+                                </Grid>
+                            </DeferredElement>
+                            <Grid x:Name="ShareToAppsSwitcherFooter" Row="3" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.Children>
+                                    <Rectangle x:Name="ShareToAppsSwitcherLineSeparator" Style="{StaticResource RectangleLineSeparatorStyleSV}" Width="{StaticResource SharePickerRefactoredWidth}" Margin="0,0,0,16" Row="0" />
+                                    <TextBlock x:Name="ShareToAppsSwitcherFooterText" x:Uid="ShareToAppsSwitcher_FooterText"
+                                        Row="1"
+                                        Margin="24,0,24,24"
+                                        Style="{StaticResource ShareToDeviceInfoPanelTextStyle}"
+                                        FontSize="12"
+                                        LineHeight="16"
+                                        MaxLines="4" />
+                                </Grid.Children>
+                            </Grid>
+                        </Grid.Children>
+                    </Grid>
+                </DeferredElement>
+                <Grid x:Name="L2Screen" Visibility="Collapsed">
+                    <Grid.RenderTransform>
+                        <CompositeTransform TranslateX="{StaticResource SharePickerWidthPCToPhone}" />
+                    </Grid.RenderTransform>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid Padding="0,8,0,0" Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <StackPanel x:Name="SharePickerHeaderExpandedL2Screen" Row="1" ColumnSpan="2" Visibility="Visible">
+                                    <StackPanel.Children>
+                                        <Grid x:Name="MoreDevicesSectionHeaderL2Screen" Margin="20,4,24,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Button x:Name="MoreDevicesSectionBackButtonL2Screen" x:Uid="BackArrowButton" Margin="0,0,9,0" Style="{StaticResource BackButtonStyleSmaller}" />
+                                                <Border x:Name="MoreDeviecsSectionHeaderTextL2ScreenBorder" Background="#00FFFFFF" Column="2">
+                                                    <Border.Child>
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <TextBlock x:Name="MoreDeviecsSectionHeaderTextL2Screen" x:Uid="ShareToDevicesSection_MoreDevices_Header_LowerCase"
+                                                                    HeadingLevel="Level1"
+                                                                    AccessibilityView="Control"
+                                                                    Column="0"
+                                                                    FontSize="14"
+                                                                    VerticalAlignment="Center"
+                                                                    HorizontalAlignment="Left"
+                                                                    TextAlignment="Left"
+                                                                    Margin="0,0,0,2"
+                                                                    TextTrimming="CharacterEllipsis" />
+                                                                <Button x:Name="ShareToDevicesInfoGlyph" x:Uid="ShareToDevices_InfoGlyph"
+                                                                    UseSystemFocusVisuals="True"
+                                                                    Column="1"
+                                                                    IsTabStop="True"
+                                                                    Style="{StaticResource TransparentButtonStyle}"
+                                                                    HorizontalAlignment="Left"
+                                                                    VerticalAlignment="Center">
+                                                                    <Button.ToolTip>
+                                                                        <ToolTip x:Uid="ShareToDevices_InfoGlyph_ToolTip" MaxWidth="250" />
+                                                                    </Button.ToolTip>
+                                                                    <Button.Content>
+                                                                        <TextBlock x:Name="ShareToDevicesInfoGlyphTextBlock" x:Uid="ShareToDevices_InfoGlyph_TextBlock"
+                                                                            Text=""
+                                                                            FontSize="12"
+                                                                            Margin="5,2,0,0"
+                                                                            Padding="0"
+                                                                            VerticalAlignment="Center"
+                                                                            AccessibilityView="Raw"
+                                                                            Style="{StaticResource ShareGlyphTextBlockStyleSV}" />
+                                                                    </Button.Content>
+                                                                </Button>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Border.Child>
+                                                </Border>
+                                                <Button x:Name="MoreDevicesCloseButtonTabStop" x:Uid="MoreDevices_CloseButtonTabStop" Column="3" Margin="24,-5,-17,-5" IsTabStop="True" Style="{StaticResource CloseButtonStyle}" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Rectangle Margin="0" Style="{StaticResource RectangleLineSeparatorStyleSV}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <ScrollViewer x:Name="ShareTargetsExpandedL2Screen"
+                            Row="1"
+                            Padding="12,0,0,0"
+                            Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
+                            VerticalScrollBarVisibility="Auto"
+                            Visibility="Visible">
+                            <ScrollViewer.Content>
+                                <DeferredElement>
+                                    <ShareToDevicesExpanded x:Name="DevicesSectionExpandedL2Screen" />
+                                </DeferredElement>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                        <Grid x:Name="DevicesSectionFooter" Row="2" Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Rectangle x:Name="LineSeparator" Margin="0,0,0,14" Row="0" Style="{StaticResource RectangleLineSeparatorStyleSV}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="DevicesSectionFooterText"
+                                    Row="1"
+                                    Margin="24,0,24,23"
+                                    Style="{StaticResource ShareToDeviceInfoPanelTextStyle}"
+                                    FontSize="12"
+                                    LineHeight="16"
+                                    MaxLines="4">
+                                    <TextBlock.Inlines>
+                                        <Run />
+                                        <Verbatim Value=" " />
+                                        <Hyperlink TextDecorations="None" UnderlineStyle="None">
+                                            <Hyperlink.Inlines>
+                                                <Run x:Uid="NearbySettings_Hyperlink" />
+                                            </Hyperlink.Inlines>
+                                        </Hyperlink>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="DimOverlay" Background="{ThemeResource Custom3PMessageBackGround}" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                <TeachingTip x:Name="CustomThirdPartyAppMessageTip"
+                    Visibility="Collapsed"
+                    IsLightDismissEnabled="True"
+                    ShouldConstrainToRootBounds="False"
+                    CornerRadius="8"
+                    PreferredPlacement="Center" />
+                <Grid x:Name="ShareCustomActionGrid" Visibility="Collapsed">
+                    <Grid.Children>
+                        <DeferredElement>
+                            <ShareCustomAction x:Name="ShareCustomAction" Margin="0,48,0,0" />
+                        </DeferredElement>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="CompressBlurrScreen" Visibility="Collapsed" Style="{StaticResource CompressBlurrScreenStyle}" />
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,1 @@
+Select here to enable mouse, keyboard, touch, and pen input on %1!s!

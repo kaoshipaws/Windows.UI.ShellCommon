@@ -1,0 +1,99 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:JumpViewUI"
+    xmlns:util="using:SharedUtilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="JumpViewUI.JumpListItemControl"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CommonStyles.xaml" />
+                <ResourceDictionary Source="RefreshedStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="GridForContextMenuInvoke_MustHave_No_Columns_Or_Rows">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="DisplayStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="DefaultPadding" />
+                        <VisualState x:Name="NarrowPadding">
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="DisplayNameTextBlock" TargetProperty="Padding">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource JumpListItemPaddingMouse}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="PinButton" TargetProperty="Width">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GlyphButtonWidthMouse}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="LayoutRoot" Background="#00FFFFFF" IsHitTestVisible="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" MinWidth="{StaticResource GlyphButtonColumnMinWidth}" />
+                        <ColumnDefinition Width="Auto" MinWidth="{StaticResource GlyphButtonColumnMinWidth}" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Image
+                            Height="{StaticResource IconLogicalSize}"
+                            Width="{StaticResource IconLogicalSize}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Stretch="Uniform"
+                            AccessibilityView="Raw" />
+                        <TextBlock x:Name="DisplayNameTextBlock"
+                            Column="1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ItemTextStyle}"
+                            Margin="0"
+                            Padding="{StaticResource JumpListItemPaddingTouch}"
+                            FontSize="{StaticResource JumpListItemFontSize}"
+                            AccessibilityView="Raw">
+                            <TextBlock.Behavior>
+                                <ToolTipBehavior />
+                            </TextBlock.Behavior>
+                        </TextBlock>
+                        <DeferredElement>
+                            <Button x:Name="ShareButton"
+                                Column="2"
+                                Width="{StaticResource GlyphButtonWidthTouch}"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource GlyphButtonWithFullHeightDividerStyle}"
+                                CornerRadius="0,0,0,0">
+                                <Button.Content>
+                                    <TextBlock Text="" Style="{StaticResource GlyphTextStyle}" AccessibilityView="Raw" />
+                                </Button.Content>
+                            </Button>
+                        </DeferredElement>
+                        <Button x:Name="PinButton" Column="3" Width="{StaticResource GlyphButtonWidthTouch}" HorizontalAlignment="Center">
+                            <Button.Content>
+                                <TextBlock Style="{StaticResource GlyphTextStyle}" AccessibilityView="Raw" />
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

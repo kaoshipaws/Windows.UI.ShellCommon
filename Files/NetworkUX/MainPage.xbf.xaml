@@ -1,0 +1,621 @@
+<MainPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:NetworkUX.ViewModel"
+    xmlns:v="using:NetworkUX.View"
+    xmlns:qa="using:QuickActions"
+    xmlns:util="using:SharedUtilities"
+    x:Class="NetworkUX.MainPage">
+    <MainPageBase.Resources>
+        <DataTemplate x:Key="WiFiNetworkListUnselectedItemTemplate">
+            <DataTemplate.Template>
+                <ContentControl Template="{StaticResource WiFiNetworkItemUnselectedContentTemplate}" Style="{StaticResource ContentControlStyle}" />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="WiFiNetworkListSelectedItemTemplate">
+            <DataTemplate.Template>
+                <StackPanel Margin="0">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <ContentControl Column="0" Template="{StaticResource WiFiNetworkItemSelectedContentTemplate}" Style="{StaticResource ContentControlStyle}" />
+                                <ContentControl Column="1" VerticalAlignment="Top" ContentTemplate="{StaticResource WiFiPropertiesIconTemplate}" Style="{StaticResource ContentControlStyle}">
+                                    <ContentControl.Content>
+                                        <Binding />
+                                    </ContentControl.Content>
+                                </ContentControl>
+                            </Grid.Children>
+                        </Grid>
+                        <ContentControl Style="{StaticResource ListViewItemCFEContentControlStyle}">
+                            <ContentControl.ContentTemplate>
+                                <Binding Path="Connectivity" Converter="{StaticResource ConnectivityToPreCFEConverter}" ConverterParameter="Wifi" />
+                            </ContentControl.ContentTemplate>
+                            <ContentControl.Content>
+                                <Binding />
+                            </ContentControl.Content>
+                        </ContentControl>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <ControlTemplate x:Key="WiFiNetworkItemUnselectedContentTemplate" TargetType="ContentControl">
+            <ControlTemplate.Template>
+                <EntityListItemControl x:Name="EntityListItemControl" TitleDetails="" DescriptionDetails="" Style="{StaticResource EntityListItemControlStyle}" IconTemplate="{StaticResource WiFiNetworkItemIconTemplate}">
+                    <EntityListItemControl.Title>
+                        <Binding Path="Description" />
+                    </EntityListItemControl.Title>
+                    <EntityListItemControl.Description>
+                        <Binding Path="UnselectedStatus" />
+                    </EntityListItemControl.Description>
+                    <EntityListItemControl.AccessibleIconDescription>
+                        <Binding Path="AccessibleIconDescription" />
+                    </EntityListItemControl.AccessibleIconDescription>
+                </EntityListItemControl>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <ControlTemplate x:Key="WiFiNetworkItemSelectedContentTemplate" TargetType="ContentControl">
+            <ControlTemplate.Template>
+                <EntityListItemControl x:Name="EntityListItemControl" TitleDetails="" DescriptionDetails="" Style="{StaticResource EntityListItemControlStyle}" IconTemplate="{StaticResource WiFiNetworkItemIconTemplate}">
+                    <EntityListItemControl.Title>
+                        <Binding Path="Description" />
+                    </EntityListItemControl.Title>
+                    <EntityListItemControl.Description>
+                        <Binding Path="Status" />
+                    </EntityListItemControl.Description>
+                    <EntityListItemControl.AccessibleIconDescription>
+                        <Binding Path="AccessibleIconDescription" />
+                    </EntityListItemControl.AccessibleIconDescription>
+                </EntityListItemControl>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <DataTemplate x:Key="WiFiNetworkItemIconTemplate">
+            <DataTemplate.Template>
+                <Grid Width="{StaticResource TileIconOuterDimension}">
+                    <Grid.Children>
+                        <FontIcon
+                            Row="0"
+                            Column="0"
+                            Style="{ThemeResource OverlappedIconStyleShadow}"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            FontSize="{StaticResource IconSize}">
+                            <FontIcon.Glyph>
+                                <Binding Path="BaseGlyph" />
+                            </FontIcon.Glyph>
+                        </FontIcon>
+                        <FontIcon
+                            Row="0"
+                            Column="0"
+                            Style="{ThemeResource OverlappedIconStyle}"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            FontSize="{StaticResource IconSize}">
+                            <FontIcon.Glyph>
+                                <Binding Path="OverlayGlyph" />
+                            </FontIcon.Glyph>
+                        </FontIcon>
+                        <FontIcon
+                            Row="0"
+                            Column="0"
+                            Style="{ThemeResource OverlappedIconStyle}"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            FontSize="{StaticResource IconSize}">
+                            <FontIcon.Glyph>
+                                <Binding Path="OverlaySymbolGlyph" />
+                            </FontIcon.Glyph>
+                        </FontIcon>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="WiFiCategoryListTemplate">
+            <DataTemplate.Template>
+                <StackPanel Margin="0">
+                    <StackPanel.Children>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}" HorizontalAlignment="Stretch" Margin="12,10">
+                            <ComboBox.Name>
+                                <Binding Path="AccessibilityName" />
+                            </ComboBox.Name>
+                            <ComboBox.ItemsSource>
+                                <Binding Path="CategoryNames" />
+                            </ComboBox.ItemsSource>
+                            <ComboBox.SelectedIndex>
+                                <Binding Path="SelectedCategoryIndex" Mode="TwoWay" />
+                            </ComboBox.SelectedIndex>
+                            <ComboBox.Visibility>
+                                <Binding Path="MultipleCategoriesAvailable" />
+                            </ComboBox.Visibility>
+                        </ComboBox>
+                        <ContentControl ContentTemplate="{StaticResource WiFiCategoryListItemTemplate}" Style="{StaticResource ContentControlStyle}">
+                            <ContentControl.DataContext>
+                                <Binding Path="SelectedCategory" />
+                            </ContentControl.DataContext>
+                        </ContentControl>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="WiFiCategoryListItemTemplate">
+            <DataTemplate.Template>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+                    <StackPanel.Children>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Padding="{StaticResource ListViewItemPadding}">
+                            <StackPanel.Visibility>
+                                <Binding Path="IsRadioOn" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <FontIcon
+                                    Style="{ThemeResource OverlappedIconStyle}"
+                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                    FontSize="{StaticResource IconSize}"
+                                    Glyph=""
+                                    Foreground="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                                    Margin="{StaticResource ListViewItemIconMargin}" />
+                                <StackPanel Orientation="Vertical" MinHeight="45">
+                                    <StackPanel.Children>
+                                        <TextBlock Style="{StaticResource EntityPrimaryTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="Description" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource EntitySecondaryTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="NoWiFiNetworksDescription" Converter="{StaticResource ResourceLoaderConverter}" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <StackPanel Padding="{StaticResource ListViewItemPadding}">
+                            <StackPanel.Visibility>
+                                <Binding Path="DisplayWiFiPowerBackOn" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <TextBlock x:Name="WiFiPowerBackOnLabel" Style="{StaticResource LabelTextBlockStyle}" Margin="0,0,0,10">
+                                    <TextBlock.Text>
+                                        <Binding Path="WiFiPowerBackOnLabelText" Converter="{StaticResource ResourceLoaderConverter}" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <ComboBox Style="{StaticResource ComboBoxStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                    <ComboBox.AutomationId>
+                                        <Binding Path="AutomationId" ConverterParameter="WiFiPowerBackOnComboBox" Converter="{StaticResource AutomationIdConverter}" />
+                                    </ComboBox.AutomationId>
+                                    <ComboBox.LabeledBy>
+                                        <Binding ElementName="WiFiPowerBackOnLabel" />
+                                    </ComboBox.LabeledBy>
+                                    <ComboBox.ItemsSource>
+                                        <Binding Path="WiFiPowerBackOnItemList" />
+                                    </ComboBox.ItemsSource>
+                                    <ComboBox.SelectedValue>
+                                        <Binding Path="WiFiPowerBackOnSelectedItem" Mode="TwoWay" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource NoWiFiNetworksMessageStyle}" Margin="12,12,0,0">
+                            <TextBlock.Text>
+                                <Binding Path="NoWiFiNetworksDescription" Converter="{StaticResource ResourceLoaderConverter}" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="NoNetworksFound" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <SettingsListView x:Name="WiFiNetworkList"
+                            ItemContainerAutomationNameBindPath="AccessibilityName"
+                            ItemContainerAutomationNameBindSourceName="EntityListItemControl"
+                            ItemTemplate="{StaticResource WiFiNetworkListUnselectedItemTemplate}"
+                            SelectedItemTemplate="{StaticResource WiFiNetworkListSelectedItemTemplate}"
+                            IsSelectionShared="True"
+                            DefaultFocusMode="ItemsControlFirstChild"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            ItemContainerStyle="{ThemeResource NetworkEntityListViewItemStyle}">
+                            <SettingsListView.AutomationId>
+                                <Binding Path="AutomationId" ConverterParameter="ListView" Converter="{StaticResource AutomationIdConverter}" />
+                            </SettingsListView.AutomationId>
+                            <SettingsListView.Visibility>
+                                <Binding Path="ShowNetworks" />
+                            </SettingsListView.Visibility>
+                            <SettingsListView.ItemsSource>
+                                <Binding Path="Value.View" />
+                            </SettingsListView.ItemsSource>
+                            <SettingsListView.SelectedIndex>
+                                <Binding Path="ActiveIndex" />
+                            </SettingsListView.SelectedIndex>
+                        </SettingsListView>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="VpnCategoryListTemplate">
+            <DataTemplate.Template>
+                <SettingsListView x:Name="VPNNetworkList"
+                    ItemContainerAutomationNameBindPath="AccessibilityName"
+                    ItemContainerAutomationNameBindSourceName="EntityListItemControl"
+                    ItemTemplate="{StaticResource CategoryListUnselectedItemTemplate}"
+                    SelectedItemTemplate="{StaticResource CategoryListSelectedItemTemplate}"
+                    IsSelectionShared="True"
+                    DefaultFocusMode="ItemsControlFirstChild"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch">
+                    <SettingsListView.AutomationId>
+                        <Binding Path="AutomationId" ConverterParameter="ListView" Converter="{StaticResource AutomationIdConverter}" />
+                    </SettingsListView.AutomationId>
+                    <SettingsListView.ItemsSource>
+                        <Binding Path="Value.View" />
+                    </SettingsListView.ItemsSource>
+                    <SettingsListView.SelectedIndex>
+                        <Binding Path="ActiveIndex" />
+                    </SettingsListView.SelectedIndex>
+                    <SettingsListView.IsEnabled>
+                        <Binding Path="IsEnabled" />
+                    </SettingsListView.IsEnabled>
+                    <SettingsListView.ItemContainerStyle>
+                        <Style BasedOn="{StaticResource EntityListViewItemStyle}" TargetType="ListViewItem">
+                            <Setter Property="IsDefaultFocus" Value="true" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        </Style>
+                    </SettingsListView.ItemContainerStyle>
+                </SettingsListView>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <ResourceLoaderConverter x:Key="ResourceLoaderConverter" />
+        <NegatedListSizeToVisibilityConverter x:Key="NegatedListSizeToVisibilityConverter" />
+        <NegatedBooleanToVisibilityConverter x:Key="NegatedBooleanToVisibilityConverter" />
+        <NegatedBooleanToDoubleConverter x:Key="NegatedBooleanToDoubleConverter" />
+        <NegatedBooleanToAccessibilityViewConverter x:Key="NegatedBooleanToAccessibilityViewConverter" />
+        <DataTemplate x:Key="MobileBroadbandUnselectedItemTemplate">
+            <DataTemplate.Template>
+                <ContentControl ContentTemplate="{StaticResource MobileBroadbandEntityTemplate}" IsTabStop="False">
+                    <ContentControl.Content>
+                        <Binding />
+                    </ContentControl.Content>
+                </ContentControl>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="MobileBroadbandSelectedItemTemplate">
+            <DataTemplate.Template>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <ContentControl Column="0" ContentTemplate="{StaticResource MobileBroadbandEntityTemplate}" IsTabStop="False">
+                                    <ContentControl.Content>
+                                        <Binding />
+                                    </ContentControl.Content>
+                                </ContentControl>
+                                <ContentControl Column="1" VerticalAlignment="Top" ContentTemplate="{StaticResource MBBPropertiesIconTemplate}" Style="{StaticResource ContentControlStyle}">
+                                    <ContentControl.Content>
+                                        <Binding />
+                                    </ContentControl.Content>
+                                </ContentControl>
+                            </Grid.Children>
+                        </Grid>
+                        <ContentControl Style="{StaticResource ListViewItemCFEContentControlStyle}">
+                            <ContentControl.ContentTemplate>
+                                <Binding Path="Connectivity" Converter="{StaticResource ConnectivityToPreCFEConverter}" ConverterParameter="MB" />
+                            </ContentControl.ContentTemplate>
+                            <ContentControl.Content>
+                                <Binding />
+                            </ContentControl.Content>
+                        </ContentControl>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="MobileBroadbandEntityTemplate">
+            <DataTemplate.Template>
+                <EntityListItemControl x:Name="EntityListItemControl" TitleDetails="" DescriptionDetails="" Style="{StaticResource EntityListItemControlStyle}">
+                    <EntityListItemControl.Title>
+                        <Binding Path="Description" />
+                    </EntityListItemControl.Title>
+                    <EntityListItemControl.Description>
+                        <Binding Path="Status" />
+                    </EntityListItemControl.Description>
+                    <EntityListItemControl.AccessibilityDetails>
+                        <Binding Path="SignalAccName" />
+                    </EntityListItemControl.AccessibilityDetails>
+                    <EntityListItemControl.IconTemplate>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel.Children>
+                                        <Grid>
+                                            <Grid.Children>
+                                                <FontIcon
+                                                    Row="0"
+                                                    Column="0"
+                                                    Style="{ThemeResource OverlappedIconStyleShadow}"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="{StaticResource IconSize}">
+                                                    <FontIcon.Glyph>
+                                                        <Binding Path="BaseGlyph" />
+                                                    </FontIcon.Glyph>
+                                                </FontIcon>
+                                                <FontIcon
+                                                    Row="0"
+                                                    Column="0"
+                                                    Style="{ThemeResource OverlappedIconStyle}"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="{StaticResource IconSize}">
+                                                    <FontIcon.Glyph>
+                                                        <Binding Path="OverlayGlyph" />
+                                                    </FontIcon.Glyph>
+                                                </FontIcon>
+                                                <FontIcon
+                                                    Row="0"
+                                                    Column="0"
+                                                    Style="{ThemeResource OverlappedIconStyle}"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="{StaticResource IconSize}">
+                                                    <FontIcon.Glyph>
+                                                        <Binding Path="OverlaySymbolGlyph" />
+                                                    </FontIcon.Glyph>
+                                                </FontIcon>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid Width="{StaticResource MBBTileIconOuterDimension}" Height="{StaticResource MBBTileIconOuterDimension}">
+                                            <Grid.Visibility>
+                                                <Binding Path="BrandingIconFile" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                                            </Grid.Visibility>
+                                            <Grid.Children>
+                                                <Rectangle Margin="{StaticResource NetworkConnectionsIconMargin}" FlowDirection="LeftToRight">
+                                                    <Rectangle.Fill>
+                                                        <ImageBrush>
+                                                            <ImageBrush.ImageSource>
+                                                                <Binding Path="BrandingIconFile" />
+                                                            </ImageBrush.ImageSource>
+                                                        </ImageBrush>
+                                                    </Rectangle.Fill>
+                                                </Rectangle>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </EntityListItemControl.IconTemplate>
+                </EntityListItemControl>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="MobileBroadbandCategoryListTemplate">
+            <DataTemplate.Template>
+                <StackPanel Margin="0">
+                    <StackPanel.Children>
+                        <ContentControl ContentTemplate="{StaticResource MobileBroadbandCategoryListItemTemplate}" Style="{StaticResource ContentControlStyle}" />
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="MobileBroadbandCategoryListItemTemplate">
+            <DataTemplate.Template>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+                    <StackPanel.Children>
+                        <SettingsListView x:Name="MBBNetworkList"
+                            ItemContainerAutomationNameBindPath="AccessibilityName"
+                            ItemContainerAutomationNameBindSourceName="EntityListItemControl"
+                            AutomationId="MbbInterfaceList"
+                            ItemTemplate="{StaticResource MobileBroadbandUnselectedItemTemplate}"
+                            SelectedItemTemplate="{StaticResource MobileBroadbandSelectedItemTemplate}"
+                            IsSelectionShared="True"
+                            DefaultFocusMode="ItemsControlFirstChild"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch">
+                            <SettingsListView.ItemsSource>
+                                <Binding Path="Value.View" />
+                            </SettingsListView.ItemsSource>
+                            <SettingsListView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource EntityListViewItemStyle}" TargetType="ListViewItem">
+                                    <Setter Property="IsDefaultFocus" Value="true" />
+                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                </Style>
+                            </SettingsListView.ItemContainerStyle>
+                        </SettingsListView>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <Style x:Key="LocCaptionTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+            <Setter Property="FontType" Value="{StaticResource UIText}" />
+        </Style>
+        <ListSizeToVisibilityConverter x:Key="ListSizeToVisibilityConverter" />
+        <DwordToSolidColorBrushConverter x:Key="DwordToSolidColorBrushConverter" />
+        <ConnectivityToPreCFEConverter x:Key="ConnectivityToPreCFEConverter" />
+        <AutomationIdConverter x:Key="AutomationIdConverter" />
+    </MainPageBase.Resources>
+    <MainPageBase.Content>
+        <Grid x:Name="LogonFrameGrid">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="LogonFlyoutBackgroundStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="DefaultBackgroundBrush">
+                            <VisualState.Setters>
+                                <Setter Target="NetworkFlyoutGrid.Background" Value="{ThemeResource AcrylicInAppFillColorBaseBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="NetworkFlyoutBackgroundStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="NetworkFlyoutGrid.Background" Value="{ThemeResource AcrylicInAppFillColorBaseBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="NetworkFlyoutGrid.Background" Value="{ThemeResource AccentAcrylicInAppFillColorBaseBrush}" />
+                                <Setter Target="SettingsLink.Style" Value="{StaticResource UnderlinedHyperlinkButtonStyle}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0" />
+                <RowDefinition Height="*" />
+                <RowDefinition x:Name="LogonFrameGridBottomMargin" Height="0" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="0" />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <Button x:Name="LightDismissButton" ColumnSpan="3" RowSpan="3" Style="{ThemeResource ClearButtonStyle}" AccessibilityView="Raw" />
+                <Border x:Name="LogonFrameBorder"
+                    Row="1"
+                    Column="1"
+                    Shadow="{StaticResource LogonFlyoutShadow}"
+                    CornerRadius="{ThemeResource OverlayCornerRadius}"
+                    BorderBrush="{ThemeResource LogonWindowBorderBrush}"
+                    BorderThickness="{ThemeResource LogonWindowBorderThickness}">
+                    <Border.Child>
+                        <Grid x:Name="NetworkFlyoutGrid">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <ScrollViewer x:Name="MainScrollViewer" Row="0" Style="{StaticResource MainScrollViewerStyle}" VerticalScrollBarVisibility="Auto" ZoomMode="Disabled">
+                                    <ScrollViewer.Content>
+                                        <StackPanel x:Name="MainScrollViewerStackPanel" Margin="0,12,0,0">
+                                            <StackPanel.Children>
+                                                <ItemsControl ItemTemplate="{StaticResource MainPageConnectionListTemplate}" IsTabStop="False">
+                                                    <ItemsControl.ItemsSource>
+                                                        <Binding Path="ItemsList" />
+                                                    </ItemsControl.ItemsSource>
+                                                </ItemsControl>
+                                                <Border Style="{StaticResource SeparatorBorderStyle}">
+                                                    <Border.Visibility>
+                                                        <Binding Path="IsVPNDividerRequired" />
+                                                    </Border.Visibility>
+                                                </Border>
+                                                <ContentControl ContentTemplate="{StaticResource VpnCategoryListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                                    <ContentControl.Visibility>
+                                                        <Binding Path="IsVPNContentVisible" />
+                                                    </ContentControl.Visibility>
+                                                    <ContentControl.Content>
+                                                        <SettingEntry x:Name="VPNCategoryList" Id="SystemSettings_Vpn_Connections_Flyout" />
+                                                    </ContentControl.Content>
+                                                </ContentControl>
+                                                <Border Style="{StaticResource SeparatorBorderStyle}">
+                                                    <Border.Visibility>
+                                                        <Binding Path="IsMBBDividerRequired" />
+                                                    </Border.Visibility>
+                                                </Border>
+                                                <ContentControl ContentTemplate="{StaticResource MobileBroadbandCategoryListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                                    <ContentControl.Visibility>
+                                                        <Binding Path="IsMBBContentVisible" />
+                                                    </ContentControl.Visibility>
+                                                    <ContentControl.Content>
+                                                        <SettingEntry x:Name="MBBCategoryList" Id="SystemSettings_MobileBroadband_Connections" />
+                                                    </ContentControl.Content>
+                                                </ContentControl>
+                                                <Border Style="{StaticResource SeparatorBorderStyle}">
+                                                    <Border.Visibility>
+                                                        <Binding Path="IsDividerRequired" />
+                                                    </Border.Visibility>
+                                                </Border>
+                                                <ContentControl ContentTemplate="{StaticResource WiFiCategoryListTemplate}" Style="{StaticResource ContentControlStyle}">
+                                                    <ContentControl.Visibility>
+                                                        <Binding Path="IsWiFiContentVisible" />
+                                                    </ContentControl.Visibility>
+                                                    <ContentControl.Content>
+                                                        <SettingEntry x:Name="WiFiCategoryList" Id="SystemSettings_Connections_Wifi_Adapter_List_Flyout" />
+                                                    </ContentControl.Content>
+                                                </ContentControl>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                                <HyperlinkButton x:Name="SettingsLink" x:Uid="SettingsLink"
+                                    Row="1"
+                                    AutomationId="NetworkFlyoutSettingsLink"
+                                    Style="{StaticResource AccentHyperlinkButtonStyle}"
+                                    FontSize="15"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Left"
+                                    Margin="12,5,12,0">
+                                    <HyperlinkButton.AccessibilityView>
+                                        <Binding Path="IsLoading" Converter="{StaticResource NegatedBooleanToAccessibilityViewConverter}" />
+                                    </HyperlinkButton.AccessibilityView>
+                                    <HyperlinkButton.Visibility>
+                                        <Binding Path="IsLoading" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                    </HyperlinkButton.Visibility>
+                                </HyperlinkButton>
+                                <TextBlock x:Name="SettingsLinkDescription" x:Uid="SettingsLinkDescription"
+                                    Row="2"
+                                    TextWrapping="Wrap"
+                                    Margin="12,-5,12,12"
+                                    Opacity="0,6"
+                                    Style="{StaticResource CaptionTextBlockStyle}">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsLoading" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <ContentControl Row="3" IsTabStop="False">
+                                    <ContentControl.Visibility>
+                                        <Binding Path="IsQuickSettingsVisible" />
+                                    </ContentControl.Visibility>
+                                    <ContentControl.Content>
+                                        <StackPanel Orientation="Horizontal" Margin="{StaticResource QuickActionPanelMargin}">
+                                            <StackPanel.Children>
+                                                <QuickActionControl x:Name="WifiQuickActionToggle" Style="{StaticResource QuickActionControlStyle}">
+                                                    <QuickActionControl.DataContext>
+                                                        <Binding Path="WifiQuickActionViewModel" />
+                                                    </QuickActionControl.DataContext>
+                                                    <QuickActionControl.Visibility>
+                                                        <Binding Path="IsApplicable" />
+                                                    </QuickActionControl.Visibility>
+                                                </QuickActionControl>
+                                                <QuickActionControl Style="{StaticResource QuickActionControlStyle}">
+                                                    <QuickActionControl.DataContext>
+                                                        <Binding Path="AirplaneModeQuickActionViewModel" />
+                                                    </QuickActionControl.DataContext>
+                                                    <QuickActionControl.Visibility>
+                                                        <Binding Path="IsApplicable" />
+                                                    </QuickActionControl.Visibility>
+                                                </QuickActionControl>
+                                                <QuickActionControl x:Name="MBQuickActionToggle" Style="{StaticResource QuickActionControlStyle}">
+                                                    <QuickActionControl.DataContext>
+                                                        <Binding Path="MBQuickActionViewModel" />
+                                                    </QuickActionControl.DataContext>
+                                                    <QuickActionControl.Visibility>
+                                                        <Binding Path="IsApplicable" />
+                                                    </QuickActionControl.Visibility>
+                                                </QuickActionControl>
+                                                <QuickActionControl x:Name="TetheringQuickActionToggle" Style="{StaticResource QuickActionControlStyle}">
+                                                    <QuickActionControl.DataContext>
+                                                        <Binding Path="TetheringQuickActionViewModel" />
+                                                    </QuickActionControl.DataContext>
+                                                    <QuickActionControl.Visibility>
+                                                        <Binding Path="IsApplicable" />
+                                                    </QuickActionControl.Visibility>
+                                                </QuickActionControl>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </ContentControl.Content>
+                                </ContentControl>
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+            </Grid.Children>
+        </Grid>
+    </MainPageBase.Content>
+</MainPageBase>

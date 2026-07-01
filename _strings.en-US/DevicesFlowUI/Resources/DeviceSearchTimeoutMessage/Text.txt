@@ -1,0 +1,1 @@
+Make sure the device is turned on and is discoverable.

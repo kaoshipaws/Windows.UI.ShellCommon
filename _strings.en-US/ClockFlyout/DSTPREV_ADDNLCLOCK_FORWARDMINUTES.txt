@@ -1,0 +1,1 @@
+This clock went forward %1!u! minutes at that time.

@@ -1,0 +1,68 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEWiFiCertSelect">
+    <UserControl.Content>
+        <StackPanel ButtonName="okButton">
+            <StackPanel.Children>
+                <TextBlock x:Uid="ChooseACertificateTextBlock" Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiCertSelect.HasCertList" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <ComboBox Style="{StaticResource ComboBoxStyle}">
+                    <ComboBox.Visibility>
+                        <Binding Path="WiFiCertSelect.HasCertList" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </ComboBox.Visibility>
+                    <ComboBox.ItemsSource>
+                        <Binding Path="WiFiCertSelect.CertificateList" />
+                    </ComboBox.ItemsSource>
+                    <ComboBox.SelectedIndex>
+                        <Binding Path="WiFiCertSelect.SelectedIndex" Mode="TwoWay" />
+                    </ComboBox.SelectedIndex>
+                </ComboBox>
+                <TextBlock x:Uid="CertificateDetailsLabelTextBlock" Style="{StaticResource LabelTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiCertSelect.CertDetails" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock Style="{StaticResource ParagraphTextBlockStyle}">
+                    <TextBlock.Text>
+                        <Binding Path="WiFiCertSelect.CertDetails" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiCertSelect.CertDetails" Converter="{StaticResource CollapsedWhenNullOrEmptyConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel Style="{StaticResource CfeButtonPanel}">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource CfeButtonSpacerWidth}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="okButton" x:Uid="NetworkConnectionOKButton" Style="{StaticResource CfePrimaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="WiFiCertSelect.Action" />
+                                    </Button.Command>
+                                    <Button.Visibility>
+                                        <Binding Path="WiFiCertSelect.HasCertList" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Button.Visibility>
+                                </Button>
+                                <Button x:Uid="NetworkConnectionCancelButton" Column="2" Style="{StaticResource CfeSecondaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="Action" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

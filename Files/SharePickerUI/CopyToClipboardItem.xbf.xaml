@@ -1,0 +1,70 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SharePickerUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="using:SharePickerUI.ViewModels"
+    x:Class="SharePickerUI.CopyToClipboardItem"
+    AccessibilityView="Control">
+    <UserControl.Resources>
+        <Style x:Key="TextBlockCopyIconStyle" BasedOn="{StaticResource ShareGlyphTextBlockStyleSV}" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="Foreground" Value="{ThemeResource SystemChromeWhiteColor}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+        <DataTemplate x:Key="DefaultStateTemplate">
+            <DataTemplate.Template>
+                <TextBlock Text="" Style="{StaticResource TextBlockCopyIconStyle}" />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="CopyingStateTemplate">
+            <DataTemplate.Template>
+                <ProgressRing x:Name="ProgressRing" Foreground="{ThemeResource SystemChromeWhiteColor}" IsActive="True" Width="24" Height="24" />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="CopiedStateTemplate">
+            <DataTemplate.Template>
+                <TextBlock Text="" Style="{StaticResource TextBlockCopyIconStyle}" />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <ClipboardTemplateSelector x:Key="ClipboardTemplateSelector" Default="{StaticResource DefaultStateTemplate}" Copying="{StaticResource CopyingStateTemplate}" Copied="{StaticResource CopiedStateTemplate}" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid Style="{StaticResource ShareItemRootGridStyleSV}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid Style="{StaticResource ShareItemPlateStyleSV}" Background="{ThemeResource CopyToClipboardItemBackPlateBrush}">
+                    <Grid.Children>
+                        <Border BorderThickness="2" Style="{StaticResource ShareItemPlateStyleSV}" />
+                        <ContentControl x:Name="IconContentControl"
+                            IsTabStop="False"
+                            ContentTemplateSelector="{StaticResource ClipboardTemplateSelector}"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch" />
+                    </Grid.Children>
+                </Grid>
+                <ContentControl x:Name="LabelContentControl"
+                    Row="1"
+                    IsTabStop="False"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <TwoLinesTextBlock />
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,98 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SharePickerUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:peoplePicker="using:WindowsInternal.People.PeoplePicker"
+    xmlns:util="using:SharedUtilities"
+    x:Class="SharePickerUI.ShareToPeople">
+    <UserControl.Content>
+        <Grid Margin="0,0,12,0">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="SuggestionControlStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="SuggestionControlHidden" />
+                        <VisualState x:Name="SuggestionControlLoading">
+                            <VisualState.Setters>
+                                <Setter Target="LoadingMessage.Visibility" Value="Visible" />
+                                <Setter Target="NoContactsButton.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="SuggestionControlLoadedNoContacts">
+                            <VisualState.Setters>
+                                <Setter Target="NoContactsButton.Visibility" Value="Visible" />
+                                <Setter Target="LoadingMessage.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="SuggestionControlLoadedNoSuggestions">
+                            <VisualState.Setters>
+                                <Setter Target="NoContactsButton.Visibility" Value="Visible" />
+                                <Setter Target="LoadingMessage.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="SuggestionControlLoadedSuggestions">
+                            <VisualState.Setters>
+                                <Setter Target="SuggestionControl.Visibility" Value="Visible" />
+                                <Setter Target="MoreContactsButton.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition MinHeight="{StaticResource SharePeopleItemHeightSV}" Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="ShareToPeopleTitleText" x:Uid="ShareToPeople_EmailAContact_Title" Column="0" AccessibilityView="Raw" Style="{StaticResource ShareInfoPanelHeaderStyleSV}" />
+                        <DeferredElement>
+                            <Button x:Name="MoreContactsButton" x:Uid="ShareToPeopleMoreButtonSV" Column="1" Style="{StaticResource ShareInfoPanelButtonStyleSV}" Visibility="Collapsed">
+                                <Button.LabeledBy>
+                                    <Binding ElementName="MorePeopleLabel" />
+                                </Button.LabeledBy>
+                                <Button.Content>
+                                    <TextBlock x:Name="MoreContactsButtonText" x:Uid="ShareToPeople_MorePeopleButton" Style="{ThemeResource ShareInfoPanelButtonTextStyle}" />
+                                </Button.Content>
+                            </Button>
+                        </DeferredElement>
+                        <DeferredElement>
+                            <Button x:Name="NoContactsButton" x:Uid="NoContactsButton" Column="1" Style="{StaticResource ShareInfoPanelButtonStyleSV}" Visibility="Collapsed">
+                                <Button.Content>
+                                    <TextBlock x:Name="NoContactsButtonText" x:Uid="ShareToPeople_AddContact_Title" Style="{ThemeResource ShareInfoPanelButtonTextStyle}" />
+                                </Button.Content>
+                            </Button>
+                        </DeferredElement>
+                    </Grid.Children>
+                </Grid>
+                <DeferredElement>
+                    <SuggestionControl x:Name="SuggestionControl" x:Uid="ShareToPeopleSuggestionsSV"
+                        Row="1"
+                        ItemContainerStyle="{StaticResource ShareGridViewItemStyleSV}"
+                        ItemTemplate="{StaticResource ShareToPeopleSuggestionItemTemplateSV}"
+                        Visibility="Collapsed"
+                        Margin="0,14,0,10" />
+                </DeferredElement>
+                <DeferredElement>
+                    <StackPanel x:Name="LoadingMessage" Visibility="Collapsed" VerticalAlignment="Center" Row="1">
+                        <StackPanel.Children>
+                            <TextBlock x:Name="ShareToPeopleLoadingMessageCustomizedText" x:Uid="ShareToPeople_LoadingMessage" Style="{StaticResource ShareInfoPanelTextStyleSV3}" Visibility="Visible" />
+                        </StackPanel.Children>
+                    </StackPanel>
+                </DeferredElement>
+                <Grid Row="2">
+                    <Grid.Children>
+                        <Rectangle Margin="12,0,12,14" Style="{StaticResource RectangleLineSeparatorStyleSV}" VerticalAlignment="Center" />
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

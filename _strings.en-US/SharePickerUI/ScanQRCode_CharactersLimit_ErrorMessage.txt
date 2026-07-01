@@ -1,0 +1,1 @@
+Unable to generate QR code. Use a link with 400 characters or less

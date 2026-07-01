@@ -1,0 +1,29 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SharePickerUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:viewModels="using:SharePickerUI.ViewModels"
+    x:Class="SharePickerUI.CustomInfoBanner"
+    Background="#00FFFFFF">
+    <UserControl.Content>
+        <Grid x:Name="RootGrid">
+            <Grid.Children>
+                <InfoBar x:Name="CustomInfoBannerControl" Margin="0,17,0,0" IsClosable="False" />
+                <Button x:Name="InfoBarCloseButton"
+                    Width="38"
+                    Height="38"
+                    Margin="437,22,5,5"
+                    Padding="0"
+                    Background="#00FFFFFF"
+                    BorderThickness="0">
+                    <Button.Content>
+                        <FontIcon FontSize="15" Glyph="" />
+                    </Button.Content>
+                </Button>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

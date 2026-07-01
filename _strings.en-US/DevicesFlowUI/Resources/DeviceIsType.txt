@@ -1,0 +1,1 @@
+%1!s!: Category %2!s!, Battery %3!s!, State %4!s!, %5!s!, %6!s!

@@ -1,0 +1,317 @@
+<UserControl x:Name="NotificationCenterViewRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ActionCenter="using:ActionCenter"
+    xmlns:qa="using:QuickActions"
+    xmlns:util="using:SharedUtilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="ActionCenter.NotificationCenterView"
+    AutomationId="ActionCenterMainView">
+    <UserControl.Resources>
+        <DataTemplate x:Name="StableItemViewTemplate" x:Key="StableItemViewTemplate">
+            <DataTemplate.Template>
+                <ItemView />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <Style x:Name="ListViewHeaderWithItemTitleBarWinuiFluentStyle" x:Key="ListViewHeaderWithItemTitleBarWinuiFluentStyle" TargetType="ListViewHeaderItem" BasedOn="{StaticResource ListViewHeaderWithItemTitleBarStyle}">
+            <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+            <Setter Property="Background" Value="#00FFFFFF" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="FocusVisualMargin" Value="1,-1" />
+            <Setter Property="BorderBrush" Value="{ThemeResource FlexibleNotificationBorderBrush}" />
+        </Style>
+        <Style x:Name="ListViewHeaderWithItemTitleBarStyle" x:Key="ListViewHeaderWithItemTitleBarStyle" TargetType="ListViewHeaderItem" BasedOn="{StaticResource ListViewHeaderStyle}">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="{ThemeResource FlexibleItemViewBackgroundBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewHeaderItem">
+                        <ControlTemplate.Template>
+                            <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
+                                <Grid.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualStateGroup.States>
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Target="HighContrastPointerOverBorder.Visibility" Value="Visible" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Pressed">
+                                                <VisualState.Setters>
+                                                    <Setter Target="HighContrastPointerOverBorder.Visibility" Value="Visible" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Disabled" />
+                                        </VisualStateGroup.States>
+                                    </VisualStateGroup>
+                                </Grid.VisualStateGroups>
+                                <Grid.Children>
+                                    <ContentPresenter x:Name="ContentPresenter"
+                                        Padding="{TemplateBinding Padding}"
+                                        Content="{TemplateBinding Content}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <Border x:Name="HighContrastPointerOverBorder" Visibility="Collapsed" CornerRadius="{ThemeResource ControlCornerRadius}" BorderThickness="2" BorderBrush="{ThemeResource BackgroundTransparentHighlightBrush}" />
+                                </Grid.Children>
+                            </Grid>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Name="ListViewHeaderWinuiFluentStyle" x:Key="ListViewHeaderWinuiFluentStyle" TargetType="ListViewHeaderItem" BasedOn="{StaticResource ListViewHeaderStyle}">
+            <Setter Property="Padding" Value="0,6" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Background" Value="#00FFFFFF" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="BorderBrush" Value="{ThemeResource FlexibleNotificationBorderBrush}" />
+        </Style>
+        <Style x:Name="ListViewHeaderStyle" x:Key="ListViewHeaderStyle" TargetType="ListViewHeaderItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="-1,6" />
+            <Setter Property="Margin" Value="0,16,0,0" />
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="ZIndex" Value="1000" />
+            <Setter Property="Background" Value="{ThemeResource AcrylicBackgroundModifierBrush}" />
+            <Setter Property="BorderThickness" Value="{ThemeResource ListViewItemRevealBorderThemeThickness}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource ListViewItemRevealBorderBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewHeaderItem">
+                        <ControlTemplate.Template>
+                            <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
+                                <Grid.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualStateGroup.States>
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Target="HighContrastPointerOverBorder.Visibility" Value="Visible" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Pressed">
+                                                <VisualState.Setters>
+                                                    <Setter Target="HighContrastPointerOverBorder.Visibility" Value="Visible" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Disabled" />
+                                        </VisualStateGroup.States>
+                                    </VisualStateGroup>
+                                </Grid.VisualStateGroups>
+                                <Grid.Children>
+                                    <ContentPresenter x:Name="ContentPresenter"
+                                        Padding="{TemplateBinding Padding}"
+                                        Content="{TemplateBinding Content}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <Border x:Name="HighContrastPointerOverBorder" Visibility="Collapsed" CornerRadius="{ThemeResource ControlLargeCornerRadius}" BorderThickness="2" BorderBrush="{ThemeResource BackgroundTransparentHighlightBrush}" />
+                                </Grid.Children>
+                            </Grid>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Name="ListViewHeaderRevealStyle" x:Key="ListViewHeaderRevealStyle" TargetType="ListViewHeaderItem" BasedOn="{StaticResource ListViewHeaderStyle}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewHeaderItem">
+                        <ControlTemplate.Template>
+                            <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                                <Grid.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualStateGroup.States>
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Target="RootGrid.(RevealBrush.State)" Value="PointerOver" />
+                                                    <Setter Target="RootGrid.Background" Value="{ThemeResource NotificationGroupHeaderRevealBackgroundPointerOver}" />
+                                                    <Setter Target="HighContrastPointerOverBorder.Visibility" Value="Visible" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Pressed">
+                                                <VisualState.Setters>
+                                                    <Setter Target="RootGrid.(RevealBrush.State)" Value="Pressed" />
+                                                    <Setter Target="RootGrid.Background" Value="{ThemeResource NotificationGroupHeaderRevealBackgroundPressed}" />
+                                                    <Setter Target="HighContrastPointerOverBorder.Visibility" Value="Visible" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Disabled" />
+                                        </VisualStateGroup.States>
+                                    </VisualStateGroup>
+                                </Grid.VisualStateGroups>
+                                <Grid.Children>
+                                    <ContentPresenter x:Name="ContentPresenter"
+                                        Padding="{TemplateBinding Padding}"
+                                        Content="{TemplateBinding Content}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <Border x:Name="HighContrastPointerOverBorder" Visibility="Collapsed" BorderThickness="2" BorderBrush="{ThemeResource BackgroundTransparentHighlightBrush}" />
+                                </Grid.Children>
+                            </Grid>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="ListViewGroupTemplate">
+            <DataTemplate.Template>
+                <GroupView>
+                    <GroupView.IsCompactList>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="IsCompactList" />
+                    </GroupView.IsCompactList>
+                    <GroupView.UseMoreInfoGroupView>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="UseMoreInfoGroupView" />
+                    </GroupView.UseMoreInfoGroupView>
+                    <GroupView.UseLegacyAnimations>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="UseLegacyAnimations" />
+                    </GroupView.UseLegacyAnimations>
+                    <GroupView.AllowContextMenuIcons>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="AllowContextMenuIcons" />
+                    </GroupView.AllowContextMenuIcons>
+                    <GroupView.ShowSettingsButton>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="AlwaysShowItemTitleBar" />
+                    </GroupView.ShowSettingsButton>
+                </GroupView>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <CollectionViewSource x:Name="GroupViewSource" x:Key="GroupViewSource" IsSourceGrouped="True" ItemsPath="VisibleItemList" />
+        <DataTemplate x:Name="FlexibleItemViewTemplate" x:Key="FlexibleItemViewTemplate">
+            <DataTemplate.Template>
+                <FlexibleItemView CornerRadius="{ThemeResource NotificationCornerRadius}">
+                    <FlexibleItemView.IsCompactList>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="IsCompactList" />
+                    </FlexibleItemView.IsCompactList>
+                    <FlexibleItemView.IsTitleBarVisible>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="IsCompactList" />
+                    </FlexibleItemView.IsTitleBarVisible>
+                    <FlexibleItemView.AlwaysShowItemTitleBar>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="AlwaysShowItemTitleBar" />
+                    </FlexibleItemView.AlwaysShowItemTitleBar>
+                    <FlexibleItemView.AllowContextMenuIcons>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="AllowContextMenuIcons" />
+                    </FlexibleItemView.AllowContextMenuIcons>
+                    <FlexibleItemView.IsAuxPanelVisible>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="IsCompactList" Converter="{StaticResource BooleanNegationConverter}" />
+                    </FlexibleItemView.IsAuxPanelVisible>
+                    <FlexibleItemView.UseNestedSeeMoreLessView>
+                        <Binding ElementName="NotificationCenterViewRoot" Path="IsCompactList" />
+                    </FlexibleItemView.UseNestedSeeMoreLessView>
+                </FlexibleItemView>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <BooleanNegationConverter x:Key="BooleanNegationConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="MainGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="NoNotificationsTextBlockGroup">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="NoNotificationsTextBlockVisible">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="NoNotificationsTextBlock" TargetProperty="(UIElement.Opacity)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <EasingDoubleKeyFrame KeyTime="0,5" Value="1">
+                                                    <EasingDoubleKeyFrame.EasingFunction>
+                                                        <CubicEase EasingMode="EaseIn" />
+                                                    </EasingDoubleKeyFrame.EasingFunction>
+                                                </EasingDoubleKeyFrame>
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition To="NoNotificationsTextBlockHidden">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="NoNotificationsTextBlock" TargetProperty="(UIElement.Opacity)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <LinearDoubleKeyFrame KeyTime="0" Value="1" />
+                                                <EasingDoubleKeyFrame KeyTime="0,2" Value="0">
+                                                    <EasingDoubleKeyFrame.EasingFunction>
+                                                        <CubicEase EasingMode="EaseOut" />
+                                                    </EasingDoubleKeyFrame.EasingFunction>
+                                                </EasingDoubleKeyFrame>
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoNotificationsTextBlockVisible" />
+                        <VisualState x:Name="NoNotificationsTextBlockHidden" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <DeferredElement>
+                    <Button x:Name="ManageNotificationSettingsButton" x:Uid="ManageNotificationSettingsButton"
+                        AutomationId="ManageNotificationSettings"
+                        Style="{StaticResource LinkButtonWithAccentColorStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,-1,-10,-7" />
+                </DeferredElement>
+                <TextBlock x:Name="NoNotificationsTextBlock" x:Uid="AC_NotificationCenter_EmptyText" RowSpan="2" Margin="0,18" Style="{StaticResource NoNotificationsTextBlockStyle}" />
+                <NotificationListView x:Name="MainListView"
+                    BorderThickness="0"
+                    SelectionMode="None"
+                    IsSwipeEnabled="False"
+                    CanReorderItems="False"
+                    CanDragItems="False"
+                    MinHeight="28"
+                    Margin="-16,0"
+                    Row="1"
+                    HorizontalScrollMode="Disabled"
+                    IsItemClickEnabled="True"
+                    ItemContainerStyle="{StaticResource FluentThemeActionCenterListViewItemStyle}">
+                    <NotificationListView.ItemsSource>
+                        <Binding Source="{StaticResource GroupViewSource}" />
+                    </NotificationListView.ItemsSource>
+                    <NotificationListView.ItemContainerTransitions>
+                        <TransitionCollection>
+                            <RepositionThemeTransition IsStaggeringEnabled="False" />
+                        </TransitionCollection>
+                    </NotificationListView.ItemContainerTransitions>
+                    <NotificationListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsPanelTemplate.Template>
+                                <ItemsStackPanel AreStickyGroupHeadersEnabled="False" CacheLength="1" />
+                            </ItemsPanelTemplate.Template>
+                        </ItemsPanelTemplate>
+                    </NotificationListView.ItemsPanel>
+                    <NotificationListView.GroupStyle>
+                        <GroupStyle x:Name="GroupHeaderStyle" HeaderTemplate="{StaticResource ListViewGroupTemplate}" />
+                    </NotificationListView.GroupStyle>
+                </NotificationListView>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,93 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.MBPreCFE">
+    <UserControl.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <ContentControl ContentTemplate="{StaticResource MbaeLinksTemplate}" IsTabStop="False">
+                    <ContentControl.Content>
+                        <Binding />
+                    </ContentControl.Content>
+                    <ContentControl.Visibility>
+                        <Binding Path="ShouldShowMbaeLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </ContentControl.Visibility>
+                </ContentControl>
+                <StackPanel>
+                    <StackPanel.Visibility>
+                        <Binding Path="IsMsSim" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <CheckBox x:Name="paidCellAutoConnectCheckBox">
+                            <CheckBox.IsChecked>
+                                <Binding Path="IsAutoConnect" Mode="TwoWay" />
+                            </CheckBox.IsChecked>
+                            <CheckBox.Visibility>
+                                <Binding Path="ShowAutoConnectInFlyout" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </CheckBox.Visibility>
+                            <CheckBox.IsEnabled>
+                                <Binding Path="AutoConnectControlEnabled" />
+                            </CheckBox.IsEnabled>
+                            <CheckBox.Content>
+                                <TextBlock x:Uid="LetWindowsManageConnectionLabel" TextWrapping="Wrap" />
+                            </CheckBox.Content>
+                        </CheckBox>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel>
+                    <StackPanel.Visibility>
+                        <Binding Path="IsMsSim" Converter="{StaticResource NegatedBooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <CheckBox x:Name="autoConnectCheckBox">
+                            <CheckBox.IsChecked>
+                                <Binding Path="IsAutoConnect" Mode="TwoWay" />
+                            </CheckBox.IsChecked>
+                            <CheckBox.Visibility>
+                                <Binding Path="ShowAutoConnectInFlyout" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </CheckBox.Visibility>
+                            <CheckBox.IsEnabled>
+                                <Binding Path="AutoConnectControlEnabled" />
+                            </CheckBox.IsEnabled>
+                            <CheckBox.Content>
+                                <TextBlock x:Uid="LetWindowsManageConnectionLabel" TextWrapping="Wrap" />
+                            </CheckBox.Content>
+                        </CheckBox>
+                    </StackPanel.Children>
+                </StackPanel>
+                <TextBlock VerticalAlignment="Center" Style="{StaticResource ErrorTextBlockStyle}" AutomationId="MBConnectionWarningText">
+                    <TextBlock.Visibility>
+                        <Binding Path="ShowWarningText" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                    <TextBlock.Text>
+                        <Binding Path="WarningText" Converter="{StaticResource ResourceLoaderConverter}" Mode="OneWay" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <HyperlinkButton x:Name="RoamingSettingsLink" x:Uid="RoamingSettingsLink" AutomationId="LaunchRoamingSettings" HorizontalContentAlignment="Left" Style="{StaticResource HyperlinkButtonStyle}">
+                    <HyperlinkButton.Command>
+                        <Binding Path="LaunchCellularSettings.Action" />
+                    </HyperlinkButton.Command>
+                    <HyperlinkButton.Visibility>
+                        <Binding Path="ShowRoamingDeepLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </HyperlinkButton.Visibility>
+                </HyperlinkButton>
+                <Button x:Name="MbbConnectButton" x:Uid="ConnectButton" Style="{StaticResource EntityButtonStyle}" HorizontalAlignment="Right">
+                    <Button.Content>
+                        <Binding Path="ConnectButtonContent" Converter="{StaticResource ResourceLoaderConverter}" Mode="OneWay" />
+                    </Button.Content>
+                    <Button.Command>
+                        <Binding Path="PreCfeDisconnected.Action" />
+                    </Button.Command>
+                    <Button.IsEnabled>
+                        <Binding Path="ConnectButtonEnabled" />
+                    </Button.IsEnabled>
+                    <Button.Visibility>
+                        <Binding Path="ShowConnectButtonInFlyout" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </Button.Visibility>
+                </Button>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

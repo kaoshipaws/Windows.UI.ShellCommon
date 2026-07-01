@@ -1,0 +1,792 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WindowsInternal.People.PeoplePicker"
+    xmlns:depControls="using:Windows.UI.Xaml.Controls"
+    xmlns:util="using:SharedUtilities">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="SuggestionItemPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="SuggestionItemPointerOverForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="SuggestionItemPointerOverBackgroundBrush" Color="{StaticResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="SuggestionItemForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="SuggestionItemBackgroundBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="RectangleLineSeparatorColor" Color="#FFFFFFFF" Opacity="0,0837" />
+            <Style x:Key="PickerListSubtitleTextBlockStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource PeopleSecondaryForegroundBrush}" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+            </Style>
+            <SolidColorBrush x:Key="PeopleSecondaryForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="HyperlinkRestBackgroundBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="HyperLinkRestForegroundBrushSV" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="HyperLinkPointerOverForegroundBrushSV" Color="#FFFFFFFF" Opacity="0,786" />
+            <SolidColorBrush x:Key="HorizontalRuleFillBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="GalHyperlinkForegroundBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="GalHyperlinkExtraContrastForegroundBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+            <SolidColorBrush x:Key="ForegroundTransparentButtonTextBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ContactsGroupHeaderForeground" Color="{ThemeResource SystemAccentColorLight1}" />
+            <SolidColorBrush x:Key="BackgroundTransparentHighlightBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentPushButtonForegroundThemeBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonForegroundPointerOverThemeBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonBorderThemeBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentPushButtonBackgroundThemeBrush" Color="{ThemeResource SystemAccentColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SuggestionItemPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="SuggestionItemPointerOverForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="SuggestionItemPointerOverBackgroundBrush" Color="{StaticResource SystemListLowColor}" />
+            <SolidColorBrush x:Key="SuggestionItemForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="SuggestionItemBackgroundBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="RectangleLineSeparatorColor" Color="#FF000000" Opacity="0,0803" />
+            <Style x:Key="PickerListSubtitleTextBlockStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource PeopleSecondaryForegroundBrush}" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+            </Style>
+            <SolidColorBrush x:Key="PeopleSecondaryForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="HyperlinkRestBackgroundBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="HyperLinkRestForegroundBrushSV" Color="#FF000000" Opacity="0,8956" />
+            <SolidColorBrush x:Key="HyperLinkPointerOverForegroundBrushSV" Color="#FF000000" Opacity="0,6063" />
+            <SolidColorBrush x:Key="HorizontalRuleFillBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="GalHyperlinkForegroundBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="GalHyperlinkExtraContrastForegroundBrush" Color="{ThemeResource SystemAccentColorDark2}" />
+            <SolidColorBrush x:Key="ForegroundTransparentButtonTextBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ContactsGroupHeaderForeground" Color="{ThemeResource SystemAccentColorDark1}" />
+            <SolidColorBrush x:Key="BackgroundTransparentHighlightBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentPushButtonForegroundThemeBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonForegroundPointerOverThemeBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonBorderThemeBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentPushButtonBackgroundThemeBrush" Color="{ThemeResource SystemAccentColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SuggestionItemPressedBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SuggestionItemPointerOverForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="SuggestionItemPointerOverBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SuggestionItemForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SuggestionItemBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="RectangleLineSeparatorColor" Color="#FFFFFFFF" Opacity="0,0837" />
+            <Style x:Key="PickerListSubtitleTextBlockStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="NoWrap" />
+            </Style>
+            <SolidColorBrush x:Key="HyperlinkRestBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="HyperLinkRestForegroundBrushSV" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="HyperLinkPointerOverForegroundBrushSV" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="HorizontalRuleFillBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="GalHyperlinkForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="GalHyperlinkExtraContrastForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="ForegroundTransparentButtonTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="ContactsGroupHeaderForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="BackgroundTransparentHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonForegroundThemeBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonForegroundPointerOverThemeBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonBorderThemeBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AccentPushButtonBackgroundThemeBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <DataTemplate x:Key="SuggestionItemTemplate">
+        <DataTemplate.Template>
+            <StackPanel Width="80" Height="100" Padding="4,12,4,8">
+                <StackPanel.Children>
+                    <PersonPicture Width="40" Height="40" HorizontalAlignment="Center">
+                        <PersonPicture.Contact>
+                            <Binding Path="NativeContact" />
+                        </PersonPicture.Contact>
+                    </PersonPicture>
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        FontSize="13"
+                        MaxLines="2"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        TextAlignment="Center"
+                        TextTrimming="Clip"
+                        TextWrapping="Wrap">
+                        <TextBlock.Text>
+                            <Binding Path="DisplayName" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <Style x:Key="SuggestionItemContainerStyle" TargetType="GridViewItem">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GridViewItem">
+                    <ControlTemplate.Template>
+                        <ListViewItemPresenter
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Background="{ThemeResource SuggestionItemBackgroundBrush}"
+                            Content="{TemplateBinding Content}"
+                            ContentMargin="{TemplateBinding Padding}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                            Foreground="{ThemeResource SuggestionItemForegroundBrush}"
+                            PointerOverBackground="{ThemeResource SuggestionItemPointerOverBackgroundBrush}"
+                            PointerOverForeground="{ThemeResource SuggestionItemPointerOverForegroundBrush}"
+                            PressedBackground="{ThemeResource SuggestionItemPressedBackgroundBrush}" />
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="SubtitleAltTextBlockStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="18" />
+    </Style>
+    <Style x:Key="PickerNoContactsTextBlockStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+    <Double x:Key="PickerListViewItemThumbnailLength" Value="40" />
+    <Thickness x:Key="PickerListViewItemDisplayNameMarginThickness" Value="12,0,0,0" />
+    <Style x:Key="PickerListViewItemDefaultStyle" BasedOn="{StaticResource SubtitleAltTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style x:Key="JumplistTileDefaultStyle" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlDisabledBaseLowBrush}" />
+    </Style>
+    <Style x:Key="JumplistTileDefaultGlyphStyle" BasedOn="{StaticResource JumplistTileDefaultStyle}" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource SymbolThemeFontFamily}" />
+    </Style>
+    <Style x:Key="JumplistTileAccentStyle" BasedOn="{StaticResource JumplistTileDefaultStyle}" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource ContactsGroupHeaderForeground}" />
+    </Style>
+    <Style x:Key="JumplistTileAccentGlyphStyle" BasedOn="{StaticResource JumplistTileDefaultGlyphStyle}" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource ContactsGroupHeaderForeground}" />
+    </Style>
+    <InverseBooleanConverter x:Key="InverseBooleanConverter" />
+    <Style x:Key="HyperLinkButtonStyleSV" TargetType="HyperlinkButton">
+        <Setter Property="Background" Value="{ThemeResource HyperlinkRestBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource HyperLinkRestForegroundBrushSV}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource ForegroundTransparentButtonTextBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HyperlinkButton">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperLinkPointerOverForegroundBrushSV}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BackgroundTransparentHighlightBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperLinkPointerOverForegroundBrushSV}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <PointerDownThemeAnimation TargetName="RootGrid" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                    <Border.Child>
+                                        <ContentPresenter x:Name="ContentPresenter"
+                                            Margin="{TemplateBinding Padding}"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                            AccessibilityView="Raw"
+                                            Content="{TemplateBinding Content}"
+                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                            ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                    </Border.Child>
+                                </Border>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <BooleanToObjectConverter x:Key="HeaderGlyphStyleConverter" FalseValue="{StaticResource ContactListHeaderTextBlockStyle}" TrueValue="{StaticResource ContactListHeaderGlyphTextBlockStyle}" />
+    <BooleanToObjectConverter x:Key="HeaderGlyphStyleConverterSV" FalseValue="{StaticResource ContactListHeaderTextBlockStyleSV}" TrueValue="{StaticResource ContactListHeaderGlyphTextBlockStyleSV}" />
+    <Style x:Key="GalResultsHyperlinkStyle" TargetType="HyperlinkButton">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="{ThemeResource GalHyperlinkForegroundBrush}" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <DataTemplate x:Key="GalHyperLinkItemTemplate">
+        <DataTemplate.Template>
+            <HyperlinkButton Margin="20,0" HorizontalAlignment="Left" Foreground="{ThemeResource GalHyperlinkExtraContrastForegroundBrush}">
+                <HyperlinkButton.Command>
+                    <Binding Path="Handler" />
+                </HyperlinkButton.Command>
+                <HyperlinkButton.Content>
+                    <TextBlock TextWrapping="Wrap" FontSize="13">
+                        <TextBlock.Text>
+                            <Binding Path="Text" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </HyperlinkButton.Content>
+            </HyperlinkButton>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="GalHyperLinkItemTemplateSV">
+        <DataTemplate.Template>
+            <HyperlinkButton Margin="20,0,20,-8" HorizontalAlignment="Left" Style="{StaticResource HyperLinkButtonStyleSV}">
+                <HyperlinkButton.Command>
+                    <Binding Path="Handler" />
+                </HyperlinkButton.Command>
+                <HyperlinkButton.Content>
+                    <TextBlock TextWrapping="Wrap" FontSize="13">
+                        <TextBlock.Text>
+                            <Binding Path="Text" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </HyperlinkButton.Content>
+            </HyperlinkButton>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <Style x:Key="GalHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource SuggestionItemForegroundBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="MaxLines" Value="2" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+    <Style x:Key="ContactListViewStyle" TargetType="ListView">
+        <Setter Property="IsItemClickEnabled" Value="True" />
+        <Setter Property="IsSynchronizedWithCurrentItem" Value="False" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource ContactListItemContainerStyle}" />
+        <Setter Property="SelectionMode" Value="None" />
+    </Style>
+    <DataTemplate x:Key="ContactListSeZoItemTemplate">
+        <DataTemplate.Template>
+            <JumplistItemControl>
+                <JumplistItemControl.ViewModel>
+                    <Binding Path="Group" />
+                </JumplistItemControl.ViewModel>
+            </JumplistItemControl>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ContactListItemTemplate">
+        <DataTemplate.Template>
+            <Grid Background="#00FFFFFF">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.Children>
+                    <PersonPicture x:Name="PersonPicture" Width="{StaticResource PickerListViewItemThumbnailLength}" Height="{StaticResource PickerListViewItemThumbnailLength}" Margin="0,6" />
+                    <StackPanel Column="1" Margin="{StaticResource PickerListViewItemDisplayNameMarginThickness}" VerticalAlignment="Center">
+                        <StackPanel.Children>
+                            <HighlightedTextBlock x:Name="DisplayName" AccessibilityView="Raw" AutomationId="DisplayName" HighlightWeight="Bold" TextStyle="{StaticResource PickerListViewItemDefaultStyle}" />
+                            <HighlightedTextBlock x:Name="Subtitle"
+                                AccessibilityView="Raw"
+                                AutomationId="Subtitle"
+                                HighlightWeight="SemiBold"
+                                TextStyle="{StaticResource PickerListSubtitleTextBlockStyle}"
+                                FontSize="13" />
+                        </StackPanel.Children>
+                    </StackPanel>
+                </Grid.Children>
+            </Grid>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <Style x:Key="ContactListItemContainerStyle" TargetType="ListViewItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="20,0,0,0" />
+        <Setter Property="MinHeight" Value="54" />
+    </Style>
+    <Style x:Key="ContactListHeaderTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="Foreground" Value="{ThemeResource ContactsGroupHeaderForeground}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="ContactListHeaderTextBlockStyleSV" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="Foreground" Value="{ThemeResource HyperLinkRestForegroundBrushSV}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="ContactListHeaderItemStyle" TargetType="ListViewHeaderItem">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewHeaderItem">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentBorder.Background" Value="{ThemeResource SystemControlHighlightListLowBrush}" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentBorder.Background" Value="{ThemeResource SystemControlHighlightListMediumBrush}" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Border x:Name="ContentBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                    <Border.Child>
+                                        <ContentPresenter x:Name="ContentPresenter"
+                                            Margin="{TemplateBinding Padding}"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                            Content="{TemplateBinding Content}"
+                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                            ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                    </Border.Child>
+                                </Border>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ContactListHeaderGlyphTextBlockStyle" BasedOn="{StaticResource ContactListHeaderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource SymbolThemeFontFamily}" />
+    </Style>
+    <Style x:Key="ContactListHeaderGlyphTextBlockStyleSV" BasedOn="{StaticResource ContactListHeaderTextBlockStyleSV}" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource SymbolThemeFontFamily}" />
+    </Style>
+    <DataTemplate x:Key="ContactListGroupHeaderTemplate">
+        <DataTemplate.Template>
+            <Border MinWidth="32" Margin="10,0,0,3">
+                <Border.Child>
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Binding Path="IsGlyph" Converter="{StaticResource HeaderGlyphStyleConverter}" />
+                        </TextBlock.Style>
+                        <TextBlock.Text>
+                            <Binding Path="Label" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </Border.Child>
+            </Border>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <DataTemplate x:Key="ContactListGroupHeaderTemplateSV">
+        <DataTemplate.Template>
+            <Border MinWidth="32" Margin="10,0,0,3">
+                <Border.Child>
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Binding Path="IsGlyph" Converter="{StaticResource HeaderGlyphStyleConverterSV}" />
+                        </TextBlock.Style>
+                        <TextBlock.Text>
+                            <Binding Path="Label" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </Border.Child>
+            </Border>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <Style x:Key="AccentPushButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource AccentPushButtonBackgroundThemeBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource AccentPushButtonForegroundThemeBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AccentPushButtonBorderThemeBrush}" />
+        <Setter Property="MinWidth" Value="92" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
+                            <Grid.Children>
+                                <ContentPresenter x:Name="ContentPresenter"
+                                    Padding="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    AccessibilityView="Raw"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}" />
+                            </Grid.Children>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AccentPushButtonForegroundPointerOverThemeBrush}" />
+                                                <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+                                                <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource SystemControlHighlightTransparentBrush}" />
+                                            </VisualState.Setters>
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointerDownThemeAnimation TargetName="RootGrid" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource SystemControlBackgroundBaseLowBrush}" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SystemControlDisabledBaseLowBrush}" />
+                                                <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource SystemControlDisabledTransparentBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="SuggestionControl">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource SuggestionItemContainerStyle}" />
+        <Setter Property="ItemTemplate" Value="{StaticResource SuggestionItemTemplate}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="SuggestionControl">
+                    <ControlTemplate.Template>
+                        <GridView x:Name="SuggestionGridView"
+                            Name="{TemplateBinding Name}"
+                            IsItemClickEnabled="True"
+                            IsSynchronizedWithCurrentItem="False"
+                            Padding="{TemplateBinding Padding}"
+                            SelectionMode="None">
+                            <GridView.ItemContainerStyle>
+                                <TemplateBinding Property="ItemContainerStyle" />
+                            </GridView.ItemContainerStyle>
+                            <GridView.ItemTemplate>
+                                <TemplateBinding Property="ItemTemplate" />
+                            </GridView.ItemTemplate>
+                        </GridView>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="QueryPromptControl">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="QueryPromptControl">
+                    <ControlTemplate.Template>
+                        <TextBox x:Name="QueryInputTextBox" Margin="{TemplateBinding Padding}" InputScope="SearchIncremental" TextWrapping="NoWrap">
+                            <TextBox.MaxLength>
+                                <TemplateBinding Property="QueryMaxLength" />
+                            </TextBox.MaxLength>
+                        </TextBox>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="PeoplePickerControl">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="GroupHeaderTemplate" Value="{StaticResource ContactListGroupHeaderTemplate}" />
+        <Setter Property="ItemTemplate" Value="{StaticResource ContactListItemTemplate}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PeoplePickerControl">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <QueryPromptControl x:Name="QueryPrompt" Row="0" Margin="12,12,12,3" AutomationId="QueryPrompt">
+                                    <QueryPromptControl.IsEnabled>
+                                        <Binding Path="SearchInProgress" Converter="{StaticResource InverseBooleanConverter}" />
+                                    </QueryPromptControl.IsEnabled>
+                                    <QueryPromptControl.QueryMaxLength>
+                                        <Binding Path="QueryMaxLength" />
+                                    </QueryPromptControl.QueryMaxLength>
+                                    <QueryPromptControl.QueryText>
+                                        <Binding Mode="TwoWay" Path="QueryText" />
+                                    </QueryPromptControl.QueryText>
+                                </QueryPromptControl>
+                                <SemanticZoom x:Name="PickerSemanticZoom" Row="1" AccessibilityView="Raw">
+                                    <SemanticZoom.ZoomedInView>
+                                        <ContactListView x:Name="PickerZoomedInList" Name="{TemplateBinding Name}" Style="{StaticResource ContactListViewStyle}" VerticalAlignment="Top">
+                                            <ContactListView.ItemTemplate>
+                                                <TemplateBinding Property="ItemTemplate" />
+                                            </ContactListView.ItemTemplate>
+                                            <ContactListView.ItemContainerTransitions>
+                                                <TransitionCollection />
+                                            </ContactListView.ItemContainerTransitions>
+                                            <ContactListView.GroupStyle>
+                                                <GroupStyle HeaderContainerStyle="{StaticResource ContactListHeaderItemStyle}" HeaderTemplate="{StaticResource ContactListGroupHeaderTemplate}" HidesIfEmpty="True" />
+                                            </ContactListView.GroupStyle>
+                                            <ContactListView.Header>
+                                                <StackPanel>
+                                                    <StackPanel.Children>
+                                                        <ContentPresenter>
+                                                            <ContentPresenter.Content>
+                                                                <TemplateBinding Property="Header" />
+                                                            </ContentPresenter.Content>
+                                                            <ContentPresenter.ContentTemplate>
+                                                                <TemplateBinding Property="HeaderTemplate" />
+                                                            </ContentPresenter.ContentTemplate>
+                                                        </ContentPresenter>
+                                                        <ContactListView x:Name="RelevanceHeaderList" Style="{StaticResource ContactListViewStyle}">
+                                                            <ContactListView.ItemTemplate>
+                                                                <TemplateBinding Property="ItemTemplate" />
+                                                            </ContactListView.ItemTemplate>
+                                                            <ContactListView.ItemContainerTransitions>
+                                                                <TransitionCollection />
+                                                            </ContactListView.ItemContainerTransitions>
+                                                            <ContactListView.HeaderTemplate>
+                                                                <DataTemplate>
+                                                                    <DataTemplate.Template>
+                                                                        <TextBlock Margin="12,0,0,8" AccessibilityView="Raw">
+                                                                            <TextBlock.Text>
+                                                                                <Binding />
+                                                                            </TextBlock.Text>
+                                                                        </TextBlock>
+                                                                    </DataTemplate.Template>
+                                                                </DataTemplate>
+                                                            </ContactListView.HeaderTemplate>
+                                                        </ContactListView>
+                                                        <Rectangle Height="1" Margin="0,7,0,0" Fill="{ThemeResource HorizontalRuleFillBrush}" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </ContactListView.Header>
+                                            <ContactListView.Footer>
+                                                <StackPanel>
+                                                    <StackPanel.Children>
+                                                        <TextBlock x:Name="PickerStatusText"
+                                                            Foreground="{ThemeResource SuggestionItemForegroundBrush}"
+                                                            Margin="12,12,0,0"
+                                                            Style="{StaticResource BodyTextBlockStyle}"
+                                                            TextWrapping="WrapWholeWords"
+                                                            Visibility="Collapsed" />
+                                                        <TextBlock x:Name="PickerNoLocalContactsText" Foreground="{ThemeResource SuggestionItemForegroundBrush}" Style="{StaticResource PickerNoContactsTextBlockStyle}" Visibility="Collapsed" />
+                                                        <Button x:Name="NoContactsButton" Margin="12" Style="{StaticResource AccentPushButtonStyle}" HorizontalAlignment="Center" Visibility="Collapsed" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </ContactListView.Footer>
+                                        </ContactListView>
+                                    </SemanticZoom.ZoomedInView>
+                                    <SemanticZoom.ZoomedOutView>
+                                        <DeferredElement>
+                                            <GridView x:Name="PickerZoomedOutList"
+                                                IsItemClickEnabled="True"
+                                                IsSynchronizedWithCurrentItem="False"
+                                                ItemTemplate="{StaticResource ContactListSeZoItemTemplate}"
+                                                Padding="12,0,12,84"
+                                                SelectionMode="None">
+                                                <GridView.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <ItemsPanelTemplate.Template>
+                                                            <ItemsWrapGrid HorizontalAlignment="Center" ItemHeight="68" ItemWidth="68" Orientation="Horizontal" />
+                                                        </ItemsPanelTemplate.Template>
+                                                    </ItemsPanelTemplate>
+                                                </GridView.ItemsPanel>
+                                            </GridView>
+                                        </DeferredElement>
+                                    </SemanticZoom.ZoomedOutView>
+                                </SemanticZoom>
+                                <StackPanel x:Name="GalHyperLinkListPaneSV" Row="2" Visibility="Collapsed">
+                                    <StackPanel.Children>
+                                        <Rectangle HorizontalAlignment="Stretch" Height="1" Fill="{ThemeResource RectangleLineSeparatorColor}" />
+                                        <Button x:Name="GalLinkListPaneButtonSV" HorizontalAlignment="Right" Margin="0,0,0,-5" Visibility="Collapsed" Background="#00FFFFFF">
+                                            <Button.Content>
+                                                <TextBlock x:Name="GalLinkListPaneButtonTextSV" Text="" FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="8" />
+                                            </Button.Content>
+                                        </Button>
+                                        <ItemsControl x:Name="GalHyperLinkTopListSV" ItemTemplate="{StaticResource GalHyperLinkItemTemplateSV}" IsTabStop="False" Margin="0,5,0,15" Visibility="Collapsed" />
+                                        <ItemsControl x:Name="GalHyperLinkListSV" ItemTemplate="{StaticResource GalHyperLinkItemTemplateSV}" IsTabStop="False" Margin="0,5,0,15" Visibility="Collapsed" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <DeferredElement>
+                                    <GalResultsControl x:Name="GalResults" Row="1" Visibility="Collapsed" />
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="JumplistItemControl">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="NoContactsStyle" Value="{StaticResource JumplistTileDefaultStyle}" />
+        <Setter Property="NoContactsGlyphStyle" Value="{StaticResource JumplistTileDefaultGlyphStyle}" />
+        <Setter Property="HasContactsStyle" Value="{StaticResource JumplistTileAccentStyle}" />
+        <Setter Property="HasContactsGlyphStyle" Value="{StaticResource JumplistTileAccentGlyphStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="JumplistItemControl">
+                    <ControlTemplate.Template>
+                        <TextBlock x:Name="LabelTextBlock" AccessibilityView="{TemplateBinding AccessibilityView}" />
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="HighlightedTextBlock">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HighlightedTextBlock">
+                    <ControlTemplate.Template>
+                        <TextBlock x:Name="TextContent" AccessibilityView="{TemplateBinding AccessibilityView}">
+                            <TextBlock.Style>
+                                <TemplateBinding Property="TextStyle" />
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="GalResultsControl">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GalResultsControl">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <QueryPromptControl x:Name="GalQueryPrompt" Margin="12,0,12,8" AutomationId="GalQueryPrompt">
+                                            <QueryPromptControl.QueryText>
+                                                <Binding Mode="TwoWay" Path="QueryText" />
+                                            </QueryPromptControl.QueryText>
+                                            <QueryPromptControl.IsEnabled>
+                                                <Binding Path="SearchInProgress" Converter="{StaticResource InverseBooleanConverter}" />
+                                            </QueryPromptControl.IsEnabled>
+                                        </QueryPromptControl>
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid Row="1">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Grid Margin="12,0,12,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBlock x:Name="GalResultsHeader" Style="{StaticResource GalHeaderStyle}" AutomationId="GalResultsHeader">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="HeaderText" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                                <HyperlinkButton x:Name="CancelButton"
+                                                    Column="1"
+                                                    HorizontalAlignment="Right"
+                                                    Style="{StaticResource GalResultsHyperlinkStyle}"
+                                                    VerticalAlignment="Top"
+                                                    AutomationId="GalResultsCancelButton" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid Row="1">
+                                            <Grid.Children>
+                                                <Grid>
+                                                    <Grid.Children>
+                                                        <StackPanel Orientation="Vertical">
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Name="SearchStatus" Foreground="{ThemeResource SuggestionItemForegroundBrush}" Margin="12,0,0,8" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" />
+                                                                <ProgressBar x:Name="GalQueryProgressBar" IsIndeterminate="True" AutomationId="GalQueryProgressBar" />
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <HyperlinkButton x:Name="SearchButton" Margin="12,0,0,8" Style="{StaticResource GalResultsHyperlinkStyle}" AutomationId="GalResultsSearchButton" VerticalAlignment="Top" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                                <ContactListView x:Name="GalResultList" ItemTemplate="{StaticResource ContactListItemTemplate}" Style="{StaticResource ContactListViewStyle}" SelectionMode="None" AutomationId="GalResultsList">
+                                                    <ContactListView.ItemContainerTransitions>
+                                                        <TransitionCollection />
+                                                    </ContactListView.ItemContainerTransitions>
+                                                </ContactListView>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

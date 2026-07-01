@@ -1,0 +1,1 @@
+We found the other %1!s!. Connect to %2!s! now?

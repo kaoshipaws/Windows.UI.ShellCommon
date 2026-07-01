@@ -1,0 +1,1 @@
+When you're not connected to another kind of network, we'll automatically use cellular data from your data plan.

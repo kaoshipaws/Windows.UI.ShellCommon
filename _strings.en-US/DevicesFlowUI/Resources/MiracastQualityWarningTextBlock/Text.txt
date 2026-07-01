@@ -1,0 +1,1 @@
+The accessory you’re connecting to isn’t working properly with Continuum. A firmware update might help.

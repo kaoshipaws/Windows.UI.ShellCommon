@@ -1,0 +1,255 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:JumpViewUI"
+    xmlns:util="using:SharedUtilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:muxm="using:Microsoft.UI.Xaml.Media"
+    x:Class="JumpViewUI.TaskbarMeetNow2Frame">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <Thickness x:Key="RootContainerBorderThickness" Value="1" />
+                    <Thickness x:Key="RootContainerBorderMargin" Value="0" />
+                    <SolidColorBrush x:Key="ProgressBarSolidColorBrush" Color="{StaticResource PrimaryBrandColor}" />
+                    <SolidColorBrush x:Key="PrimaryBrandSolidColorBrush" Color="{StaticResource PrimaryBrandColor}" />
+                    <Color x:Key="PrimaryBrandColor" Value="#FF6264A7" />
+                    <SolidColorBrush x:Key="ActionButtonForegroundSolidColorBrush" Color="#FFFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <Thickness x:Key="RootContainerBorderThickness" Value="1" />
+                    <Thickness x:Key="RootContainerBorderMargin" Value="0" />
+                    <SolidColorBrush x:Key="ProgressBarSolidColorBrush" Color="{StaticResource PrimaryBrandColor}" />
+                    <SolidColorBrush x:Key="PrimaryBrandSolidColorBrush" Color="{StaticResource PrimaryBrandColor}" />
+                    <Color x:Key="PrimaryBrandColor" Value="#FF6264A7" />
+                    <SolidColorBrush x:Key="ActionButtonForegroundSolidColorBrush" Color="#FFFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <Thickness x:Key="RootContainerBorderThickness" Value="2" />
+                    <Thickness x:Key="RootContainerBorderMargin" Value="-2" />
+                    <SolidColorBrush x:Key="ProgressBarSolidColorBrush" Color="{StaticResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="PrimaryBrandSolidColorBrush" Color="{StaticResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="ActionButtonForegroundSolidColorBrush" Color="{StaticResource SystemColorButtonTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Thickness x:Key="TopContentMargin" Value="0,24" />
+            <Style x:Key="PropsInternalFlipViewStyle" TargetType="FlipView">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="TabNavigation" Value="Once" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="HorizontalScrollBarVisibility" Value="Hidden" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+                <Setter Property="IsHorizontalRailEnabled" Value="False" />
+                <Setter Property="IsVerticalRailEnabled" Value="False" />
+                <Setter Property="IsHorizontalScrollChainingEnabled" Value="True" />
+                <Setter Property="IsVerticalScrollChainingEnabled" Value="True" />
+                <Setter Property="IsDeferredScrollingEnabled" Value="False" />
+                <Setter Property="BringIntoViewOnFocusChange" Value="True" />
+                <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <ItemsPanelTemplate.Template>
+                                <StackPanel Orientation="Horizontal" AreScrollSnapPointsRegular="True" />
+                            </ItemsPanelTemplate.Template>
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="FlipView">
+                            <ControlTemplate.Template>
+                                <Grid Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="{TemplateBinding CornerRadius}">
+                                    <Grid.Children>
+                                        <ScrollViewer x:Name="ScrollingHost"
+                                            AccessibilityView="Raw"
+                                            BringIntoViewOnFocusChange="{TemplateBinding BringIntoViewOnFocusChange}"
+                                            HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                            HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                            HorizontalSnapPointsType="MandatorySingle"
+                                            IsDeferredScrollingEnabled="{TemplateBinding IsDeferredScrollingEnabled}"
+                                            IsVerticalScrollChainingEnabled="{TemplateBinding IsVerticalScrollChainingEnabled}"
+                                            IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                            IsTabStop="False"
+                                            IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                            IsHorizontalScrollChainingEnabled="{TemplateBinding IsHorizontalScrollChainingEnabled}"
+                                            Padding="{TemplateBinding Padding}"
+                                            TabNavigation="{TemplateBinding TabNavigation}"
+                                            VerticalSnapPointsType="MandatorySingle"
+                                            VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                            VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                            ZoomMode="Disabled">
+                                            <ScrollViewer.Content>
+                                                <ItemsPresenter />
+                                            </ScrollViewer.Content>
+                                        </ScrollViewer>
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="PropTextStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+                <Setter Property="FontFamily" Value="Segoe UI Variable,XamlAutoFontFamily" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="TextAlignment" Value="Center" />
+            </Style>
+            <Thickness x:Key="PropMargin" Value="0,0,0,12" />
+            <Thickness x:Key="PropImageMargin" Value="0,0,0,16" />
+            <Double x:Key="Metrics_PropWidth" Value="292" />
+            <Double x:Key="Metrics_PropTextMinHeight" Value="96" />
+            <Double x:Key="Metrics_PropImgMaxHeight" Value="264" />
+            <Double x:Key="Metrics_PipsHeight" Value="20" />
+            <Double x:Key="Metrics_LowerContentWidth" Value="280" />
+            <Double x:Key="Metrics_InfoTextMinHeight" Value="40" />
+            <Double x:Key="Metrics_ActionHeight" Value="32" />
+            <Thickness x:Key="InfoTextMargin" Value="0,0,0,24" />
+            <Thickness x:Key="FrameBottomMargin" Value="0,0,0,67" />
+            <Style TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource PrimaryBrandSolidColorBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource ActionButtonForegroundSolidColorBrush}" />
+                <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+            </Style>
+            <Style TargetType="ProgressBar">
+                <Setter Property="Foreground" Value="{ThemeResource ProgressBarSolidColorBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid x:Name="RootContainer" IsHitTestVisible="True">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="AcrylicStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoAcrylic" />
+                        <VisualState x:Name="NormalAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="OuterBorder.Background" Value="{ThemeResource AcrylicInAppFillColorBaseBrush}" />
+                                <Setter Target="LayerBorder.Background" Value="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="AccentAcrylic">
+                            <VisualState.Setters>
+                                <Setter Target="OuterBorder.Background" Value="{ThemeResource AccentAcrylicInAppFillColorBaseBrush}" />
+                                <Setter Target="LayerBorder.Background" Value="{ThemeResource LayerOnAccentAcrylicFillColorDefaultBrush}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Border x:Name="OuterBorder"
+                    Margin="{ThemeResource RootContainerBorderMargin}"
+                    BorderThickness="{ThemeResource RootContainerBorderThickness}"
+                    BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
+                    CornerRadius="{StaticResource OverlayCornerRadius}"
+                    Translation="0,0,36">
+                    <Border.Shadow>
+                        <ThemeShadow />
+                    </Border.Shadow>
+                </Border>
+                <Border x:Name="LayerBorder" CornerRadius="{StaticResource OverlayCornerRadius}" />
+                <Border Background="#00FFFFFF" Margin="-12" />
+                <Grid x:Name="MainContent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid Row="0" Width="{StaticResource Metrics_PropWidth}" Margin="{StaticResource TopContentMargin}" VerticalAlignment="Stretch">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <FlipView x:Name="InternalFlipView" Row="0" Style="{StaticResource PropsInternalFlipViewStyle}" Margin="{StaticResource PropMargin}" VerticalAlignment="Stretch">
+                                    <FlipView.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <Grid VerticalAlignment="Center">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.Children>
+                                                        <Image
+                                                            Row="0"
+                                                            Margin="{StaticResource PropImageMargin}"
+                                                            MaxWidth="{StaticResource Metrics_PropWidth}"
+                                                            MaxHeight="{StaticResource Metrics_PropImgMaxHeight}"
+                                                            Stretch="Uniform"
+                                                            HorizontalAlignment="Center" />
+                                                        <TextBlock
+                                                            Row="1"
+                                                            Style="{StaticResource PropTextStyle}"
+                                                            Width="{StaticResource Metrics_PropWidth}"
+                                                            MinHeight="{StaticResource Metrics_PropTextMinHeight}"
+                                                            HorizontalAlignment="Center" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </FlipView.ItemTemplate>
+                                </FlipView>
+                                <PipsPager x:Name="Pips"
+                                    Row="1"
+                                    Height="{StaticResource Metrics_PipsHeight}"
+                                    HorizontalAlignment="Center"
+                                    NextButtonVisibility="VisibleOnPointerOver"
+                                    PreviousButtonVisibility="VisibleOnPointerOver"
+                                    Orientation="Horizontal"
+                                    IsTabStop="False" />
+                            </Grid.Children>
+                        </Grid>
+                        <StackPanel Row="2" VerticalAlignment="Bottom" Margin="{StaticResource FrameBottomMargin}">
+                            <StackPanel.Children>
+                                <TextBlock x:Name="InfoText" Width="{StaticResource Metrics_LowerContentWidth}" MinHeight="{StaticResource Metrics_InfoTextMinHeight}" Margin="{StaticResource InfoTextMargin}">
+                                    <TextBlock.Resources>
+                                        <Style x:Key="InfoTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+                                            <Setter Property="FontFamily" Value="Segoe UI Variable,XamlAutoFontFamily" />
+                                            <Setter Property="TextAlignment" Value="Center" />
+                                        </Style>
+                                        <Style x:Key="ErrorTextStyle" TargetType="TextBlock" BasedOn="{StaticResource InfoTextStyle}">
+                                            <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                                        </Style>
+                                    </TextBlock.Resources>
+                                </TextBlock>
+                                <Grid MinHeight="{StaticResource Metrics_ActionHeight}" HorizontalAlignment="Center">
+                                    <Grid.Children>
+                                        <Button x:Name="ActionButton" Width="{StaticResource Metrics_LowerContentWidth}" FontFamily="Segoe UI Variable,XamlAutoFontFamily" FontWeight="SemiBold">
+                                            <Button.Resources>
+                                                <ResourceDictionary>
+                                                    <ResourceDictionary.ThemeDictionaries>
+                                                        <ResourceDictionary x:Key="Light">
+                                                            <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FFFFFFFF" />
+                                                            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFFFF" />
+                                                            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FF33344A" />
+                                                            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FF464775" />
+                                                        </ResourceDictionary>
+                                                        <ResourceDictionary x:Key="Dark">
+                                                            <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FFFFFFFF" />
+                                                            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFFFF" />
+                                                            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FF33344A" />
+                                                            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FF464775" />
+                                                        </ResourceDictionary>
+                                                        <ResourceDictionary x:Key="HighContrast" />
+                                                    </ResourceDictionary.ThemeDictionaries>
+                                                </ResourceDictionary>
+                                            </Button.Resources>
+                                        </Button>
+                                        <ProgressBar x:Name="ActionProgress" Width="{StaticResource Metrics_LowerContentWidth}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

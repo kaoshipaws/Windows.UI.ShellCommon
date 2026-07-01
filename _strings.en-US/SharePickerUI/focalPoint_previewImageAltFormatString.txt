@@ -1,0 +1,1 @@
+Shows how the image will be viewed for the {0} to {1} aspect ratio.

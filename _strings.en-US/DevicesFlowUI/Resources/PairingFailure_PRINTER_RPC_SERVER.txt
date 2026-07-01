@@ -1,0 +1,1 @@
+We can’t connect to the print server. This can happen if the print server was renamed, deleted, or moved to a different network. Try reinstalling the printer or contact your network administrator for help.

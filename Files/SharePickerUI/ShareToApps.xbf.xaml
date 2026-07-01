@@ -1,0 +1,153 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SharePickerUI"
+    xmlns:viewModels="using:SharePickerUI.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tc="using:TileControl"
+    x:Class="SharePickerUI.ShareToApps">
+    <UserControl.Resources>
+        <TargetAppTemplateSelector x:Key="TargetAppTemplateSelector" ClipboardItem="{StaticResource ClipboardItemTemplate}" InstalledApp="{StaticResource InstalledAppTemplate}" PromotedApp="{StaticResource PromotedAppTemplate}" />
+        <DataTemplate x:Key="PromotedAppTemplate">
+            <DataTemplate.Template>
+                <SharePromotedItem />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="InstalledAppTemplate">
+            <DataTemplate.Template>
+                <TileCustomControl x:Name="TileControl" IsTabStop="False" AccessibilityView="Control">
+                    <TileCustomControl.Template>
+                        <ControlTemplate>
+                            <ControlTemplate.Template>
+                                <ShareItem />
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </TileCustomControl.Template>
+                </TileCustomControl>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="ClipboardItemTemplate">
+            <DataTemplate.Template>
+                <CopyToClipboardItem />
+            </DataTemplate.Template>
+        </DataTemplate>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="RootGrid" Background="#00FFFFFF">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ShareToAppsStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Loaded">
+                            <VisualState.Setters>
+                                <Setter Target="ShareTargets.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Error">
+                            <VisualState.Setters>
+                                <Setter Target="ErrorText.Visibility" Value="Visible" />
+                                <Setter Target="ErrorText.Margin" Value="11,14,0,14" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="MoreAppsStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Collapsed" />
+                        <VisualState x:Name="ShowMore">
+                            <VisualState.Setters>
+                                <Setter Target="MoreExpanderButton.Visibility" Value="Visible" />
+                                <Setter Target="ShareTargets.Margin" Value="0,14,0,0" />
+                            </VisualState.Setters>
+                            <VisualState.StateTriggers>
+                                <StateTrigger />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="L2MoreAppsState" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="ShareWithAppTitle" x:Uid="ShareWithApp_Section_TitleSV"
+                            Column="0"
+                            AccessibilityView="Control"
+                            HeadingLevel="Level1"
+                            Style="{StaticResource ShareInfoPanelHeaderStyleSV}"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        <Button x:Name="MoreExpanderButton" x:Uid="ShareToApps_AllAppsButton"
+                            Column="1"
+                            Style="{StaticResource ShareInfoPanelButtonStyleSV}"
+                            MinWidth="{StaticResource ShareInfoPanelButtonWidthSV}"
+                            VerticalContentAlignment="Center"
+                            Visibility="Collapsed">
+                            <Button.Content>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="FindMoreAppsButtonText" x:Uid="ShareToApps_AllApps" FontSize="14" Style="{ThemeResource CaptionTextBlockStyle}" MaxLines="1" />
+                                        <FontIcon x:Name="FontGlyph"
+                                            Column="1"
+                                            Glyph=""
+                                            FontSize="12"
+                                            Margin="8,2,0,0"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+                <DeferredElement>
+                    <GridView x:Name="ShareTargets" x:Uid="ShareTargetsGridViewSV"
+                        Row="1"
+                        Margin="0,14,0,10"
+                        Visibility="Collapsed"
+                        Padding="0"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch"
+                        IsItemClickEnabled="True"
+                        ItemContainerStyle="{StaticResource ShareGridViewItemStyleSV}"
+                        ItemTemplateSelector="{StaticResource TargetAppTemplateSelector}"
+                        SelectionMode="None"
+                        HorizontalScrollMode="Disabled"
+                        VerticalScrollMode="Disabled">
+                        <GridView.ItemsSource>
+                            <Binding>
+                                <Binding.Source>
+                                    <CollectionViewSource IsSourceGrouped="True" />
+                                </Binding.Source>
+                            </Binding>
+                        </GridView.ItemsSource>
+                    </GridView>
+                </DeferredElement>
+                <Grid VerticalAlignment="Center" Row="1" Height="80">
+                    <Grid.Children>
+                        <DeferredElement>
+                            <TextBlock x:Name="ErrorText" VerticalAlignment="Center" Visibility="Collapsed" Style="{StaticResource ShareInfoPanelTextStyleSV2}" />
+                        </DeferredElement>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

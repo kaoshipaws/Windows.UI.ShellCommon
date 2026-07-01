@@ -1,0 +1,1 @@
+Activate and draw straight-line fast by holding Shift while left mouse click and drag.

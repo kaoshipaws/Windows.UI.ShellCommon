@@ -1,0 +1,80 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:tc="using:TileControl">
+    <Style TargetType="TileCustomControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TileCustomControl">
+                    <ControlTemplate.Template>
+                        <Grid Padding="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <DeferredElement>
+                                    <Rectangle x:Name="IconPlate" Column="0" Margin="0,0,8,0">
+                                        <Rectangle.Visibility>
+                                            <Binding Path="PlateVisible" />
+                                        </Rectangle.Visibility>
+                                        <Rectangle.Height>
+                                            <Binding Path="PlateHeight" Mode="OneTime" />
+                                        </Rectangle.Height>
+                                        <Rectangle.Width>
+                                            <Binding Path="PlateWidth" Mode="OneTime" />
+                                        </Rectangle.Width>
+                                        <Rectangle.Fill>
+                                            <SolidColorBrush>
+                                                <SolidColorBrush.Color>
+                                                    <Binding Path="PlateColor" />
+                                                </SolidColorBrush.Color>
+                                            </SolidColorBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                </DeferredElement>
+                                <DeferredElement>
+                                    <Image x:Name="IconImage" Column="0" Margin="0,0,8,0">
+                                        <Image.Source>
+                                            <Binding Path="Icon" />
+                                        </Image.Source>
+                                        <Image.Height>
+                                            <Binding Path="IconHeight" />
+                                        </Image.Height>
+                                        <Image.Width>
+                                            <Binding Path="IconWidth" />
+                                        </Image.Width>
+                                        <Image.Visibility>
+                                            <Binding Path="IconVisible" />
+                                        </Image.Visibility>
+                                    </Image>
+                                </DeferredElement>
+                                <DeferredElement>
+                                    <TextBlock x:Name="IconGlyph" FontSize="18" AccessibilityView="Raw" Column="0" Margin="0,0,8,0">
+                                        <TextBlock.Text>
+                                            <Binding Path="Glyph" />
+                                        </TextBlock.Text>
+                                        <TextBlock.FontFamily>
+                                            <Binding Path="GlyphFontFamily" TargetNullValue="Segoe MDL2 Assets" />
+                                        </TextBlock.FontFamily>
+                                        <TextBlock.Style>
+                                            <TemplateBinding Property="TextStyle" />
+                                        </TextBlock.Style>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="GlyphVisible" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                </DeferredElement>
+                                <TextBlock VerticalAlignment="Center" Column="1">
+                                    <TextBlock.Style>
+                                        <TemplateBinding Property="TextStyle" />
+                                    </TextBlock.Style>
+                                    <TextBlock.Text>
+                                        <Binding Path="Label" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

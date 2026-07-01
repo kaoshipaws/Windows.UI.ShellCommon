@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="{ThemeResource SystemListLowColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <RevealBorderBrush x:Key="ListViewItemRevealBorderBrush" Color="#00FFFFFF" FallbackColor="#00FFFFFF" TargetTheme="Dark" />
+            <StaticResource x:Key="ListViewItemRevealBorderBrushPressed" ResourceKey="ListViewItemRevealBorderBrush" />
+            <StaticResource x:Key="ListViewItemRevealBorderBrushPointerOver" ResourceKey="ListViewItemRevealBorderBrush" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{StaticResource SystemAltHighColor}" />
+            <StaticResource x:Key="ListViewItemBackgroundSelectedPressed" ResourceKey="ListViewItemBackgroundPressed" />
+            <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="ListViewItemBackgroundPointerOver" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="{StaticResource SystemAltMediumLowColor}" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="{StaticResource SystemAltMediumColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

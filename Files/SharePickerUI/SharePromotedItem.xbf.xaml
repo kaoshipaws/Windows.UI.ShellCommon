@@ -1,0 +1,38 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:util="using:SharedUtilities"
+    xmlns:local="using:SharePickerUI"
+    x:Class="SharePickerUI.SharePromotedItem"
+    AccessibilityView="Control">
+    <UserControl.Content>
+        <Grid Style="{StaticResource ShareItemRootGridStyleSV}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid Style="{StaticResource ShareItemPlateStyleSV}">
+                    <Grid.Children>
+                        <Image AccessibilityView="Raw" />
+                    </Grid.Children>
+                </Grid>
+                <Border BorderThickness="2" Style="{StaticResource ShareItemPlateStyleSV}" />
+                <StackPanel Row="1">
+                    <StackPanel.Children>
+                        <TextBlock x:Name="PromotedAppName" Width="84" TextTrimming="CharacterEllipsis" Style="{ThemeResource ShareItemTextBlockStyle1LineSV}" />
+                        <TextBlock Style="{ThemeResource AccessibleAccentColorTextblockStyle}" Margin="0">
+                            <TextBlock.Inlines>
+                                <Run x:Uid="SharePicker_InstallAppLabel" />
+                                <Verbatim Value=" " />
+                                <Run Text="" FontSize="12" FontFamily="Segoe MDL2 Assets" IsTextScaleFactorEnabled="False" />
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,1 @@
+Make sure your Windows device supports Miracast or wireless docking, and verify that the latest firmware is installed for your wireless display, adapter, or dock. Look for support info on the manufacturer’s website, or search the Microsoft Store for your manufacturer’s app to help you.

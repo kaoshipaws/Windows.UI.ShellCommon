@@ -1,0 +1,51 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.CFEWiFiPassKey">
+    <UserControl.Content>
+        <StackPanel ButtonName="NextButton" Style="{StaticResource WifiStackPanel}">
+            <StackPanel.Children>
+                <TextBlock x:Name="WiFiPassKeyLabel" x:Uid="WiFiPassKeyLabel" Style="{StaticResource LabelTextBlockStyle}" />
+                <PasswordBox x:Name="PassKeyPasswordBox" Style="{StaticResource DialogPasswordBoxStyle}" MaxLength="64">
+                    <PasswordBox.LabeledBy>
+                        <Binding ElementName="WiFiPassKeyLabel" />
+                    </PasswordBox.LabeledBy>
+                    <PasswordBox.Password>
+                        <Binding Path="WiFiPassKey.PassKey" Mode="TwoWay" />
+                    </PasswordBox.Password>
+                </PasswordBox>
+                <TextBlock x:Name="WiFiPassKeyMismatchLabel" x:Uid="WiFiPassKeyMismatchLabel" AutomationId="WiFiPassKeyMismatchLabel" LiveSetting="Assertive" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiPassKey.KeyMismatch" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <TextBlock x:Name="WiFiPassKeyProfileMismatchLabel" x:Uid="WiFiPassKeyProfileMismatchLabel" AutomationId="WiFiPassKeyProfileMismatchLabel" LiveSetting="Assertive" Style="{StaticResource ErrorTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="WiFiPassKey.ProfileMismatch" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel Style="{StaticResource CfeButtonPanel}">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource CfeButtonSpacerWidth}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="NextButton" x:Uid="NextButton" Column="0" Style="{StaticResource CfePrimaryButtonStyle}" IsEnabled="False" />
+                                <Button x:Uid="NetworkConnectionCancelButton" Column="2" Style="{StaticResource CfeSecondaryButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="Action" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,1 @@
+Windows can’t get the network settings from the router

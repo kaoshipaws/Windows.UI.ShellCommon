@@ -1,0 +1,33 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SharePickerUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SharePickerUI.SharePickerFrame"
+    FlowDirection="LeftToRight"
+    Background="#00FFFFFF">
+    <UserControl.Content>
+        <Canvas>
+            <Canvas.Children>
+                <Grid x:Name="FlyoutSource">
+                    <Grid.ContextFlyout>
+                        <Flyout x:Name="SharePickerFlyout" Placement="Bottom">
+                            <Flyout.FlyoutPresenterStyle>
+                                <Style TargetType="FlyoutPresenter">
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Background" Value="#00FFFFFF" />
+                                    <Setter Property="VerticalScrollMode" Value="Disabled" />
+                                    <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+                                </Style>
+                            </Flyout.FlyoutPresenterStyle>
+                            <Flyout.Content>
+                                <SharePicker x:Name="SharePickerControl" Width="{StaticResource SharePickerWidthSV}" MinHeight="{StaticResource SharePickerMinHeight}" MaxHeight="{StaticResource SharePickerMaxHeightSV}" Height="не число" />
+                            </Flyout.Content>
+                        </Flyout>
+                    </Grid.ContextFlyout>
+                </Grid>
+            </Canvas.Children>
+        </Canvas>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,82 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NetworkUX"
+    xmlns:v="using:NetworkUX.View"
+    x:Class="NetworkUX.View.MBConnectionCompletion">
+    <UserControl.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel.Visibility>
+                        <Binding Path="MBConnectionCompletion.IsError" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="CannotConnectLabel" AutomationId="CannotConnectLabel" VerticalAlignment="Center" Style="{StaticResource ErrorTextBlockStyle}" LiveSetting="Assertive">
+                            <TextBlock.BecameVisible>
+                                <Binding Path="Visibility">
+                                    <Binding.RelativeSource>
+                                        <RelativeSource Mode="Self" />
+                                    </Binding.RelativeSource>
+                                </Binding>
+                            </TextBlock.BecameVisible>
+                        </TextBlock>
+                        <TextBlock AutomationId="ConnectionErrorText" VerticalAlignment="Center" Style="{StaticResource ErrorTextBlockStyle}" LiveSetting="Assertive">
+                            <TextBlock.BecameVisible>
+                                <Binding Path="Visibility">
+                                    <Binding.RelativeSource>
+                                        <RelativeSource Mode="Self" />
+                                    </Binding.RelativeSource>
+                                </Binding>
+                            </TextBlock.BecameVisible>
+                            <TextBlock.Text>
+                                <Binding Path="MBConnectionCompletion.Error" Converter="{StaticResource ResourceLoaderConverter}" Mode="OneWay" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <Button x:Name="CloseButton" x:Uid="CloseButton" Style="{StaticResource UnaccentedEntityButtonStyle}" HorizontalAlignment="Right">
+                            <Button.Command>
+                                <Binding Path="MBConnectionCompletion.Action" />
+                            </Button.Command>
+                        </Button>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel.Visibility>
+                        <Binding Path="MBConnectionCompletion.ShowRetry" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="MobileBroadbandConnectionRetryConfirmationTextBlock" VerticalAlignment="Center" Style="{StaticResource ErrorTextBlockStyle}" LiveSetting="Assertive">
+                            <TextBlock.BecameVisible>
+                                <Binding Path="Visibility">
+                                    <Binding.RelativeSource>
+                                        <RelativeSource Mode="Self" />
+                                    </Binding.RelativeSource>
+                                </Binding>
+                            </TextBlock.BecameVisible>
+                        </TextBlock>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <StackPanel.Children>
+                                <Button x:Name="YesButton" x:Uid="YesButton" Style="{StaticResource EntityButtonUnderControlsStyle}">
+                                    <Button.Command>
+                                        <Binding Path="MBConnectionCompletion.YesButton.Action" />
+                                    </Button.Command>
+                                    <Button.CommandParameter>
+                                        <Binding />
+                                    </Button.CommandParameter>
+                                </Button>
+                                <Button x:Uid="NoButton" Style="{StaticResource EntityButtonUnderControlsStyle}">
+                                    <Button.Command>
+                                        <Binding Path="MBConnectionCompletion.NoButton.Action" />
+                                    </Button.Command>
+                                    <Button.CommandParameter>
+                                        <Binding />
+                                    </Button.CommandParameter>
+                                </Button>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </StackPanel.Children>
+                </StackPanel>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

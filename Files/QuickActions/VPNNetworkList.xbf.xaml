@@ -1,0 +1,5 @@
+<UserControl x:Name="VPNNetworkList" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="QuickActions.VPNNetworkList">
+    <UserControl.Content>
+        <Grid x:Name="VPNNetworkListGrid" />
+    </UserControl.Content>
+</UserControl>

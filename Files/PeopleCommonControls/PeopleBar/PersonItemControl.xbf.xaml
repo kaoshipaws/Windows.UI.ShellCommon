@@ -1,0 +1,90 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PeopleCommonControls"
+    xmlns:pcc="using:PeopleCommonControls.PeopleBar.Views"
+    x:Class="PeopleCommonControls.PeopleBar.Views.PersonItemControl">
+    <UserControl.Content>
+        <Grid x:Name="mainGrid" Background="#00FFFFFF">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="IconSizeStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="IconSize_Normal" />
+                        <VisualState x:Name="IconSize_Small">
+                            <VisualState.Setters>
+                                <Setter Target="PersonPictureControl.Width" Value="{StaticResource PersonPictureControlHeightAndWidth_Small}" />
+                                <Setter Target="PersonPictureControl.Height" Value="{StaticResource PersonPictureControlHeightAndWidth_Small}" />
+                                <Setter Target="PersonPictureControl.PersonPictureSize" Value="{StaticResource PersonPictureControlHeightAndWidth_Small}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="DragStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NotDragging" />
+                        <VisualState x:Name="Dragging">
+                            <VisualState.Setters>
+                                <Setter Target="mainGrid.Background" Value="{ThemeResource ButtonBackgroundPointerOver}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid>
+                    <Grid.Resources>
+                        <Storyboard x:Name="ShoulderTapExitAnimation" x:Key="ShoulderTapExitAnimation">
+                            <Storyboard.Children>
+                                <DoubleAnimation TargetName="PersonPictureScaleTransform" TargetProperty="ScaleX" To="1" Duration="0:0:0.33">
+                                    <DoubleAnimation.EasingFunction>
+                                        <PowerEase EasingMode="EaseInOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation TargetName="PersonPictureScaleTransform" TargetProperty="ScaleY" To="1" Duration="0:0:0.33">
+                                    <DoubleAnimation.EasingFunction>
+                                        <PowerEase EasingMode="EaseInOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard.Children>
+                        </Storyboard>
+                        <Storyboard x:Name="ShoulderTapEntranceAnimation" x:Key="ShoulderTapEntranceAnimation">
+                            <Storyboard.Children>
+                                <DoubleAnimationUsingKeyFrames TargetName="PersonPictureScaleTransform" TargetProperty="ScaleX">
+                                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        <EasingDoubleKeyFrame KeyTime="0,1" Value="0,85" />
+                                        <EasingDoubleKeyFrame KeyTime="0,2" Value="1,38" />
+                                        <EasingDoubleKeyFrame KeyTime="0,43" Value="1,23" />
+                                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                </DoubleAnimationUsingKeyFrames>
+                                <DoubleAnimationUsingKeyFrames TargetName="PersonPictureScaleTransform" TargetProperty="ScaleY">
+                                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        <EasingDoubleKeyFrame KeyTime="0,1" Value="0,85" />
+                                        <EasingDoubleKeyFrame KeyTime="0,2" Value="1,38" />
+                                        <EasingDoubleKeyFrame KeyTime="0,43" Value="1,23" />
+                                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard.Children>
+                        </Storyboard>
+                    </Grid.Resources>
+                    <Grid.Children>
+                        <BadgedPersonPicture x:Name="PersonPictureControl"
+                            BadgeOffsetX="{StaticResource PersonPictureControlHeightAndWidth_BadgeOffset_Normal}"
+                            BadgeOffsetY="{StaticResource PersonPictureControlHeightAndWidth_BadgeOffset_Normal}"
+                            BadgeFontSize="{StaticResource PersonPictureControlHeightAndWidth_BadgeFontSize_Normal}"
+                            BadgeSize="{StaticResource PersonPictureControlHeightAndWidth_BadgeSize_Normal}"
+                            PersonPictureSize="{StaticResource PersonPictureControlHeightAndWidth_Normal}"
+                            IsTabStop="False"
+                            AccessibilityView="Raw"
+                            Width="{StaticResource PersonPictureControlHeightAndWidth_Normal}"
+                            Height="{StaticResource PersonPictureControlHeightAndWidth_Normal}"
+                            RenderTransformOrigin="0.5,0.5">
+                            <BadgedPersonPicture.RenderTransform>
+                                <ScaleTransform x:Name="PersonPictureScaleTransform" />
+                            </BadgedPersonPicture.RenderTransform>
+                        </BadgedPersonPicture>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>
